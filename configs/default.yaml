@@ -14,10 +14,14 @@ shares: null                                   # null -> numeric public split (R
 gap_diagnostics: true                          # Sec. 5.5 "Measuring the gap"
 resume: true
 # DP-SGD linear probe (App. B "Mechanism controls")
-probe_sample_rate: 0.01
-probe_steps: 300
-probe_lr: 0.5
+probe_sample_rate: 0.05
+probe_steps: 800
+probe_lr: 2.0
 probe_clip: 1.0
+probe_momentum: 0.9
+probe_weight_decay: 1.0e-4
+probe_lr_schedule: cosine
+probe_device: auto
 # Public manifest sizes used as the probe normaliser (no private batch-size normalisation).
 # Table 2 / Sec. 5.1; null -> the extracted cache's recorded train count.
 probe_nominal_sizes: {inat2018: 54647, imagenet_lt: 115846, cifar100: null}

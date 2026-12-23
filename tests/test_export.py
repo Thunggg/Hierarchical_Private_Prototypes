@@ -29,7 +29,8 @@ def fixture_rows():
                     main.append({"dataset": d, "epsilon": e, "seed": s, "method": m, "variant": "original",
                                  "subset": "all", "tree": "original", "encoder": "clip", "alpha": 0.1,
                                  "many": 0.1, "medium": 0.2, "few": 0.3 + s / 1000, "hier": 0.4, "distance": 1.0,
-                                 "ece": 0.05})
+                                 "distance_few": 1.2, "depth": 3.0, "root": 0.1, "forced_leaf": 0.25,
+                                 "forced_few": 0.35, "ece": 0.05})
                 for share in (0.2, 0.4, 0.6, 0.8):
                     alloc.append({"dataset": d, "epsilon": e, "seed": s, "method": "hpp", "variant": f"leaf_{share:.2f}",
                                   "subset": "all", "tree": "original", "encoder": "clip", "alpha": 0.1,
@@ -44,10 +45,16 @@ def fixture_rows():
 def test_complete_fixture_produces_every_paper_file_with_exact_columns():
     files = build_paper_tables(*fixture_rows())
     expected = {"main_table.csv", "grid_table.csv", "rq1.csv", "rq2.csv", "rq3.csv",
+                "rq1_fig5a_clip_inat2018.csv", "rq1_fig5a_clip_imagenet_lt.csv",
                 "full_inat2018.csv", "full_imagenet_lt.csv", "full_cifar100.csv"}
     assert set(files) == expected
     for name, rows in files.items():
-        cols = COLUMNS["full"] if name.startswith("full_") else COLUMNS[name]
+        if name.startswith("full_"):
+            cols = COLUMNS["full"]
+        elif name.startswith("rq1_fig5a_"):
+            cols = COLUMNS["rq1_wide"]
+        else:
+            cols = COLUMNS[name]
         assert list(rows[0].keys()) == cols, name
     assert [r["method"] for r in files["main_table.csv"]] == ["Flat noisy", "Flat PDC", "DP-SGD probe",
                                                               "Hier. uncorrected", "HPP"]
@@ -55,11 +62,31 @@ def test_complete_fixture_produces_every_paper_file_with_exact_columns():
     assert files["grid_table.csv"][0]["e1"] == 3
 
 
+def test_nan_strata_render_as_em_dash_for_aircraft():
+    main, alloc, cal = fixture_rows()
+    for e in EPSILONS:
+        for s in SEEDS:
+            for m in METHODS:
+                main.append({"dataset": "fgvc_aircraft", "epsilon": e, "seed": s, "method": m, "variant": "original",
+                             "subset": "all", "tree": "original", "encoder": "clip", "alpha": 0.1,
+                             "many": float("nan"), "medium": 0.45, "few": "nan", "hier": 0.85, "distance": 2.3,
+                             "distance_few": "", "depth": 1.3, "root": 0.4, "forced_leaf": 0.45,
+                             "forced_few": float("nan"), "ece": 0.02})
+    files = build_paper_tables(main, alloc, cal)
+    assert "full_fgvc_aircraft.csv" in files
+    for row in files["full_fgvc_aircraft.csv"]:
+        assert row["many"] == "--"
+        assert row["few"] == "--"
+        assert "nan" not in row["medium"].lower()
+
+
 def test_incomplete_groups_keep_placeholders():
     main, alloc, cal = fixture_rows()
     main = [r for r in main if not (r["dataset"] == "inat2018" and r["epsilon"] == 1.0 and r["seed"] == 47)]
     files = build_paper_tables(main, alloc, cal)
-    assert "main_table.csv" not in files and "full_inat2018.csv" not in files and "rq1.csv" not in files
+    assert "main_table.csv" not in files and "full_inat2018.csv" not in files
+    assert "rq1_fig5a_clip_inat2018.csv" not in files
+    assert "inat2018" not in {r["dataset"] for r in files.get("rq1.csv", [])}
     assert "full_cifar100.csv" in files
     inat = next(g for g in files["grid_table.csv"] if g["data"].startswith("iNat"))
     assert inat["e1"] == 2

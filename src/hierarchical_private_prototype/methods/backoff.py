@@ -300,3 +300,76 @@ def predict(
         emitted_all.append(emitted)
         margin_all.append(confidence)
     return Predictions(*(np.concatenate(v) for v in (emitted_all, forced_all, margin_all, slack_all)))
+
+
+def predict_calibrated_sweep(
+    tree: Tree,
+    protos: PrototypeSet,
+    x: np.ndarray,
+    alphas: list[float] | tuple[float, ...],
+    batch_size: int = 256,
+    require_positive_count: bool = False,
+) -> dict[float, Predictions]:
+    """Evaluate calibrated back-off across many ``alpha`` thresholds in one pass.
+
+    Returns ``{alpha: Predictions}`` bit-for-bit equivalent to calling
+    ``predict(..., backoff=True, backoff_mode='calibrated', alpha=alpha)``
+    for each ``alpha``, while computing ``scores`` and ``score_variances`` once.
+    """
+    alpha_list = [float(a) for a in alphas]
+    taus = {a: z_threshold_for_alpha(a) for a in alpha_list}
+    alias = tree.leaf_alias_mask()
+    leaf_level = tree.height
+    leaves = tree.frontier[leaf_level]
+
+    per_alpha_emitted: dict[float, list[np.ndarray]] = {a: [] for a in alpha_list}
+    per_alpha_margin: dict[float, list[np.ndarray]] = {a: [] for a in alpha_list}
+    forced_all: list[np.ndarray] = []
+    slack_all: list[np.ndarray] = []
+
+    for start in range(0, len(x), batch_size):
+        q = bound_features(x[start:start + batch_size], protos.radius)
+        bs = len(q)
+        scores = protos.scores(q)
+        q_vars = score_variances(protos, q)
+        pos = scores[:, leaves].argmax(axis=1)
+        candidate = leaves[pos].copy()
+        forced_all.append(candidate.copy())
+        slack_all.append(z_score_margin(scores[:, leaves], q_vars[:, leaves], pos))
+
+        path_nodes = np.zeros((leaf_level, bs), dtype=np.int64)
+        path_margins = np.full((leaf_level, bs), -np.inf, dtype=np.float64)
+        cur = candidate.copy()
+        for idx, level in enumerate(range(leaf_level, 0, -1)):
+            frontier = tree.frontier[level]
+            local = np.searchsorted(frontier, cur)
+            eligible = (level == leaf_level) | ~alias[cur]
+            margin = z_score_margin(scores[:, frontier], q_vars[:, frontier], local)
+            pos_ok = (protos.counts[cur] > 0) if require_positive_count else np.ones(bs, dtype=bool)
+            valid = eligible & pos_ok
+            path_nodes[idx] = cur
+            path_margins[idx] = np.where(valid, margin, -np.inf)
+            cur = tree.parent[cur]
+
+        for a in alpha_list:
+            tau = taus[a]
+            accept_mat = path_margins > tau
+            any_accept = accept_mat.any(axis=0)
+            first_idx = accept_mat.argmax(axis=0)
+            col = np.arange(bs)
+            emitted = np.where(any_accept, path_nodes[first_idx, col], 0)
+            conf = np.where(any_accept, path_margins[first_idx, col], 0.0)
+            per_alpha_emitted[a].append(emitted)
+            per_alpha_margin[a].append(conf)
+
+    forced_cat = np.concatenate(forced_all) if forced_all else np.zeros(0, dtype=np.int64)
+    slack_cat = np.concatenate(slack_all) if slack_all else np.zeros(0, dtype=np.float64)
+    return {
+        a: Predictions(
+            np.concatenate(per_alpha_emitted[a]) if per_alpha_emitted[a] else np.zeros(0, dtype=np.int64),
+            forced_cat.copy(),
+            np.concatenate(per_alpha_margin[a]) if per_alpha_margin[a] else np.zeros(0, dtype=np.float64),
+            slack_cat.copy(),
+        )
+        for a in alpha_list
+    }

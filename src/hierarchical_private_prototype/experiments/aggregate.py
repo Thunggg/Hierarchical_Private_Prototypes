@@ -1,6 +1,7 @@
 """Seed aggregation: mean and sample SD per (dataset, tree, variant, epsilon, method, alpha, subset)."""
 from __future__ import annotations
 
+import math
 from collections import defaultdict
 from pathlib import Path
 from typing import Any
@@ -18,7 +19,10 @@ METRICS = ("leaf", "forced_leaf", "hier", "distance", "coverage", "depth", "root
 
 def _num(value: Any) -> float | None:
     try:
-        return None if value in ("", None) else float(value)
+        if value in ("", None):
+            return None
+        parsed = float(value)
+        return parsed if math.isfinite(parsed) else None
     except (TypeError, ValueError):
         return None
 

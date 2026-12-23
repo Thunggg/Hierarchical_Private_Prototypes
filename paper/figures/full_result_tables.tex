@@ -1,12 +1,12 @@
-\newcommand{\hpptabledata}[2]{%
+\newcommand{\hpptabledata}[3][]{%
 \begin{table}[htp]
 \centering
 \setlength{\tabcolsep}{4pt}
-\caption{\textbf{Matched-budget outcome grid for #1.}
+\caption{\textbf{Matched-budget outcome grid for #2.}
 Rates are percentages and distance is in edges. Complete entries give the mean and sample SD over three seeds.}
-\label{tab:full-#2}
+\label{tab:full-#3}
 % Generated from code/results/main.csv by code/report.py.
-\IfFileExists{code/results/manuscript/full_#2.csv}{%
+\IfFileExists{code/results/manuscript/full_#3.csv}{%
   \pgfplotstabletypeset[col sep=comma,string type,
     columns={budget,method,many,medium,few,hier,distance,ece},
     columns/budget/.style={column name={\(\varepsilon\)},column type=c},
@@ -19,7 +19,8 @@ Rates are percentages and distance is in edges. Complete entries give the mean a
     columns/ece/.style={column name={ECE \(\downarrow\)},column type=c},
     every head row/.style={before row=\toprule,after row=\midrule},
     every nth row={6[6]}{before row=\addlinespace[2pt]},
-    every last row/.style={after row=\bottomrule}]{code/results/manuscript/full_#2.csv}%
+    every last row/.style={after row=\bottomrule}]{code/results/manuscript/full_#3.csv}%
+  \if\relax\detokenize{#1}\relax\else\par\smallskip{\footnotesize #1}\fi
 }{%
 \begin{tabular}{ccccccc}
 \toprule
@@ -42,4 +43,7 @@ Hier.\ \(\uparrow\) & Distance \(\downarrow\) & ECE \(\downarrow\) \\
 \hpptabledata{iNaturalist 2018}{inat2018}
 \hpptabledata{ImageNet-LT}{imagenet_lt}
 \hpptabledata{CIFAR-100}{cifar100}
+\IfFileExists{code/results/manuscript/full_fgvc_aircraft.csv}{%
+  \hpptabledata[\textit{Note: FGVC-Aircraft is a balanced 3-level control dataset (\(\approx 67\) training images per class; all 1,700 test queries fall in the medium stratum), so empty many and few strata render as --.}]{FGVC-Aircraft}{fgvc_aircraft}%
+}{}
 

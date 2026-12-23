@@ -22,6 +22,7 @@ from dataclasses import dataclass
 import numpy as np
 
 from ..data.schemas import ReconciledRelease
+from ..data.tree import Tree
 from .privacy import noise_constants
 
 
@@ -66,3 +67,66 @@ def clean_prototypes(truth: np.ndarray, radius: float = 1.0) -> PrototypeSet:
     zero = np.zeros(len(truth))
     rel = ReconciledRelease(truth, zero, 0.0, None, True)
     return build_prototypes(rel, radius=radius, corrected=False, projected=True)
+
+
+def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: float = 1e-6) -> PrototypeSet:
+    """Strictly post-processing Empirical-Bayes shrinkage of leaf prototypes toward DP parents.
+
+    Uses only DP-released prototypes, denominators ``b_v``, and public variance
+    factors ``a_s * h_v`` (zero extra privacy budget). Each leaf ``v`` with
+    parent ``p = tree.parent[v]`` has per-coordinate sum-noise variance
+    ``v_v = a_s * h_v / b_v^2``. For sibling group ``C(p)``, we estimate
+    between-sibling signal variance ``tau_p^2`` via method-of-moments excess
+    dispersion and shrink ``mu_v`` toward ``mu_p`` with weight
+    ``w_v = tau_p^2 / (tau_p^2 + v_v)``.
+    """
+    means = protos.means.copy()
+    h = protos.h.copy()
+    correction = protos.correction.copy()
+    dim = means.shape[1]
+    leaves = tree.leaf_nodes
+    var_per_coord = protos.a_s * protos.h / (protos.denominators ** 2)
+
+    parent_tau: dict[int, float] = {}
+    multi_taus: list[float] = []
+    leaf_parents = np.unique(tree.parent[leaves])
+    for p in leaf_parents:
+        p_int = int(p)
+        children = tree.children[p_int]
+        if len(children) >= 2:
+            diffs = np.sum((means[children] - means[p_int][None, :]) ** 2, axis=1) / dim
+            noise_floor = var_per_coord[children] + var_per_coord[p_int]
+            tau_est = float(np.mean(diffs - noise_floor))
+            parent_tau[p_int] = max(min_prior_var, tau_est)
+            multi_taus.append(parent_tau[p_int])
+
+    fallback_tau = float(np.median(multi_taus)) if multi_taus else max(min_prior_var, 1.0 / dim)
+    has_corr = bool(np.any(correction > 0.0))
+
+    for v in leaves:
+        v_int = int(v)
+        p_int = int(tree.parent[v_int])
+        if p_int < 0:
+            continue
+        tau_p = parent_tau.get(p_int, fallback_tau)
+        v_leaf = float(var_per_coord[v_int])
+        v_par = float(var_per_coord[p_int])
+        w = tau_p / (tau_p + v_leaf) if (tau_p + v_leaf) > 0 else 1.0
+        means[v_int] = w * means[v_int] + (1.0 - w) * means[p_int]
+        # Effective per-coordinate variance of convex combination w * mu_v + (1 - w) * mu_p
+        v_eff = (w ** 2) * v_leaf + ((1.0 - w) ** 2) * v_par
+        if protos.a_s > 0:
+            h[v_int] = v_eff * (float(protos.denominators[v_int]) ** 2) / protos.a_s
+        if has_corr:
+            correction[v_int] = dim * v_eff
+
+    return PrototypeSet(
+        means=means,
+        denominators=protos.denominators.copy(),
+        correction=correction,
+        counts=protos.counts.copy(),
+        h=h,
+        a_s=protos.a_s,
+        a_n=protos.a_n,
+        radius=protos.radius,
+    )

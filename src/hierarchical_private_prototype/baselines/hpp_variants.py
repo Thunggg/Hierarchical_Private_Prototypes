@@ -22,7 +22,7 @@ def _hier(ctx: MechanismContext):  # type: ignore[no-untyped-def]
 class HPP(Mechanism):
     def run(self, ctx: MechanismContext) -> MechanismOutput:
         return score_release(ctx, reconcile_release(ctx.tree, _hier(ctx)), corrected=True, projected=True,
-                             backoff=True)
+                             backoff=True, allow_parent_shrinkage=True)
 
 
 @register("without_consistency")
@@ -42,4 +42,4 @@ class WithoutCorrection(Mechanism):
 class WithoutBackoff(Mechanism):
     def run(self, ctx: MechanismContext) -> MechanismOutput:
         return score_release(ctx, reconcile_release(ctx.tree, _hier(ctx)), corrected=True, projected=True,
-                             backoff=False)
+                             backoff=False, allow_parent_shrinkage=True)

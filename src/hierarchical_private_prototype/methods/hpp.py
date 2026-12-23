@@ -17,7 +17,7 @@ from ..data.tree import Tree
 from .allocation import public_split
 from .backoff import BACKOFF_MODES, Radii, predict, release_radii
 from .consistency import reconcile_release, skip_consistency
-from .pdc import PrototypeSet, build_prototypes
+from .pdc import PrototypeSet, apply_parent_shrinkage, build_prototypes
 from .privacy import rho_for_epsilon
 from .release import hierarchical_release, sufficient_statistics
 
@@ -37,6 +37,7 @@ class HPPConfig:
     z_threshold: float | None = None
     projected: bool = True
     floor_fraction: float = 0.01
+    parent_shrinkage: bool = False
 
     def __post_init__(self) -> None:
         if self.backoff_mode not in BACKOFF_MODES:
@@ -75,6 +76,8 @@ class HierarchicalPrivatePrototypes:
         self.prototypes_ = build_prototypes(self.reconciled_, self.config.radius, self.config.gamma,
                                             corrected=self.config.correction,
                                             projected=self.config.projected)  # line 4
+        if self.config.parent_shrinkage:
+            self.prototypes_ = apply_parent_shrinkage(self.tree, self.prototypes_)
         self.radii_ = release_radii(self.prototypes_, self.config.alpha)
         return self
 

@@ -1,17 +1,19 @@
 """DP-SGD linear probe and DP-SGD+LA baselines (draft Sec. 5.1, App. B, anchor #23734 App. C.1).
 
 Softmax linear classifier on the frozen features (with bias), trained with
-per-example gradient clipping to norm 1, Poisson sampling, and no private early
-stopping or private batch-size normalisation (the update is divided by
-``q * N_public`` where ``N_public`` is the public benchmark manifest size).
+per-sample L2 feature normalization, exact analytical per-example gradient
+clipping to norm ``clip``, Poisson subsampling, momentum SGD with cosine LR
+decay, decoupled weight decay outside clipping, and no private early stopping or
+private batch-size normalization (the update is divided by ``q * N_public``).
 The noise multiplier is calibrated with Google's vetted ``dp_accounting``
 subsampled Gaussian RDP accountant (Abadi et al. 2016; Mironov et al. 2019);
 an Opacus cross-check is available in ``external_wrappers.OpacusAccountantCheck``.
 
-Supports both the CPU NumPy path (default, zero torch dependency) and an
-optional PyTorch GPU/CPU path (``probe_device="auto"|"cuda"``) plus the
-logit-adjusted variant ``dp_sgd_la`` (#23734 App. C.1) that composes an
-unsubsampled Gaussian class-count release with the DP-SGD steps.
+Supports both a NumPy CPU path and a micro-batched PyTorch CUDA/CPU path
+(``probe_device="auto"|"cuda"|"cpu"``), plus the logit-adjusted variant
+``dp_sgd_la`` (Menon et al. 2021; #23734 App. C.1) that composes an unsubsampled
+Gaussian class-count release with the DP-SGD steps using noise-aware prior
+smoothing.
 """
 from __future__ import annotations
 
@@ -25,14 +27,18 @@ from ..data.schemas import Predictions
 from ..data.tree import Tree
 from ..methods.backoff import candidate_margin
 from ..methods.features import bound_features
-from ..methods.privacy import noise_constants, rho_for_epsilon, sum_share
+from ..methods.privacy import rho_for_epsilon
 from ..utils.seeding import derived_rng
 from .base import Mechanism, MechanismContext, MechanismOutput, register
 
-DEFAULT_SAMPLE_RATE = 0.01
-DEFAULT_STEPS = 300
-DEFAULT_LR = 0.5
+DEFAULT_SAMPLE_RATE = 0.05
+DEFAULT_STEPS = 800
+DEFAULT_LR = 2.0
 DEFAULT_CLIP = 1.0
+DEFAULT_MOMENTUM = 0.9
+DEFAULT_WEIGHT_DECAY = 1e-4
+DEFAULT_LR_SCHEDULE = "cosine"
+DEFAULT_PRIOR_RHO_SHARE = 0.05
 
 
 def dpsgd_epsilon(noise_multiplier: float, sample_rate: float, steps: int, delta: float,
@@ -96,44 +102,150 @@ def _resolve_device(device: str) -> str:
         return "cpu"
 
 
-def train_probe(x: np.ndarray, y: np.ndarray, n_classes: int, sigma: float, rng: np.random.Generator,
-                sample_rate: float = DEFAULT_SAMPLE_RATE, steps: int = DEFAULT_STEPS, lr: float = DEFAULT_LR,
-                clip: float = DEFAULT_CLIP, nominal_size: int | None = None, radius: float = 1.0,
-                momentum: float = 0.0) -> np.ndarray:
-    denominator = max(1.0, sample_rate * (nominal_size if nominal_size else len(y)))
-    weight = np.zeros((x.shape[1] + 1, n_classes))
-    velocity = np.zeros_like(weight) if momentum > 0.0 else None
-    for _ in range(steps):
-        chosen = np.flatnonzero(rng.random(len(y)) < sample_rate)  # Poisson sampling
-        if len(chosen) == 0:
-            gradient = np.zeros_like(weight)
-        else:
-            features = np.column_stack([bound_features(x[chosen], radius), np.ones(len(chosen))])
-            residual = softmax(features @ weight, axis=1)
-            residual[np.arange(len(chosen)), y[chosen]] -= 1.0
-            norms = np.linalg.norm(features, axis=1) * np.linalg.norm(residual, axis=1)
-            scale = 1.0 / np.maximum(1.0, norms / clip)
-            gradient = features.T @ (residual * scale[:, None])
-        noisy = gradient + rng.normal(0.0, sigma * clip, size=weight.shape)
-        step = noisy / denominator
-        if velocity is not None:
-            velocity = momentum * velocity + step
-            weight -= lr * velocity
-        else:
-            weight -= lr * step
-    return weight
+def _step_lr(base_lr: float, step: int, total_steps: int, schedule: str) -> float:
+    if schedule == "constant" or total_steps <= 1:
+        return base_lr
+    if schedule == "cosine":
+        lr_min = 0.01 * base_lr
+        return lr_min + 0.5 * (base_lr - lr_min) * (1.0 + math.cos(math.pi * step / total_steps))
+    raise ValueError(f"unknown lr_schedule {schedule!r}")
 
 
-def train_probe_torch(x: np.ndarray, y: np.ndarray, n_classes: int, sigma: float, rng: np.random.Generator,
-                      sample_rate: float = DEFAULT_SAMPLE_RATE, steps: int = DEFAULT_STEPS, lr: float = DEFAULT_LR,
-                      clip: float = DEFAULT_CLIP, nominal_size: int | None = None, radius: float = 1.0,
-                      momentum: float = 0.0, device: str = "cuda") -> np.ndarray:
-    """PyTorch GPU/CPU equivalent of ``train_probe`` with chunked micro-batches for large class counts."""
+def analytical_clipped_grad_numpy(
+    xb: np.ndarray,
+    yb: np.ndarray,
+    w: np.ndarray,
+    b: np.ndarray,
+    clip: float,
+    logit_prior_shift: np.ndarray | None = None,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Exact analytical per-sample gradient clipping for linear softmax classifier.
+
+    For logits ``z = X W^T + b (+ logit_prior_shift)`` and residual
+    ``e = softmax(z) - one_hot(y)``, the exact per-sample L2 gradient norm wrt
+    ``(W, b)`` is ``||e_i||_2 * sqrt(||x_i||_2^2 + 1)``.
+    """
+    logits = xb @ w.T + b[None, :]
+    if logit_prior_shift is not None:
+        logits = logits + logit_prior_shift[None, :]
+    err = softmax(logits, axis=1)
+    err[np.arange(len(yb)), yb] -= 1.0
+    x_norm2 = np.sum(xb * xb, axis=1)
+    e_norm = np.linalg.norm(err, axis=1)
+    norms = e_norm * np.sqrt(x_norm2 + 1.0)
+    scale = np.minimum(1.0, clip / (norms + 1e-12))
+    scaled_err = err * scale[:, None]
+    return scaled_err.T @ xb, scaled_err.sum(axis=0)
+
+
+def analytical_clipped_grad_torch(
+    xb: "torch.Tensor",  # type: ignore[name-defined]
+    yb: "torch.Tensor",  # type: ignore[name-defined]
+    w: "torch.Tensor",  # type: ignore[name-defined]
+    b: "torch.Tensor",  # type: ignore[name-defined]
+    clip: float,
+    logit_prior_shift: "torch.Tensor | None" = None,  # type: ignore[name-defined]
+) -> tuple["torch.Tensor", "torch.Tensor"]:  # type: ignore[name-defined]
+    """PyTorch version of exact analytical per-sample gradient clipping."""
     import torch
     import torch.nn.functional as F
 
+    logits = xb @ w.T + b[None, :]
+    if logit_prior_shift is not None:
+        logits = logits + logit_prior_shift[None, :]
+    err = F.softmax(logits, dim=1)
+    err[torch.arange(len(yb), device=xb.device), yb] -= 1.0
+    x_norm2 = torch.sum(xb * xb, dim=1)
+    e_norm = torch.linalg.vector_norm(err, dim=1)
+    norms = e_norm * torch.sqrt(x_norm2 + 1.0)
+    scale = torch.clamp(clip / (norms + 1e-12), max=1.0)
+    scaled_err = err * scale[:, None]
+    return scaled_err.T @ xb, scaled_err.sum(dim=0)
+
+
+def train_probe(
+    x: np.ndarray,
+    y: np.ndarray,
+    n_classes: int,
+    sigma: float,
+    rng: np.random.Generator,
+    sample_rate: float = DEFAULT_SAMPLE_RATE,
+    steps: int = DEFAULT_STEPS,
+    lr: float = DEFAULT_LR,
+    clip: float = DEFAULT_CLIP,
+    nominal_size: int | None = None,
+    radius: float = 1.0,
+    momentum: float = DEFAULT_MOMENTUM,
+    weight_decay: float = DEFAULT_WEIGHT_DECAY,
+    lr_schedule: str = DEFAULT_LR_SCHEDULE,
+    logit_prior_shift: np.ndarray | None = None,
+) -> np.ndarray:
+    x_norm = bound_features(x, radius)
+    n, d = x_norm.shape
+    denominator = max(1.0, sample_rate * (nominal_size if nominal_size else n))
+    w = np.zeros((n_classes, d), dtype=np.float64)
+    b = np.zeros((n_classes,), dtype=np.float64)
+    v_w = np.zeros_like(w) if momentum > 0.0 else None
+    v_b = np.zeros_like(b) if momentum > 0.0 else None
+    micro_bs = 256 if n_classes > 1000 else 512
+
+    for step_idx in range(steps):
+        chosen = np.flatnonzero(rng.random(n) < sample_rate)  # Poisson sampling
+        g_w = np.zeros_like(w)
+        g_b = np.zeros_like(b)
+        for start in range(0, len(chosen), micro_bs):
+            idx = chosen[start:start + micro_bs]
+            dg_w, dg_b = analytical_clipped_grad_numpy(
+                x_norm[idx], y[idx], w, b, clip, logit_prior_shift=logit_prior_shift
+            )
+            g_w += dg_w
+            g_b += dg_b
+        noisy_w = g_w + rng.normal(0.0, sigma * clip, size=w.shape)
+        noisy_b = g_b + rng.normal(0.0, sigma * clip, size=b.shape)
+        avg_w = noisy_w / denominator
+        avg_b = noisy_b / denominator
+        lr_t = _step_lr(lr, step_idx, steps, lr_schedule)
+        if weight_decay > 0.0:
+            w *= 1.0 - lr_t * weight_decay
+        if v_w is not None and v_b is not None:
+            v_w = momentum * v_w + avg_w
+            v_b = momentum * v_b + avg_b
+            w -= lr_t * v_w
+            b -= lr_t * v_b
+        else:
+            w -= lr_t * avg_w
+            b -= lr_t * avg_b
+    return np.vstack([w.T, b[None, :]]).astype(np.float64)
+
+
+def train_probe_torch(
+    x: np.ndarray,
+    y: np.ndarray,
+    n_classes: int,
+    sigma: float,
+    rng: np.random.Generator,
+    sample_rate: float = DEFAULT_SAMPLE_RATE,
+    steps: int = DEFAULT_STEPS,
+    lr: float = DEFAULT_LR,
+    clip: float = DEFAULT_CLIP,
+    nominal_size: int | None = None,
+    radius: float = 1.0,
+    momentum: float = DEFAULT_MOMENTUM,
+    weight_decay: float = DEFAULT_WEIGHT_DECAY,
+    lr_schedule: str = DEFAULT_LR_SCHEDULE,
+    logit_prior_shift: np.ndarray | None = None,
+    device: str = "cuda",
+) -> np.ndarray:
+    """PyTorch GPU/CPU equivalent of ``train_probe`` with chunked micro-batches for large class counts."""
+    import torch
+
     x_tr = torch.tensor(bound_features(x, radius), dtype=torch.float32, device=device)
     y_tr = torch.tensor(y, dtype=torch.long, device=device)
+    shift_tr = (
+        torch.tensor(logit_prior_shift, dtype=torch.float32, device=device)
+        if logit_prior_shift is not None
+        else None
+    )
     n, d = x_tr.shape
     denominator = max(1.0, sample_rate * (nominal_size if nominal_size else n))
 
@@ -141,9 +253,9 @@ def train_probe_torch(x: np.ndarray, y: np.ndarray, n_classes: int, sigma: float
     b = torch.zeros((n_classes,), dtype=torch.float32, device=device)
     v_w = torch.zeros_like(w) if momentum > 0.0 else None
     v_b = torch.zeros_like(b) if momentum > 0.0 else None
-    micro_bs = 256 if n_classes > 1000 else 512
+    micro_bs = 128 if n_classes > 4000 else (256 if n_classes > 1000 else 512)
 
-    for _ in range(steps):
+    for step_idx in range(steps):
         chosen_np = np.flatnonzero(rng.random(n) < sample_rate)
         g_w = torch.zeros_like(w)
         g_b = torch.zeros_like(b)
@@ -151,27 +263,26 @@ def train_probe_torch(x: np.ndarray, y: np.ndarray, n_classes: int, sigma: float
             chosen = torch.tensor(chosen_np, dtype=torch.long, device=device)
             for start in range(0, len(chosen), micro_bs):
                 idx = chosen[start:start + micro_bs]
-                xb = x_tr[idx]
-                yb = y_tr[idx]
-                probs = F.softmax(xb @ w.T + b[None, :], dim=1)
-                probs[torch.arange(len(yb), device=device), yb] -= 1.0
-                norms = torch.sqrt(torch.sum(probs * probs, dim=1) * (torch.sum(xb * xb, dim=1) + 1.0) + 1e-12)
-                scale = torch.clamp(clip / norms, max=1.0)
-                scaled_err = probs * scale[:, None]
-                g_w += scaled_err.T @ xb
-                g_b += scaled_err.sum(dim=0)
+                dg_w, dg_b = analytical_clipped_grad_torch(
+                    x_tr[idx], y_tr[idx], w, b, clip, logit_prior_shift=shift_tr
+                )
+                g_w += dg_w
+                g_b += dg_b
         noise_w = torch.tensor(rng.normal(0.0, sigma * clip, size=(n_classes, d)), dtype=torch.float32, device=device)
         noise_b = torch.tensor(rng.normal(0.0, sigma * clip, size=(n_classes,)), dtype=torch.float32, device=device)
-        step_w = (g_w + noise_w) / denominator
-        step_b = (g_b + noise_b) / denominator
+        avg_w = (g_w + noise_w) / denominator
+        avg_b = (g_b + noise_b) / denominator
+        lr_t = _step_lr(lr, step_idx, steps, lr_schedule)
+        if weight_decay > 0.0:
+            w *= 1.0 - lr_t * weight_decay
         if v_w is not None and v_b is not None:
-            v_w = momentum * v_w + step_w
-            v_b = momentum * v_b + step_b
-            w -= lr * v_w
-            b -= lr * v_b
+            v_w = momentum * v_w + avg_w
+            v_b = momentum * v_b + avg_b
+            w -= lr_t * v_w
+            b -= lr_t * v_b
         else:
-            w -= lr * step_w
-            b -= lr * step_b
+            w -= lr_t * avg_w
+            b -= lr_t * avg_b
 
     w_np = w.detach().cpu().numpy().T
     b_np = b.detach().cpu().numpy()[None, :]
@@ -194,30 +305,64 @@ def predict_probe(tree: Tree, weight: np.ndarray, x: np.ndarray, radius: float =
     return Predictions(labels, labels.copy(), gap, gap.copy())
 
 
+def dp_class_priors(
+    y_train: np.ndarray,
+    n_classes: int,
+    extra_rho: float,
+    rng: np.random.Generator,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Release DP class counts under Gaussian zCDP ``extra_rho`` with noise-aware smoothing.
+
+    Sensitivity of the histogram is 1, so Gaussian variance ``1 / (2 * extra_rho)``
+    achieves ``extra_rho``-zCDP. Post-processes noisy counts via
+    ``n_hat = max(noisy_cnt, 0) + max(1.0, std)`` so ``log(priors)`` never
+    blows up on rare classes at low epsilon.
+    """
+    if extra_rho <= 0.0:
+        raise ValueError("extra_rho must be positive for DP class prior release")
+    std_cnt = 1.0 / math.sqrt(2.0 * extra_rho)
+    clean_cnt = np.bincount(np.asarray(y_train), minlength=n_classes).astype(np.float64)
+    noisy_cnt = clean_cnt + rng.normal(0.0, std_cnt, size=n_classes)
+    smoothing = max(1.0, std_cnt)
+    n_hat = np.maximum(noisy_cnt, 0.0) + smoothing
+    priors = n_hat / n_hat.sum()
+    log_priors = np.log(np.maximum(priors, 1e-12))
+    log_priors = log_priors - float(np.mean(log_priors))
+    return priors, log_priors
+
+
 def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> MechanismOutput:
     opt = ctx.options
     q = float(opt.get("probe_sample_rate", DEFAULT_SAMPLE_RATE))
     steps = int(opt.get("probe_steps", DEFAULT_STEPS))
     lr = float(opt.get("probe_lr", DEFAULT_LR))
     clip = float(opt.get("probe_clip", DEFAULT_CLIP))
-    momentum = float(opt.get("probe_momentum", 0.0))
+    momentum = float(opt.get("probe_momentum", DEFAULT_MOMENTUM))
+    weight_decay = float(opt.get("probe_weight_decay", DEFAULT_WEIGHT_DECAY))
+    lr_schedule = str(opt.get("probe_lr_schedule", DEFAULT_LR_SCHEDULE))
+    la_mode = str(opt.get("probe_la_mode", "posthoc"))
     nominal = opt.get("probe_nominal_size")
-    device = _resolve_device(str(opt.get("probe_device", "cpu")))
+    device = _resolve_device(str(opt.get("probe_device", "auto")))
 
     extra_rho = 0.0
-    logit_offset = None
+    train_prior_shift = None
+    eval_logit_offset = None
     if logit_adjust_tau > 0.0:
+        if la_mode not in ("posthoc", "train"):
+            raise ValueError(f"probe_la_mode must be 'posthoc' or 'train', got {la_mode!r}")
         total_rho = rho_for_epsilon(ctx.epsilon, ctx.delta)
-        gamma = ctx.gamma if ctx.gamma is not None else sum_share(ctx.cache.dim)
-        extra_rho = (1.0 - gamma) * total_rho
-        _, a_n = noise_constants(ctx.cache.dim, ctx.radius, gamma=gamma)
-        var_n = a_n / total_rho
-        clean_cnt = np.bincount(np.asarray(ctx.cache.y_train), minlength=ctx.tree.n_leaves).astype(np.float64)
+        prior_share = float(opt.get("probe_prior_rho_share", DEFAULT_PRIOR_RHO_SHARE))
+        if not 0.0 < prior_share < 1.0:
+            raise ValueError("probe_prior_rho_share must lie in (0, 1)")
+        extra_rho = prior_share * total_rho
         cnt_rng = derived_rng(ctx.seed, "dp_sgd_la_counts")
-        noisy_cnt = clean_cnt + cnt_rng.normal(0.0, math.sqrt(var_n), size=ctx.tree.n_leaves)
-        n_hat = np.maximum(noisy_cnt, 1.0)
-        priors = n_hat / n_hat.sum()
-        logit_offset = -logit_adjust_tau * np.log(np.maximum(priors, 1e-12))
+        _, log_priors = dp_class_priors(np.asarray(ctx.cache.y_train), ctx.tree.n_leaves, extra_rho, cnt_rng)
+        if la_mode == "train":
+            # Menon et al. (2021) training-time LA: CE(z + tau * log(pi), y), predict argmax(z)
+            train_prior_shift = logit_adjust_tau * log_priors
+        else:
+            # Menon et al. (2021) post-hoc LA: train standard CE(z, y), predict argmax(z - tau * log(pi))
+            eval_logit_offset = -logit_adjust_tau * log_priors
 
     sigma = noise_multiplier(ctx.epsilon, ctx.delta, q, steps, extra_rho=extra_rho)
     rng = derived_rng(ctx.seed, "dp_sgd_la_probe" if logit_adjust_tau > 0.0 else "dp_sgd_probe")
@@ -228,23 +373,32 @@ def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> Mechanis
         weight = train_probe_torch(
             x_tr, y_tr, ctx.tree.n_leaves, sigma, rng,
             sample_rate=q, steps=steps, lr=lr, clip=clip,
-            nominal_size=nominal_int, radius=ctx.radius, momentum=momentum, device=device,
+            nominal_size=nominal_int, radius=ctx.radius, momentum=momentum,
+            weight_decay=weight_decay, lr_schedule=lr_schedule,
+            logit_prior_shift=train_prior_shift, device=device,
         )
     else:
         weight = train_probe(
             x_tr, y_tr, ctx.tree.n_leaves, sigma, rng,
             sample_rate=q, steps=steps, lr=lr, clip=clip,
             nominal_size=nominal_int, radius=ctx.radius, momentum=momentum,
+            weight_decay=weight_decay, lr_schedule=lr_schedule,
+            logit_prior_shift=train_prior_shift,
         )
-    cal = predict_probe(ctx.tree, weight, ctx.cache.x_cal, ctx.radius, logit_offset=logit_offset)
-    test = predict_probe(ctx.tree, weight, ctx.cache.x_test, ctx.radius, logit_offset=logit_offset)
+    cal = predict_probe(ctx.tree, weight, ctx.cache.x_cal, ctx.radius, logit_offset=eval_logit_offset)
+    test = predict_probe(ctx.tree, weight, ctx.cache.x_test, ctx.radius, logit_offset=eval_logit_offset)
     info = {
         "probe_sigma": sigma,
         "probe_steps": steps,
         "probe_sample_rate": q,
+        "probe_lr": lr,
+        "probe_momentum": momentum,
+        "probe_weight_decay": weight_decay,
+        "probe_lr_schedule": lr_schedule,
         "probe_device": device,
         "probe_extra_rho": extra_rho,
         "probe_logit_adjust_tau": logit_adjust_tau,
+        "probe_la_mode": la_mode if logit_adjust_tau > 0.0 else "none",
         "probe_epsilon_accountant": dpsgd_epsilon(sigma, q, steps, ctx.delta, extra_rho=extra_rho),
     }
     return MechanismOutput(cal, test, None, info)

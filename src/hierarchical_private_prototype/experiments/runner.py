@@ -147,13 +147,18 @@ def _context(geo: Geometry, cache: FeatureCache, truth: np.ndarray, epsilon: flo
             "backoff_mode",
             "z_threshold",
             "require_positive_count",
+            "parent_shrinkage",
             "probe_sample_rate",
             "probe_steps",
             "probe_lr",
             "probe_clip",
             "probe_momentum",
+            "probe_weight_decay",
+            "probe_lr_schedule",
             "probe_device",
             "probe_logit_adjust_tau",
+            "probe_la_mode",
+            "probe_prior_rho_share",
         )
         if k in cfg
     }
