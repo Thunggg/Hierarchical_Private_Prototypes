@@ -1,0 +1,146 @@
+{
+  "api_models": {},
+  "code_version": {
+    "git_commit": null,
+    "source_sha256": "b544067b2989f7eff3e307b64313ee0126089a8a6a2508c065b6b19e5307f931"
+  },
+  "config": {
+    "alpha": 0.1,
+    "backoff_mode": "calibrated",
+    "data": {
+      "root": "data/features/clip",
+      "synthetic": false
+    },
+    "datasets": [
+      "fgvc_aircraft"
+    ],
+    "delta": 1e-06,
+    "encoder": "clip",
+    "epsilons": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "floor_fraction": 0.01,
+    "gap_diagnostics": true,
+    "methods": [
+      "hpp",
+      "flat_noisy",
+      "flat_pdc",
+      "flat_matched",
+      "hier_uncorrected",
+      "dp_sgd"
+    ],
+    "probe_clip": 1.0,
+    "probe_device": "auto",
+    "probe_lr": 0.5,
+    "probe_nominal_sizes": {
+      "cifar100": null,
+      "imagenet_lt": 115846,
+      "inat2018": 54647
+    },
+    "probe_sample_rate": 0.01,
+    "probe_steps": 300,
+    "radius": 1.0,
+    "record_timing": true,
+    "resume": true,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "shares": null,
+    "suite": "main",
+    "threat_model": {
+      "adaptive_fraction": 0.1,
+      "delta": 1e-06,
+      "epsilons": [
+        0.5,
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  },
+  "config_name": "fgvc_aircraft_rq1",
+  "datasets": {
+    "fgvc_aircraft": {
+      "files": {
+        "manifest.json": "50b5d087dd438bb41248bb8a0f4a4b2af826631c87b80a511131d8bb81b816d3",
+        "x_cal.npy": "5a83f848c8d99eb682a837dc84d0bbb448e4da93bcf4240b026979d9a3d9382b",
+        "x_test.npy": "6433af2f2abb80924828cbfd3cb3f3dbb4ea46e14aaa4df284bdb1a749cc87a7",
+        "x_train.npy": "47b2aeaa384f36fb4ffa92a17cfbd4dbd5785f4da53b237334ae6943cabfacca",
+        "y_cal.npy": "a2d07810b52dd9759abac72567e856afa95f0414835e50430a3f0861a12d58d9",
+        "y_test.npy": "17048f43405483f02d6e3ba8bef14a25d6fc599d23e2640c282fee165d3b5a77",
+        "y_train.npy": "1f73a1834c6ba445b17191a98506074f2f8ece908c01c9344750af045432af96"
+      },
+      "path_name": "fgvc_aircraft"
+    }
+  },
+  "derived_outputs": [
+    "main_aggregate.csv",
+    "plots/rq1_preview.png"
+  ],
+  "end_time": "2026-12-22T21:35:25.836387+00:00",
+  "hardware": {
+    "cpu_count": 16,
+    "cuda": true,
+    "gpu": "NVIDIA A10G",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "system": "Linux"
+  },
+  "label": "real benchmark run",
+  "models": {
+    "fgvc_aircraft": {
+      "checkpoint": "openai/clip-vit-base-patch16",
+      "encoder": "clip",
+      "revision": "main"
+    }
+  },
+  "outputs": [
+    "main.csv",
+    "gap_diagnostics.csv"
+  ],
+  "package_versions": {
+    "PyYAML": "6.0.3",
+    "dp-accounting": "0.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "opacus": "1.6.0",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.16.0",
+    "transformers": "4.57.6"
+  },
+  "privacy": {
+    "accountant": "zCDP closed form (Bun & Steinke 2016), cross-checked with dp_accounting RDP",
+    "delta": 1e-06,
+    "epsilons": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "probe": {
+      "probe_clip": 1.0,
+      "probe_lr": 0.5,
+      "probe_sample_rate": 0.01,
+      "probe_steps": 300
+    }
+  },
+  "result_type": "real_experiment",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "start_time": "2026-12-22T21:33:54.986309+00:00",
+  "suite": "main"
+}

@@ -1,0 +1,5 @@
+eps=0.5: dp_accounting=1.841388, opacus=1.841431, diff=4.272461e-05
+eps=1.0: dp_accounting=1.277461, opacus=1.277466, diff=4.760742e-06
+eps=2.0: dp_accounting=0.950550, opacus=0.950241, diff=3.088989e-04
+eps=4.0: dp_accounting=0.735433, opacus=0.734997, diff=4.364929e-04
+eps=8.0: dp_accounting=0.577449, opacus=0.577381, diff=6.868362e-05

@@ -1,0 +1,14 @@
+{
+  "closed_form_objective_error": 2.23644345272244e-15,
+  "eigenvalues_match": true,
+  "general_pooling_kkt_certificate": true,
+  "general_pooling_max_relative_gap": 7.543191604499896e-06,
+  "label": "synthetic smoke-test output, not a paper result",
+  "max_relative_gap_to_numeric": 0.0,
+  "passed": true,
+  "pooled_programs": 0,
+  "pooling_never_triggered_under_hypotheses": true,
+  "programs": 48,
+  "q_over_c_equals_m0": true,
+  "statement": "Theorem 3 (Gaussian level allocation)"
+}

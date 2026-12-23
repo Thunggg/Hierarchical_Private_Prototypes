@@ -1,0 +1,8 @@
+{
+  "label": "synthetic smoke-test output, not a paper result",
+  "max_estimate_error": 8.881784197001252e-16,
+  "max_factor_error": 4.440892098500626e-16,
+  "outputs_consistent": true,
+  "passed": true,
+  "statement": "Lemma 1 (Recursive reconciliation) + Definition 1 (Tree consistency)"
+}

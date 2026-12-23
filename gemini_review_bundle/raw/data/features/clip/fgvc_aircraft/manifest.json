@@ -1,0 +1,522 @@
+{
+  "dataset": "fgvc_aircraft",
+  "class_paths": [
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 707",
+      "variant:707-320"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 727",
+      "variant:727-200"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-200"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-300"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-400"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-500"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-600"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-700"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-800"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 737",
+      "variant:737-900"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 747",
+      "variant:747-100"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 747",
+      "variant:747-200"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 747",
+      "variant:747-300"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 747",
+      "variant:747-400"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 757",
+      "variant:757-200"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 757",
+      "variant:757-300"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 767",
+      "variant:767-200"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 767",
+      "variant:767-300"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 767",
+      "variant:767-400"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 777",
+      "variant:777-200"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 777",
+      "variant:777-300"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A300",
+      "variant:A300B4"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A310",
+      "variant:A310"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A320",
+      "variant:A318"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A320",
+      "variant:A319"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A320",
+      "variant:A320"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A320",
+      "variant:A321"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A330",
+      "variant:A330-200"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A330",
+      "variant:A330-300"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A340",
+      "variant:A340-200"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A340",
+      "variant:A340-300"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A340",
+      "variant:A340-500"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A340",
+      "variant:A340-600"
+    ],
+    [
+      "manufacturer:Airbus",
+      "family:A380",
+      "variant:A380"
+    ],
+    [
+      "manufacturer:ATR",
+      "family:ATR-42",
+      "variant:ATR-42"
+    ],
+    [
+      "manufacturer:ATR",
+      "family:ATR-72",
+      "variant:ATR-72"
+    ],
+    [
+      "manufacturer:Antonov",
+      "family:An-12",
+      "variant:An-12"
+    ],
+    [
+      "manufacturer:British Aerospace",
+      "family:BAE 146",
+      "variant:BAE 146-200"
+    ],
+    [
+      "manufacturer:British Aerospace",
+      "family:BAE 146",
+      "variant:BAE 146-300"
+    ],
+    [
+      "manufacturer:British Aerospace",
+      "family:BAE-125",
+      "variant:BAE-125"
+    ],
+    [
+      "manufacturer:Beechcraft",
+      "family:Beechcraft 1900",
+      "variant:Beechcraft 1900"
+    ],
+    [
+      "manufacturer:Boeing",
+      "family:Boeing 717",
+      "variant:Boeing 717"
+    ],
+    [
+      "manufacturer:Lockheed Corporation",
+      "family:C-130",
+      "variant:C-130"
+    ],
+    [
+      "manufacturer:Douglas Aircraft Company",
+      "family:C-47",
+      "variant:C-47"
+    ],
+    [
+      "manufacturer:Canadair",
+      "family:CRJ-200",
+      "variant:CRJ-200"
+    ],
+    [
+      "manufacturer:Canadair",
+      "family:CRJ-700",
+      "variant:CRJ-700"
+    ],
+    [
+      "manufacturer:Canadair",
+      "family:CRJ-700",
+      "variant:CRJ-900"
+    ],
+    [
+      "manufacturer:Cessna",
+      "family:Cessna 172",
+      "variant:Cessna 172"
+    ],
+    [
+      "manufacturer:Cessna",
+      "family:Cessna 208",
+      "variant:Cessna 208"
+    ],
+    [
+      "manufacturer:Cessna",
+      "family:Cessna Citation",
+      "variant:Cessna 525"
+    ],
+    [
+      "manufacturer:Cessna",
+      "family:Cessna Citation",
+      "variant:Cessna 560"
+    ],
+    [
+      "manufacturer:Canadair",
+      "family:Challenger 600",
+      "variant:Challenger 600"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:DC-10",
+      "variant:DC-10"
+    ],
+    [
+      "manufacturer:Douglas Aircraft Company",
+      "family:DC-3",
+      "variant:DC-3"
+    ],
+    [
+      "manufacturer:Douglas Aircraft Company",
+      "family:DC-6",
+      "variant:DC-6"
+    ],
+    [
+      "manufacturer:Douglas Aircraft Company",
+      "family:DC-8",
+      "variant:DC-8"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:DC-9",
+      "variant:DC-9-30"
+    ],
+    [
+      "manufacturer:de Havilland",
+      "family:DH-82",
+      "variant:DH-82"
+    ],
+    [
+      "manufacturer:de Havilland",
+      "family:DHC-1",
+      "variant:DHC-1"
+    ],
+    [
+      "manufacturer:de Havilland",
+      "family:DHC-6",
+      "variant:DHC-6"
+    ],
+    [
+      "manufacturer:de Havilland",
+      "family:Dash 8",
+      "variant:DHC-8-100"
+    ],
+    [
+      "manufacturer:de Havilland",
+      "family:Dash 8",
+      "variant:DHC-8-300"
+    ],
+    [
+      "manufacturer:Robin",
+      "family:DR-400",
+      "variant:DR-400"
+    ],
+    [
+      "manufacturer:Dornier",
+      "family:Dornier 328",
+      "variant:Dornier 328"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:Embraer E-Jet",
+      "variant:E-170"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:Embraer E-Jet",
+      "variant:E-190"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:Embraer E-Jet",
+      "variant:E-195"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:EMB-120",
+      "variant:EMB-120"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:Embraer ERJ 145",
+      "variant:ERJ 135"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:Embraer ERJ 145",
+      "variant:ERJ 145"
+    ],
+    [
+      "manufacturer:Embraer",
+      "family:Embraer Legacy 600",
+      "variant:Embraer Legacy 600"
+    ],
+    [
+      "manufacturer:Eurofighter",
+      "family:Eurofighter Typhoon",
+      "variant:Eurofighter Typhoon"
+    ],
+    [
+      "manufacturer:Lockheed Martin",
+      "family:F-16",
+      "variant:F-16A/B"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:F/A-18",
+      "variant:F/A-18"
+    ],
+    [
+      "manufacturer:Dassault Aviation",
+      "family:Falcon 2000",
+      "variant:Falcon 2000"
+    ],
+    [
+      "manufacturer:Dassault Aviation",
+      "family:Falcon 900",
+      "variant:Falcon 900"
+    ],
+    [
+      "manufacturer:Fokker",
+      "family:Fokker 100",
+      "variant:Fokker 100"
+    ],
+    [
+      "manufacturer:Fokker",
+      "family:Fokker 50",
+      "variant:Fokker 50"
+    ],
+    [
+      "manufacturer:Fokker",
+      "family:Fokker 70",
+      "variant:Fokker 70"
+    ],
+    [
+      "manufacturer:Bombardier Aerospace",
+      "family:Global Express",
+      "variant:Global Express"
+    ],
+    [
+      "manufacturer:Gulfstream Aerospace",
+      "family:Gulfstream",
+      "variant:Gulfstream IV"
+    ],
+    [
+      "manufacturer:Gulfstream Aerospace",
+      "family:Gulfstream",
+      "variant:Gulfstream V"
+    ],
+    [
+      "manufacturer:British Aerospace",
+      "family:Hawk T1",
+      "variant:Hawk T1"
+    ],
+    [
+      "manufacturer:Ilyushin",
+      "family:Il-76",
+      "variant:Il-76"
+    ],
+    [
+      "manufacturer:Lockheed Corporation",
+      "family:L-1011",
+      "variant:L-1011"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:MD-11",
+      "variant:MD-11"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:MD-80",
+      "variant:MD-80"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:MD-80",
+      "variant:MD-87"
+    ],
+    [
+      "manufacturer:McDonnell Douglas",
+      "family:MD-90",
+      "variant:MD-90"
+    ],
+    [
+      "manufacturer:Fairchild",
+      "family:Metroliner",
+      "variant:Metroliner"
+    ],
+    [
+      "manufacturer:Beechcraft",
+      "family:King Air",
+      "variant:Model B200"
+    ],
+    [
+      "manufacturer:Piper",
+      "family:PA-28",
+      "variant:PA-28"
+    ],
+    [
+      "manufacturer:Cirrus Aircraft",
+      "family:SR-20",
+      "variant:SR-20"
+    ],
+    [
+      "manufacturer:Saab",
+      "family:Saab 2000",
+      "variant:Saab 2000"
+    ],
+    [
+      "manufacturer:Saab",
+      "family:Saab 340",
+      "variant:Saab 340"
+    ],
+    [
+      "manufacturer:Supermarine",
+      "family:Spitfire",
+      "variant:Spitfire"
+    ],
+    [
+      "manufacturer:Panavia",
+      "family:Tornado",
+      "variant:Tornado"
+    ],
+    [
+      "manufacturer:Tupolev",
+      "family:Tu-134",
+      "variant:Tu-134"
+    ],
+    [
+      "manufacturer:Tupolev",
+      "family:Tu-154",
+      "variant:Tu-154"
+    ],
+    [
+      "manufacturer:Yakovlev",
+      "family:Yak-42",
+      "variant:Yak-42"
+    ]
+  ],
+  "encoder": "clip",
+  "requested_encoder": "clip",
+  "checkpoint": "openai/clip-vit-base-patch16",
+  "revision": "main",
+  "source_manifest_sha256": "46a4c09c0a1160ed1b106cd55a8da9a4e480be0b13614065fd0cd4a73d488306",
+  "counts": {
+    "train": 6667,
+    "cal": 1633,
+    "test": 1700
+  },
+  "radius": 1.0,
+  "extract_seconds": 166.67888591800147,
+  "torch_version": "2.16.0+cu132",
+  "device": "cuda",
+  "device_name": "NVIDIA A10G",
+  "peak_gpu_bytes": 2052378624,
+  "cache_bytes": 20560768
+}

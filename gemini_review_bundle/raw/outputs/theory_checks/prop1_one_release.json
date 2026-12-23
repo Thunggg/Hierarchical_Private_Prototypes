@@ -1,0 +1,16 @@
+{
+  "accountant_epsilon_at_0.5": 0.4038321646315157,
+  "accountant_epsilon_at_1": 0.8372673716416383,
+  "accountant_epsilon_at_2": 1.7316535426817574,
+  "accountant_epsilon_at_4": 3.5731120985958764,
+  "accountant_epsilon_at_8": 7.352008579578766,
+  "accountant_not_looser": true,
+  "label": "synthetic smoke-test output, not a paper result",
+  "max_conversion_error": 8.881784197001252e-16,
+  "max_ledger_error": 1.1102230246251565e-16,
+  "max_variance_ratio_deviation": 0.014862797661647553,
+  "min_ks_pvalue": 0.07429895545240583,
+  "passed": true,
+  "statement": "Proposition 1 (One release)",
+  "tolerance": 0.06
+}

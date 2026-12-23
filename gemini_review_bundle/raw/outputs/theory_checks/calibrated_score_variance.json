@@ -1,0 +1,22 @@
+{
+  "dim": 16,
+  "draws": 6000,
+  "empirical_rel_err": 0.016638153051953996,
+  "empirical_var": [
+    0.02581269099256875,
+    0.0013827697106491934
+  ],
+  "estimated_rel_err": 0.0006349621835250707,
+  "exact_var": [
+    0.025635757275021865,
+    0.0014061657109646327
+  ],
+  "label": "synthetic smoke-test output, not a paper result",
+  "mean_estimated_var": [
+    0.0256194795386062,
+    0.0014055189923911323
+  ],
+  "passed": true,
+  "statement": "Anchor #23734 Eq. (25) (Conditional score variance)",
+  "tol": 0.10955364135157215
+}

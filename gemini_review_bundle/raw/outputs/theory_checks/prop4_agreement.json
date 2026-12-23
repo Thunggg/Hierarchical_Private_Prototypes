@@ -1,0 +1,15 @@
+{
+  "alpha": 0.1,
+  "contradictions_on_event": 0,
+  "event_failures": 3,
+  "failure_rate": 0.005,
+  "failure_rate_cp95": [
+    0.0010323095169951194,
+    0.014542042139563288
+  ],
+  "label": "synthetic smoke-test output, not a paper result",
+  "nonroot_claims_checked": 27048,
+  "passed": true,
+  "releases": 600,
+  "statement": "Proposition 4 (Simultaneous clean-score agreement)"
+}

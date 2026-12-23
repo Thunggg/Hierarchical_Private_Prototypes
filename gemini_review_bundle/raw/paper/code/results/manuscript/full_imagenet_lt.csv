@@ -1,0 +1,31 @@
+budget,method,many,medium,few,hier,distance,ece
+0.5,Flat noisy,\(7.8\mathbin{\pm}0.3\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(3.0\mathbin{\pm}0.1\),\(10.17\mathbin{\pm}0.18\),\(0.2\mathbin{\pm}0.1\)
+0.5,Flat PDC,{\boldmath \(34.1\mathbin{\pm}1.6\)},{\boldmath \(0.3\mathbin{\pm}0.0\)},{\boldmath \(0.0\mathbin{\pm}0.0\)},\(13.3\mathbin{\pm}0.6\),\(8.51\mathbin{\pm}0.05\),\(0.8\mathbin{\pm}0.4\)
+0.5,DP-SGD probe,\(1.1\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(0.4\mathbin{\pm}0.0\),\(11.72\mathbin{\pm}0.33\),{\boldmath \(0.0\mathbin{\pm}0.0\)}
+0.5,Hier. uncorrected,\(7.0\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(28.7\mathbin{\pm}2.2\),\(8.66\mathbin{\pm}0.09\),\(0.6\mathbin{\pm}0.2\)
+0.5,PDC + climb,\(11.6\mathbin{\pm}0.5\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},{\boldmath \(86.0\mathbin{\pm}1.5\)},{\boldmath \(7.21\mathbin{\pm}0.13\)},\(0.6\mathbin{\pm}0.1\)
+0.5,HPP,\(11.9\mathbin{\pm}0.9\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(83.8\mathbin{\pm}2.2\),\(7.27\mathbin{\pm}0.24\),\(0.2\mathbin{\pm}0.2\)
+1,Flat noisy,\(22.0\mathbin{\pm}0.3\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(8.5\mathbin{\pm}0.1\),\(8.73\mathbin{\pm}0.09\),\(0.4\mathbin{\pm}0.1\)
+1,Flat PDC,{\boldmath \(55.5\mathbin{\pm}3.2\)},{\boldmath \(5.4\mathbin{\pm}0.6\)},{\boldmath \(0.0\mathbin{\pm}0.0\)},\(24.0\mathbin{\pm}1.5\),\(7.11\mathbin{\pm}0.15\),\(0.8\mathbin{\pm}0.3\)
+1,DP-SGD probe,\(1.1\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(0.4\mathbin{\pm}0.0\),\(11.72\mathbin{\pm}0.33\),{\boldmath \(0.0\mathbin{\pm}0.0\)}
+1,Hier. uncorrected,\(18.6\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(30.2\mathbin{\pm}1.1\),\(7.50\mathbin{\pm}0.07\),\(0.6\mathbin{\pm}0.3\)
+1,PDC + climb,\(26.4\mathbin{\pm}3.5\),\(0.7\mathbin{\pm}0.3\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(84.0\mathbin{\pm}1.7\)},\(6.14\mathbin{\pm}0.17\),\(0.5\mathbin{\pm}0.1\)
+1,HPP,\(26.5\mathbin{\pm}0.7\),\(0.5\mathbin{\pm}0.2\),\(0.0\mathbin{\pm}0.0\),\(83.0\mathbin{\pm}0.8\),{\boldmath \(6.11\mathbin{\pm}0.19\)},\(0.5\mathbin{\pm}0.1\)
+2,Flat noisy,\(48.4\mathbin{\pm}0.5\),\(0.1\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(18.7\mathbin{\pm}0.2\),\(7.44\mathbin{\pm}0.04\),\(0.5\mathbin{\pm}0.1\)
+2,Flat PDC,{\boldmath \(61.2\mathbin{\pm}1.4\)},{\boldmath \(25.5\mathbin{\pm}0.1\)},{\boldmath \(0.1\mathbin{\pm}0.2\)},\(35.8\mathbin{\pm}0.6\),\(5.77\mathbin{\pm}0.11\),\(1.0\mathbin{\pm}0.1\)
+2,DP-SGD probe,\(1.1\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(0.4\mathbin{\pm}0.0\),\(11.72\mathbin{\pm}0.33\),{\boldmath \(0.0\mathbin{\pm}0.0\)}
+2,Hier. uncorrected,\(40.9\mathbin{\pm}0.4\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(36.7\mathbin{\pm}0.5\),\(6.48\mathbin{\pm}0.06\),\(0.7\mathbin{\pm}0.2\)
+2,PDC + climb,\(36.7\mathbin{\pm}1.2\),\(8.3\mathbin{\pm}0.2\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(82.4\mathbin{\pm}0.2\)},\(5.37\mathbin{\pm}0.08\),\(0.5\mathbin{\pm}0.1\)
+2,HPP,\(37.4\mathbin{\pm}1.8\),\(7.4\mathbin{\pm}1.3\),\(0.0\mathbin{\pm}0.0\),\(81.7\mathbin{\pm}1.2\),{\boldmath \(5.25\mathbin{\pm}0.05\)},\(0.7\mathbin{\pm}0.1\)
+4,Flat noisy,{\boldmath \(71.2\mathbin{\pm}0.1\)},\(6.7\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(30.6\mathbin{\pm}0.1\),\(6.07\mathbin{\pm}0.01\),\(0.7\mathbin{\pm}0.3\)
+4,Flat PDC,\(61.8\mathbin{\pm}0.2\),{\boldmath \(46.0\mathbin{\pm}0.3\)},{\boldmath \(2.4\mathbin{\pm}0.3\)},\(46.2\mathbin{\pm}0.2\),\(4.78\mathbin{\pm}0.05\),\(1.3\mathbin{\pm}0.2\)
+4,DP-SGD probe,\(1.1\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(0.4\mathbin{\pm}0.0\),\(11.73\mathbin{\pm}0.33\),{\boldmath \(0.0\mathbin{\pm}0.0\)}
+4,Hier. uncorrected,\(64.4\mathbin{\pm}0.2\),\(4.2\mathbin{\pm}0.3\),\(0.0\mathbin{\pm}0.0\),\(44.3\mathbin{\pm}0.1\),\(5.47\mathbin{\pm}0.00\),\(1.2\mathbin{\pm}0.3\)
+4,PDC + climb,\(41.8\mathbin{\pm}0.4\),\(21.9\mathbin{\pm}0.5\),\(0.3\mathbin{\pm}0.2\),{\boldmath \(81.3\mathbin{\pm}0.3\)},\(4.64\mathbin{\pm}0.13\),\(0.8\mathbin{\pm}0.0\)
+4,HPP,\(41.9\mathbin{\pm}2.5\),\(21.5\mathbin{\pm}0.6\),\(0.1\mathbin{\pm}0.1\),\(80.6\mathbin{\pm}0.6\),{\boldmath \(4.49\mathbin{\pm}0.06\)},\(0.7\mathbin{\pm}0.2\)
+8,Flat noisy,{\boldmath \(76.3\mathbin{\pm}0.1\)},\(25.2\mathbin{\pm}0.2\),\(0.0\mathbin{\pm}0.0\),\(41.4\mathbin{\pm}0.1\),\(5.01\mathbin{\pm}0.02\),\(0.9\mathbin{\pm}0.0\)
+8,Flat PDC,\(64.0\mathbin{\pm}0.4\),{\boldmath \(56.4\mathbin{\pm}0.3\)},{\boldmath \(17.6\mathbin{\pm}2.0\)},\(54.1\mathbin{\pm}0.1\),\(4.08\mathbin{\pm}0.06\),\(1.3\mathbin{\pm}0.1\)
+8,DP-SGD probe,\(1.1\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(0.0\mathbin{\pm}0.0\),\(0.4\mathbin{\pm}0.0\),\(11.74\mathbin{\pm}0.32\),{\boldmath \(0.0\mathbin{\pm}0.0\)}
+8,Hier. uncorrected,\(72.2\mathbin{\pm}0.1\),\(19.5\mathbin{\pm}0.1\),\(0.0\mathbin{\pm}0.0\),\(51.1\mathbin{\pm}0.1\),\(4.67\mathbin{\pm}0.01\),\(1.1\mathbin{\pm}0.1\)
+8,PDC + climb,\(49.3\mathbin{\pm}0.7\),\(36.0\mathbin{\pm}0.7\),\(5.8\mathbin{\pm}0.4\),{\boldmath \(78.3\mathbin{\pm}0.6\)},\(3.79\mathbin{\pm}0.03\),\(1.1\mathbin{\pm}0.0\)
+8,HPP,\(49.4\mathbin{\pm}0.6\),\(36.0\mathbin{\pm}0.1\),\(4.9\mathbin{\pm}0.2\),\(78.2\mathbin{\pm}0.1\),{\boldmath \(3.77\mathbin{\pm}0.01\)},\(1.2\mathbin{\pm}0.2\)

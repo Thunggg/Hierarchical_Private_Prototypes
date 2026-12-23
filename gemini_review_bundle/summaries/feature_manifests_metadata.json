@@ -1,0 +1,406 @@
+[
+  {
+    "dataset": "cifar100",
+    "encoder": "clip",
+    "requested_encoder": "clip",
+    "checkpoint": "openai/clip-vit-base-patch16",
+    "revision": "main",
+    "source_manifest_sha256": "6f12cce7a4ba217c823c9faa6fb5635f214a0bc61c3e44e269c8d7667000eca6",
+    "counts": {
+      "train": 10847,
+      "cal": 5000,
+      "test": 5000
+    },
+    "radius": 1.0,
+    "extract_seconds": 65.93993504600076,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2052378624,
+    "cache_bytes": 42862200,
+    "num_classes": 100,
+    "sample_class_paths": [
+      [
+        "superclass:4",
+        "fine:apple"
+      ],
+      [
+        "superclass:1",
+        "fine:aquarium_fish"
+      ],
+      [
+        "superclass:14",
+        "fine:baby"
+      ]
+    ]
+  },
+  {
+    "dataset": "fgvc_aircraft",
+    "encoder": "clip",
+    "requested_encoder": "clip",
+    "checkpoint": "openai/clip-vit-base-patch16",
+    "revision": "main",
+    "source_manifest_sha256": "46a4c09c0a1160ed1b106cd55a8da9a4e480be0b13614065fd0cd4a73d488306",
+    "counts": {
+      "train": 6667,
+      "cal": 1633,
+      "test": 1700
+    },
+    "radius": 1.0,
+    "extract_seconds": 166.67888591800147,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2052378624,
+    "cache_bytes": 20560768,
+    "num_classes": 100,
+    "sample_class_paths": [
+      [
+        "manufacturer:Boeing",
+        "family:Boeing 707",
+        "variant:707-320"
+      ],
+      [
+        "manufacturer:Boeing",
+        "family:Boeing 727",
+        "variant:727-200"
+      ],
+      [
+        "manufacturer:Boeing",
+        "family:Boeing 737",
+        "variant:737-200"
+      ]
+    ]
+  },
+  {
+    "dataset": "imagenet_lt",
+    "encoder": "clip",
+    "requested_encoder": "clip",
+    "checkpoint": "openai/clip-vit-base-patch16",
+    "revision": "main",
+    "source_manifest_sha256": "08b6ee7b9921c0d746d8cb381c3bfedc03a8e2f868c1244ead84c3f3fadca298",
+    "counts": {
+      "train": 115846,
+      "cal": 20000,
+      "test": 50000
+    },
+    "radius": 1.0,
+    "extract_seconds": 1413.6977616040022,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2052378624,
+    "cache_bytes": 382100144,
+    "num_classes": 1000,
+    "sample_class_paths": [
+      [
+        "n00001930",
+        "n00002684",
+        "n00003553",
+        "n00004258",
+        "n00004475",
+        "n00015388",
+        "n01466257",
+        "n01471682",
+        "n01473806",
+        "n02512053",
+        "n02514825",
+        "n02528163",
+        "n01428580",
+        "n01438208",
+        "n01439121",
+        "n01440764",
+        "class:n01440764"
+      ],
+      [
+        "n00001930",
+        "n00002684",
+        "n00003553",
+        "n00004258",
+        "n00004475",
+        "n00015388",
+        "n01466257",
+        "n01471682",
+        "n01473806",
+        "n02512053",
+        "n02514825",
+        "n02528163",
+        "n01428580",
+        "n01438208",
+        "n01439121",
+        "n01443537",
+        "class:n01443537"
+      ],
+      [
+        "n00001930",
+        "n00002684",
+        "n00003553",
+        "n00004258",
+        "n00004475",
+        "n00015388",
+        "n01466257",
+        "n01471682",
+        "n01473806",
+        "n02512053",
+        "n01480516",
+        "n01482071",
+        "n01482330",
+        "n01483522",
+        "n01484850",
+        "class:n01484850"
+      ]
+    ]
+  },
+  {
+    "dataset": "inat2018",
+    "encoder": "clip",
+    "requested_encoder": "clip",
+    "checkpoint": "openai/clip-vit-base-patch16",
+    "revision": "main",
+    "source_manifest_sha256": "955e26c2ee35af3478fde4814ea7a70a2aebff5d2c09dbd103fa799ba494ee80",
+    "counts": {
+      "train": 54647,
+      "cal": 1024,
+      "test": 2048
+    },
+    "radius": 1.0,
+    "extract_seconds": 700.0495486299988,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2052378624,
+    "cache_bytes": 118671032,
+    "num_classes": 1024,
+    "sample_class_paths": [
+      [
+        "kingdom:OMEYTF",
+        "phylum:LCNOVZ",
+        "class:AWKFTJ",
+        "order:COJORJ",
+        "family:JWPSXF",
+        "genus:HSDOMZ",
+        "species:8"
+      ],
+      [
+        "kingdom:OMEYTF",
+        "phylum:LCNOVZ",
+        "class:AWKFTJ",
+        "order:COJORJ",
+        "family:SXBPUR",
+        "genus:HNLCUX",
+        "species:9"
+      ],
+      [
+        "kingdom:OMEYTF",
+        "phylum:LCNOVZ",
+        "class:AWKFTJ",
+        "order:COJORJ",
+        "family:SXBPUR",
+        "genus:JVUWAN",
+        "species:16"
+      ]
+    ]
+  },
+  {
+    "dataset": "cifar100",
+    "encoder": "dinov2",
+    "requested_encoder": "dinov2",
+    "checkpoint": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "source_manifest_sha256": "6f12cce7a4ba217c823c9faa6fb5635f214a0bc61c3e44e269c8d7667000eca6",
+    "counts": {
+      "train": 10847,
+      "cal": 5000,
+      "test": 5000
+    },
+    "radius": 1.0,
+    "extract_seconds": 72.3902113410004,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2525015040,
+    "cache_bytes": 64209528,
+    "num_classes": 100,
+    "sample_class_paths": [
+      [
+        "superclass:4",
+        "fine:apple"
+      ],
+      [
+        "superclass:1",
+        "fine:aquarium_fish"
+      ],
+      [
+        "superclass:14",
+        "fine:baby"
+      ]
+    ]
+  },
+  {
+    "dataset": "fgvc_aircraft",
+    "encoder": "dinov2",
+    "requested_encoder": "dinov2",
+    "checkpoint": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "source_manifest_sha256": "46a4c09c0a1160ed1b106cd55a8da9a4e480be0b13614065fd0cd4a73d488306",
+    "counts": {
+      "train": 6667,
+      "cal": 1633,
+      "test": 1700
+    },
+    "radius": 1.0,
+    "extract_seconds": 172.7152812370041,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2525015040,
+    "cache_bytes": 30800768,
+    "num_classes": 100,
+    "sample_class_paths": [
+      [
+        "manufacturer:Boeing",
+        "family:Boeing 707",
+        "variant:707-320"
+      ],
+      [
+        "manufacturer:Boeing",
+        "family:Boeing 727",
+        "variant:727-200"
+      ],
+      [
+        "manufacturer:Boeing",
+        "family:Boeing 737",
+        "variant:737-200"
+      ]
+    ]
+  },
+  {
+    "dataset": "imagenet_lt",
+    "encoder": "dinov2",
+    "requested_encoder": "dinov2",
+    "checkpoint": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "source_manifest_sha256": "08b6ee7b9921c0d746d8cb381c3bfedc03a8e2f868c1244ead84c3f3fadca298",
+    "counts": {
+      "train": 115846,
+      "cal": 20000,
+      "test": 50000
+    },
+    "radius": 1.0,
+    "extract_seconds": 1367.1935046979997,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2525015040,
+    "cache_bytes": 572406448,
+    "num_classes": 1000,
+    "sample_class_paths": [
+      [
+        "n00001930",
+        "n00002684",
+        "n00003553",
+        "n00004258",
+        "n00004475",
+        "n00015388",
+        "n01466257",
+        "n01471682",
+        "n01473806",
+        "n02512053",
+        "n02514825",
+        "n02528163",
+        "n01428580",
+        "n01438208",
+        "n01439121",
+        "n01440764",
+        "class:n01440764"
+      ],
+      [
+        "n00001930",
+        "n00002684",
+        "n00003553",
+        "n00004258",
+        "n00004475",
+        "n00015388",
+        "n01466257",
+        "n01471682",
+        "n01473806",
+        "n02512053",
+        "n02514825",
+        "n02528163",
+        "n01428580",
+        "n01438208",
+        "n01439121",
+        "n01443537",
+        "class:n01443537"
+      ],
+      [
+        "n00001930",
+        "n00002684",
+        "n00003553",
+        "n00004258",
+        "n00004475",
+        "n00015388",
+        "n01466257",
+        "n01471682",
+        "n01473806",
+        "n02512053",
+        "n01480516",
+        "n01482071",
+        "n01482330",
+        "n01483522",
+        "n01484850",
+        "class:n01484850"
+      ]
+    ]
+  },
+  {
+    "dataset": "inat2018",
+    "encoder": "dinov2",
+    "requested_encoder": "dinov2",
+    "checkpoint": "facebook/dinov2-base",
+    "revision": "f9e44c814b77203eaa57a6bdbbd535f21ede1415",
+    "source_manifest_sha256": "955e26c2ee35af3478fde4814ea7a70a2aebff5d2c09dbd103fa799ba494ee80",
+    "counts": {
+      "train": 54647,
+      "cal": 1024,
+      "test": 2048
+    },
+    "radius": 1.0,
+    "extract_seconds": 699.5483726079983,
+    "torch_version": "2.16.0+cu132",
+    "device": "cuda",
+    "device_name": "NVIDIA A10G",
+    "peak_gpu_bytes": 2525015040,
+    "cache_bytes": 177775288,
+    "num_classes": 1024,
+    "sample_class_paths": [
+      [
+        "kingdom:OMEYTF",
+        "phylum:LCNOVZ",
+        "class:AWKFTJ",
+        "order:COJORJ",
+        "family:JWPSXF",
+        "genus:HSDOMZ",
+        "species:8"
+      ],
+      [
+        "kingdom:OMEYTF",
+        "phylum:LCNOVZ",
+        "class:AWKFTJ",
+        "order:COJORJ",
+        "family:SXBPUR",
+        "genus:HNLCUX",
+        "species:9"
+      ],
+      [
+        "kingdom:OMEYTF",
+        "phylum:LCNOVZ",
+        "class:AWKFTJ",
+        "order:COJORJ",
+        "family:SXBPUR",
+        "genus:JVUWAN",
+        "species:16"
+      ]
+    ]
+  }
+]

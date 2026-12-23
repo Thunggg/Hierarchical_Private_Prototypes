@@ -1,0 +1,14 @@
+{
+  "four_leaf_example_exact": true,
+  "internal_condition_nodes": 1,
+  "internal_improves_when_condition_holds": true,
+  "label": "synthetic smoke-test output, not a paper result",
+  "leaf_lower_bound_holds": true,
+  "leaf_penalty_strict": true,
+  "max_rel_count_risk_error": 0.025983515744866126,
+  "max_rel_sum_risk_error": 0.016716435883222802,
+  "passed": true,
+  "statement": "Theorem 2 (Equal-budget error), linear part",
+  "tolerance_count": 0.1341640786499874,
+  "tolerance_sum": 0.04743416490252569
+}

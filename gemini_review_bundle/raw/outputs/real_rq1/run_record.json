@@ -1,0 +1,183 @@
+{
+  "api_models": {},
+  "code_version": {
+    "git_commit": null,
+    "source_sha256": "b544067b2989f7eff3e307b64313ee0126089a8a6a2508c065b6b19e5307f931"
+  },
+  "config": {
+    "alpha": 0.1,
+    "backoff_mode": "calibrated",
+    "data": {
+      "root": "data/features/clip",
+      "synthetic": false
+    },
+    "datasets": [
+      "inat2018",
+      "imagenet_lt",
+      "cifar100"
+    ],
+    "delta": 1e-06,
+    "encoder": "clip",
+    "epsilons": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "floor_fraction": 0.01,
+    "gap_diagnostics": true,
+    "methods": [
+      "hpp",
+      "flat_noisy",
+      "flat_pdc",
+      "flat_matched",
+      "hier_uncorrected",
+      "dp_sgd",
+      "dp_sgd_la"
+    ],
+    "probe_clip": 1.0,
+    "probe_device": "auto",
+    "probe_lr": 0.5,
+    "probe_nominal_sizes": {
+      "cifar100": null,
+      "imagenet_lt": 115846,
+      "inat2018": 54647
+    },
+    "probe_sample_rate": 0.01,
+    "probe_steps": 300,
+    "radius": 1.0,
+    "record_timing": true,
+    "resume": true,
+    "seeds": [
+      11,
+      29,
+      47
+    ],
+    "shares": null,
+    "suite": "main",
+    "threat_model": {
+      "adaptive_fraction": 0.1,
+      "delta": 1e-06,
+      "epsilons": [
+        0.5,
+        1,
+        2,
+        4,
+        8
+      ]
+    }
+  },
+  "config_name": "rq1",
+  "datasets": {
+    "cifar100": {
+      "files": {
+        "manifest.json": "4c6be8b55decfa192c4520321f58efd4f5d59cfa649453f6734a3c8085294fbc",
+        "x_cal.npy": "3cdd33cdfc60c1e7222dae60931f096e0e6d7a3134b55e34fb980ee7c3e0f10b",
+        "x_test.npy": "f34c36c58585be2be98bd02bdb03d64d4a949e0faab5a02f4690abbde2eb0c50",
+        "x_train.npy": "d71fa2c1f8aad2e877da543b60b0164d7eaff7e11ef204865b91c098ef427249",
+        "y_cal.npy": "7bf43e02a158a6c846e55012c48409c940d6eb9f341b310fffb8790d86d3feef",
+        "y_test.npy": "7bf43e02a158a6c846e55012c48409c940d6eb9f341b310fffb8790d86d3feef",
+        "y_train.npy": "e8dc06295f1a69e11a9b6695523d9037c242d99b5ed7c21c91af333fcb106c31"
+      },
+      "path_name": "cifar100"
+    },
+    "imagenet_lt": {
+      "files": {
+        "manifest.json": "80ec5085077d9fa309a56de1b6d5138e71dcb1d051e86668528fe3aecaef788c",
+        "x_cal.npy": "94f38e11479289bf63b39e4967a1f0e62b7deef700d822edca10c7b7072a7591",
+        "x_test.npy": "ac5995b980cfd305682768f5dd02e53f266b82348e57d053a9f86850d421fd83",
+        "x_train.npy": "3bac7e58bd441fd846a61528f9a2ea56cc5dfa970b5d0e4d891469519c903f16",
+        "y_cal.npy": "d5539e99ddd5fec03893728c758c8918443491a1fe6d5d0f0189e50a1449dddb",
+        "y_test.npy": "186361171a139f8617d3ce725b06a01cbc9ae9eac739098b93dc6261ee7aacbe",
+        "y_train.npy": "9a087049fbe5f456ddfd209576ee73dfccd37f0e31f3df999f1481f4107ee44d"
+      },
+      "path_name": "imagenet_lt"
+    },
+    "inat2018": {
+      "files": {
+        "manifest.json": "524130a0fede4e282bdc8a68d9c628bce93cdb76ad8da6553c565550f554765d",
+        "x_cal.npy": "5479921303b95389c3759366341f7ddc6711fe4c0987f25c504724ed61f84e36",
+        "x_test.npy": "a0bd36fa08e4e602f956539a335e6d8d97a1e5dd567cd3841a11b835d08d9452",
+        "x_train.npy": "499cf3eabf96e678500f45e2a2ae4e348ed5eb0716a732afb54dc91d72f69904",
+        "y_cal.npy": "27e2935cb98e5eb3fb0264594106564a3e83ce74e1ed36de78fe986cbd63fb9c",
+        "y_test.npy": "6807371a295bae95605bc586d2281c69e7ff17c1c72c679e0f8855f83200c179",
+        "y_train.npy": "591fade358180e6fa238c0d378978d3a9eed6a875ca703233d0fce38550f5f37"
+      },
+      "path_name": "inat2018"
+    }
+  },
+  "derived_outputs": [
+    "main_aggregate.csv",
+    "plots/rq1_preview.png"
+  ],
+  "end_time": "2026-12-22T18:03:23.646548+00:00",
+  "hardware": {
+    "cpu_count": 16,
+    "cuda": true,
+    "gpu": "NVIDIA A10G",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "system": "Linux"
+  },
+  "label": "real benchmark run",
+  "models": {
+    "cifar100": {
+      "checkpoint": "openai/clip-vit-base-patch16",
+      "encoder": "clip",
+      "revision": "main"
+    },
+    "imagenet_lt": {
+      "checkpoint": "openai/clip-vit-base-patch16",
+      "encoder": "clip",
+      "revision": "main"
+    },
+    "inat2018": {
+      "checkpoint": "openai/clip-vit-base-patch16",
+      "encoder": "clip",
+      "revision": "main"
+    }
+  },
+  "outputs": [
+    "main.csv",
+    "gap_diagnostics.csv"
+  ],
+  "package_versions": {
+    "PyYAML": "6.0.3",
+    "dp-accounting": "0.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "opacus": "1.6.0",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.16.0",
+    "transformers": "4.57.6"
+  },
+  "privacy": {
+    "accountant": "zCDP closed form (Bun & Steinke 2016), cross-checked with dp_accounting RDP",
+    "delta": 1e-06,
+    "epsilons": [
+      0.5,
+      1,
+      2,
+      4,
+      8
+    ],
+    "probe": {
+      "probe_clip": 1.0,
+      "probe_lr": 0.5,
+      "probe_sample_rate": 0.01,
+      "probe_steps": 300
+    }
+  },
+  "result_type": "real_experiment",
+  "seeds": [
+    11,
+    29,
+    47
+  ],
+  "start_time": "2026-12-22T17:28:38.597634+00:00",
+  "suite": "main"
+}

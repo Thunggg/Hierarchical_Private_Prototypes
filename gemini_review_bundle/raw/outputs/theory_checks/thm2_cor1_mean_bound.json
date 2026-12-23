@@ -1,0 +1,28 @@
+{
+  "bound_rows": [
+    {
+      "bound": 4.800365538622776,
+      "empirical": 0.2962531791336449,
+      "rho": 0.05
+    },
+    {
+      "bound": 0.2637516592901898,
+      "empirical": 0.02436479546997283,
+      "rho": 0.5
+    },
+    {
+      "bound": 0.026373495656320238,
+      "empirical": 0.0023642060066085455,
+      "rho": 5.0
+    }
+  ],
+  "coherent_mean_mse": 2.3604114508166952e-05,
+  "coherent_over_flat_factor": 1.1082251082251082,
+  "corollary_holds": true,
+  "flat_mean_mse": 2.1371447582869482e-05,
+  "label": "synthetic smoke-test output, not a paper result",
+  "passed": true,
+  "small_noise_ratio": 0.9993342948459687,
+  "small_noise_tolerance": 0.15491933384829668,
+  "statement": "Theorem 2 Eq. (msebound) + small-noise term; Corollary 1"
+}

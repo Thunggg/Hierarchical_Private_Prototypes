@@ -1,0 +1,65 @@
+{
+  "api_models": {},
+  "code_version": {
+    "git_commit": null,
+    "source_sha256": "b544067b2989f7eff3e307b64313ee0126089a8a6a2508c065b6b19e5307f931"
+  },
+  "config": {
+    "checks": [
+      "calibrated_score_variance",
+      "lemma1_def1_recursion_consistency",
+      "prop1_one_release",
+      "prop4_agreement",
+      "thm2_cor1_mean_bound",
+      "thm2_equal_budget_linear",
+      "thm3_allocation"
+    ],
+    "quick": false
+  },
+  "datasets": {},
+  "end_time": "2026-12-22T17:27:24.687062+00:00",
+  "hardware": {
+    "cpu_count": 16,
+    "cuda": true,
+    "gpu": "NVIDIA A10G",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "python": "3.12.3",
+    "system": "Linux"
+  },
+  "label": "synthetic smoke-test output, not a paper result",
+  "models": {},
+  "outputs": [
+    "prop1_one_release.json",
+    "lemma1_def1_recursion_consistency.json",
+    "thm2_equal_budget_linear.json",
+    "thm2_cor1_mean_bound.json",
+    "thm3_allocation.json",
+    "prop4_agreement.json",
+    "calibrated_score_variance.json",
+    "summary.json"
+  ],
+  "package_versions": {
+    "PyYAML": "6.0.3",
+    "dp-accounting": "0.6.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "opacus": "1.6.0",
+    "pandas": "3.0.5",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.18.1",
+    "torch": "2.16.0",
+    "transformers": "4.57.6"
+  },
+  "result_type": "synthetic_smoke_test",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "start_time": "2026-12-22T17:27:18.258651+00:00",
+  "suite": "theory_checks"
+}

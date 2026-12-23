@@ -1,0 +1,6 @@
+method,many,medium,few,hier,distance,ece
+Flat noisy,\(28.5\mathbin{\pm}1.2\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(2.7\mathbin{\pm}0.1\),\(8.26\mathbin{\pm}0.04\),\(0.6\mathbin{\pm}0.3\)
+Flat PDC,{\boldmath \(58.9\mathbin{\pm}4.3\)},{\boldmath \(1.0\mathbin{\pm}0.3\)},{\boldmath \(0.0\mathbin{\pm}0.0\)},\(6.1\mathbin{\pm}0.6\),\(8.07\mathbin{\pm}0.28\),\(1.2\mathbin{\pm}0.4\)
+DP-SGD probe,\(5.4\mathbin{\pm}0.6\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(0.5\mathbin{\pm}0.1\),\(10.76\mathbin{\pm}0.19\),{\boldmath \(0.1\mathbin{\pm}0.0\)}
+Hier. uncorrected,\(24.3\mathbin{\pm}0.3\),\(0.0\mathbin{\pm}0.0\),{\boldmath \(0.0\mathbin{\pm}0.0\)},\(22.0\mathbin{\pm}2.1\),\(7.23\mathbin{\pm}0.16\),\(1.4\mathbin{\pm}0.1\)
+HPP,\(29.2\mathbin{\pm}3.3\),\(0.2\mathbin{\pm}0.1\),{\boldmath \(0.0\mathbin{\pm}0.0\)},{\boldmath \(74.8\mathbin{\pm}4.7\)},{\boldmath \(5.37\mathbin{\pm}0.23\)},\(3.3\mathbin{\pm}1.1\)

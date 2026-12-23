@@ -1,0 +1,9 @@
+{
+  "calibrated_score_variance": true,
+  "lemma1_def1_recursion_consistency": true,
+  "prop1_one_release": true,
+  "prop4_agreement": true,
+  "thm2_cor1_mean_bound": true,
+  "thm2_equal_budget_linear": true,
+  "thm3_allocation": true
+}
