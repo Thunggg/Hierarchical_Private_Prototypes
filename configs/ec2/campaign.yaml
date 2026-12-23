@@ -1,0 +1,4 @@
+# Order of the full EC2 campaign used by scripts/run_all_ec2.sh (CLIP primary, then DINOv2).
+data_root_clip: /data/hpp/features/clip
+data_root_dinov2: /data/hpp/features/dinov2
+configs: [rq1.yaml, rq2.yaml, rq3.yaml, sensitivity/dinov2_rq1.yaml]

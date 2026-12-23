@@ -1,0 +1,6 @@
+inherits: backoff.yaml
+datasets: [synthetic]
+epsilons: [1]
+seeds: [11, 29, 47]
+data: {synthetic: true, root: null, synthetic_spec: {branching: [4, 4], dim: 24, seed: 1503, unbalanced: true}}
+record_timing: false

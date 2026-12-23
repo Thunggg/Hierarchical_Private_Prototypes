@@ -1,0 +1,31 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=\textwidth,y=1cm]
+\path[use as bounding box] (0,0) rectangle (1,5.22);
+\foreach \x/\ttl in {.12/Assumptions,.37/Identities,.62/Results,.87/Evaluation}{
+ \node[font=\footnotesize\bfseries] at (\x,4.93) {\ttl};
+}
+\foreach \y/\n/\txt in {4.17/A/{Add/remove records},2.97/B/{Gaussian node noise},1.77/C/{Balanced frontiers},.57/D/{Bounded query features}}{
+ \node[honest,text width=.193\textwidth] (\n) at (.12,\y) {\txt};
+}
+\foreach \y/\n/\txt in {4.17/E/{Frontier sensitivity},2.97/F/{WLS covariance},1.77/G/{Nested projectors},.57/H/{Simultaneous score radii}}{
+ \node[box,text width=.193\textwidth] (\n) at (.37,\y) {\txt};
+}
+\foreach \y/\n/\txt in {4.17/I/{One-release DP},2.97/J/{Equal-budget MSE},1.77/K/{Closed-form split},.57/L/{Clean-score agreement}}{
+ \node[guarantee,text width=.193\textwidth] (\n) at (.62,\y) {\txt};
+}
+\foreach \y/\n/\txt in {4.17/M/{Matched privacy},2.97/N/{Rare-leaf diagnostics},1.77/O/{Allocation sweep},.57/P/{Coverage and ECE}}{
+ \node[proposed,text width=.193\textwidth] (\n) at (.87,\y) {\txt};
+}
+\foreach \from/\to in {A/E,B/F,C/G,D/H,E/I,F/J,G/K,H/L,I/M,J/N,K/O,L/P}{
+ \draw[link] (\from.east) -- (\to.west);
+}
+\draw[control] (F.south) -- (G.north);
+\draw[control] (G.south) -- (H.north);
+\end{tikzpicture}
+\caption{\textbf{The release covariance links allocation, prototype error and score uncertainty.}
+The rows map assumptions and identities to results and their corresponding checks.
+The dashed dependency from nested projectors to score radii passes through the resulting covariance when using the balanced split. General-tree radii can use the WLS covariance directly.}
+\label{fig:dependencies}
+\end{figure}
+

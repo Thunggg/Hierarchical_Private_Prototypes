@@ -1,0 +1,23 @@
+\begin{algorithm}[tb]
+\caption{Hierarchical Private Prototypes}
+\label{alg:hpp}
+\begin{algorithmic}[1]
+\STATE Bound frozen training and query features.
+\STATE Generate per-depth Gaussian sums and counts \eqref{eq:release}.
+\STATE Reconcile statistics and compute \(h\) by \eqref{eq:wls}.
+\STATE Form \(g\) by \eqref{eq:pdc}; form \(E,c\) by \eqref{eq:radius} (certified) or \(\widehat{\operatorname{Var}}[g]\) by \eqref{eq:scorevar} (calibrated).
+\STATE \(v\gets\arg\max_{u\in V_L} g_u(x)\).
+\WHILE{\(v\ne\mathrm{root}\)}
+  \IF{mode is \emph{certified}}
+    \STATE \(\mathrm{ok}\gets \bigl(\widehat n_v>c_v\bigr)\ \land\ \bigl(g_v(x)-E_v>\max_{w\in V_{\ell(v)}\setminus\{v\}}(g_w(x)+E_w)\bigr)\).
+  \ELSE
+    \STATE \(\mathrm{ok}\gets \bigl(z_v(x)>\Phi^{-1}(1-\alpha)\bigr)\) via \eqref{eq:zmargin}.
+  \ENDIF
+  \IF{\(v\) is eligible \textbf{and} \(\mathrm{ok}\)}
+    \STATE \textbf{return} canonical label of \(v\)
+  \ENDIF
+  \STATE \(v\gets\mathrm{parent}(v)\).
+\ENDWHILE
+\STATE \textbf{return} root
+\end{algorithmic}
+\end{algorithm}

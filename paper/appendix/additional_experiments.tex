@@ -1,0 +1,42 @@
+\section{Additional Experiments and Reporting Protocol}
+\label{app:experiments}
+Figure~\ref{fig:evalflow} gives the benchmark flow. The earlier iNaturalist benchmark documents the collection process and class imbalance \citep{vanhorn18}. ImageNet organizes visual concepts around WordNet synsets \citep{deng09}. Figure~\ref{fig:sweeps} defines the outcome plots. Independent mechanism seeds are 11, 29 and 47. Share the Gaussian transcript for within-release ablations and the same benchmark split across all methods. Each epsilon, seed and alternative mechanism represents a separate public-benchmark simulation. For genuinely private training data, deploy one predeclared release; publishing multiple alternatives or benchmark aggregates from a private training set requires separate accounting.
+
+\subsection{Dataset manifests and usage}
+\begin{table}[ht]
+\centering
+\caption{\textbf{The manifests use fixed labels, image lists and public hierarchy choices.} Run-specific sample counts and file hashes are recorded by the preparation commands.}
+\label{tab:datasets}
+\begin{tabular}{p{.18\textwidth}p{.35\textwidth}p{.39\textwidth}}
+\toprule
+Dataset & Planned partition & Access and use \\
+\midrule
+iNaturalist 2018 & Hash-select 1,024 species from 8,142. The verified manifests yield 54,647 training, 1,024 calibration, and 2,048 test images. & Competition terms limit use to noncommercial research and education, and prohibit image distribution \citep{inat18}. Keep images and caches local. \\
+ImageNet-LT & Official 115,846-image train, 20,000-image validation, and 50,000-image test lists where available. Map official class order to WordNet synsets. & Obtain ILSVRC images under the ImageNet terms for approved use. Verify restrictions before redistributing any image or derivative. \\
+CIFAR-100 & 50,000 train and 10,000 test before thinning. Per-class training targets decrease geometrically from 500 to 5. Split the balanced test set equally for calibration and final evaluation. & The original Toronto page distributes the data without a named blanket image reuse license. Preserve source terms and keep training data local. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Hierarchy construction.}
+iNaturalist uses the publicly supplied kingdom-to-species ranks, qualifying each shared name by its parent path. WordNet noun hypernyms can have multiple parents. Choose shortest root path with lexicographic synset names as tie-breakers and add a distinct class terminal even when one benchmark synset is another's ancestor. CIFAR uses its official fine-to-coarse mapping. The resulting original edge lists, unary padding convention and class ordering are recorded. Evaluate path length on the original tree for each stress condition. Compare algorithms within the same condition, since stress changes the tree-distance scale.
+
+\paragraph{Public calibration and shot groups.}
+Split external validation by image ID within label when a separate test split is missing. In all cases, isolate calibration from final test. Shot group definitions come from the predeclared public benchmark training manifests. Exporting true shot counts or clean-to-private diagnostics from a sensitive deployment would require its own analysis. Report absolute differences in percentage points, paired across seeds. The primary summary includes mean and sample SD, and the full CSV keeps per-seed estimates.
+
+\subsection{Mechanism controls}
+The default level weights put one unit on each node MSE. Compute the public-objective split subject to at least \(0.01/(L+1)\) of total \(\rho\) per depth. The comparison set includes uniform, the balanced closed form with a one-percent uniform mix for a padded balanced control, and four choices of the deepest-level share (0.2, 0.4, 0.6, 0.8), allocating the rest uniformly. Reuse \(\gamma\), feature dimension and privacy accountant across all prototype variants. For the linear probe, use capped per-record gradient norm one, fixed Poisson sample probability 0.01, 300 steps and learning rate 0.5. Calibrate the noise multiplier with a subsampled Gaussian RDP accountant. Use no private early stopping and no private batch-size normalization. Log \(\varepsilon,\delta\) and the applicable budget shares or probe parameters for each row.
+
+\subsection{Ablations and adaptive query stress}
+The consistency, correction and back-off ablations change one component at a time. Preserve the independent flat raw baseline, flat PDC, the linear probe and the hierarchical uncorrected baseline in the reporting grid. An external validation sweep uses \(\alpha\in\{.01,.05,.10,.20,.40\}\), with .10 the fixed default. Report root frequency and nonroot ECE to make trivial fallback visible. Report forced-leaf accuracy before any back-off. Compare coverage at like depth by examining all \(\alpha\) values. The DP-SGD probe is evaluated as a leaf classifier. Separate stress conditions contract one internal level or insert three intermediate levels on a public hashed subset of branches. A paired depth-only padding control can distinguish taxonomy changes from accounting effects.
+
+The adaptive observer sees the released classifier and chooses the bottom decile of queries by leaf interval slack after scoring each public unlabeled candidate once. A seeded uniformly drawn subset of the same size is the control. Ground-truth labels are looked up only after selection. This selection stress tests whether ambiguous queries expose poor utility or trivial back-off. It does not alter private records or represent a claim about membership leakage. The simultaneous release event in Proposition~\ref{prop:agreement} covers any query ordering. Validate the event itself on a synthetic balanced control with repeated independent Gaussian draws and privately unused clean references.
+
+\subsection{Cost and reproducibility}
+Use one 32 GB RTX 5000 Ada for feature extraction and a CPU with 41 GB system RAM for all other steps. Record preprocessing and extraction time, cache size, prototype release time, CPU probe time and batch inference time separately. Table~\ref{tab:grid} records the full main grid coverage. Before reporting benchmark values, check dataset manifests and terms, hierarchy hashes, released configuration, seed-level CSVs, accountant outputs, mean and SD aggregation, scope of any non-public diagnostics, and hardware/software manifests.
+\input{figures/fig_experimental_setup}
+\input{figures/pgfplots_results}
+\input{figures/grid_table}
+The complete outcome grids are Tables~\ref{tab:full-inat2018}, \ref{tab:full-imagenet_lt}, and \ref{tab:full-cifar100}.
+\input{figures/full_result_tables}
+

@@ -1,0 +1,5 @@
+# Diagnostic sensitivity: original Eq. (4) certified back-off (Proposition 4 / finding B1).
+# Reports leaf_frontier_blocked and blocked_levels alongside empirical utility.
+inherits: ../rq1.yaml
+backoff_mode: certified
+gap_diagnostics: false

@@ -1,0 +1,30 @@
+\begin{table}[ht]
+\centering
+\caption{\textbf{The protocol crosses five privacy budgets with three datasets.}
+Entries record the number of complete main-grid seeds per budget. The per-seed CSV records all metrics and methods.}
+\label{tab:grid}
+% Generated from code/results/main.csv by code/report.py.
+\IfFileExists{code/results/manuscript/grid_table.csv}{%
+  \pgfplotstabletypeset[col sep=comma,string type,columns={data,e05,e1,e2,e4,e8},
+    columns/data/.style={column name=Dataset,column type=l},
+    columns/e05/.style={column name={0.5}},columns/e1/.style={column name={1}},
+    columns/e2/.style={column name={2}},columns/e4/.style={column name={4}},
+    columns/e8/.style={column name={8}},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every last row/.style={after row=\bottomrule}]{code/results/manuscript/grid_table.csv}%
+}{%
+\begin{tabular}{lccccc}
+\toprule
+Dataset & 0.5 & 1 & 2 & 4 & 8 \\
+\midrule
+iNaturalist 2018 subset & -- & -- & -- & -- & -- \\
+ImageNet-LT & -- & -- & -- & -- & -- \\
+CIFAR-100 & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize\textit{Placeholder / expected trend only; replace with actual experimental results before submission.}}
+}
+\end{table}
+

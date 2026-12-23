@@ -1,0 +1,45 @@
+\newcommand{\hpptabledata}[2]{%
+\begin{table}[htp]
+\centering
+\setlength{\tabcolsep}{4pt}
+\caption{\textbf{Matched-budget outcome grid for #1.}
+Rates are percentages and distance is in edges. Complete entries give the mean and sample SD over three seeds.}
+\label{tab:full-#2}
+% Generated from code/results/main.csv by code/report.py.
+\IfFileExists{code/results/manuscript/full_#2.csv}{%
+  \pgfplotstabletypeset[col sep=comma,string type,
+    columns={budget,method,many,medium,few,hier,distance,ece},
+    columns/budget/.style={column name={\(\varepsilon\)},column type=c},
+    columns/method/.style={column name=Method,column type=l},
+    columns/many/.style={column name={Many \(\uparrow\)},column type=c},
+    columns/medium/.style={column name={Medium \(\uparrow\)},column type=c},
+    columns/few/.style={column name={Few \(\uparrow\)},column type=c},
+    columns/hier/.style={column name={Hier.\ \(\uparrow\)},column type=c},
+    columns/distance/.style={column name={Distance \(\downarrow\)},column type=c},
+    columns/ece/.style={column name={ECE \(\downarrow\)},column type=c},
+    every head row/.style={before row=\toprule,after row=\midrule},
+    every nth row={6[6]}{before row=\addlinespace[2pt]},
+    every last row/.style={after row=\bottomrule}]{code/results/manuscript/full_#2.csv}%
+}{%
+\begin{tabular}{ccccccc}
+\toprule
+\(\varepsilon\) & Many \(\uparrow\) & Medium \(\uparrow\) & Few \(\uparrow\) &
+Hier.\ \(\uparrow\) & Distance \(\downarrow\) & ECE \(\downarrow\) \\
+\midrule
+0.5 & -- & -- & -- & -- & -- & -- \\
+1 & -- & -- & -- & -- & -- & -- \\
+2 & -- & -- & -- & -- & -- & -- \\
+4 & -- & -- & -- & -- & -- & -- \\
+8 & -- & -- & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\footnotesize\textit{Placeholder / expected trend only; replace with actual experimental results before submission.}}
+}
+\end{table}
+}
+\hpptabledata{iNaturalist 2018}{inat2018}
+\hpptabledata{ImageNet-LT}{imagenet_lt}
+\hpptabledata{CIFAR-100}{cifar100}
+

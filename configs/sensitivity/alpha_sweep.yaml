@@ -1,0 +1,4 @@
+# External validation sweep of the declared release error alpha (App. B), original tree only.
+inherits: ../rq3.yaml
+tree_stress: [original]
+ablations: []

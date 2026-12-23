@@ -1,0 +1,11 @@
+\section{Preliminaries and Problem Setup}
+\label{sec:setup}
+A public rooted tree has leaves \(\mathcal L\), nodes \(V\), and frontiers \(V_0,\ldots,V_L\) indexed from the root. Pad a short leaf with an evaluation-transparent unary chain before allocating noise, so every record contributes at every depth. A padded node is identified with its original leaf for prediction semantics and tree distance. Let \(K=|\mathcal L|\), \(m_v\) count descendant leaves, and \(A_v\in\{0,1\}^K\) indicate them. Stacking the rows gives \(A\in\mathbb R^{|V|\times K}\), with an identity block at depth \(L\). A frozen public encoder \(\phi\) gives features \(x\in\mathbb R^d\) normalized to norm \(R>0\) for nonzero outputs. A curator holds \(D=\{(x_i,y_i)\}\) and wants to release a predictor taking values in \(V\).
+For node \(v\), let \(n_v=\sum_{i:y_i\in v}1\), \(S_v=\sum_{i:y_i\in v}x_i\), and \(\mu_v=S_v/n_v\) when \(n_v>0\). Define \(y_i\in v\) to mean that \(v\) is an ancestor of \(y_i\), allowing equality. The empirical mean satisfies \(\|\mu_v\|\le R\).
+
+\begin{definition}[Tree consistency]
+A node vector is consistent if every parent equals the sum of its children, or equivalently if the vector belongs to the column space of \(A\). Counts and each coordinate of the feature sums are consistent.
+\end{definition}
+
+\input{sections/threat_model}
+\input{sections/gap_study}

@@ -1,0 +1,8 @@
+\begin{abstract}
+A one-shot example-level differentially private prototype classifier can make large errors on rare classes when Gaussian sum noise is divided by a small count, even when the query can be recognized at a coarser taxonomic level.
+Hierarchical Private Prototypes addresses this failure by sharing budget along the label tree: a frozen public encoder supplies features, per-level Gaussian releases provide sums and counts, and weighted least squares enforces parent--child consistency.
+We apply projected distance correction with the reconciled noise variance and use a noise-calibrated margin to back off to an ancestor when a leaf comparison is unresolved.
+Our equal-budget analysis shows when ancestor statistics improve and why directly measuring ancestors cannot reduce a leaf's linear-statistic variance, and we derive a closed-form level allocation for a balanced tree and a weighted Gaussian error objective.
+A simultaneous clean-score guarantee covers queries chosen after release, while a separate protocol tests rare-class gains and correctness calibration on three datasets at five privacy budgets from \(\varepsilon=0.5\) to \(8\).
+\end{abstract}
+

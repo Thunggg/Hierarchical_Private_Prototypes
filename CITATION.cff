@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Anonymous submission artifact. Please cite the paper if accepted."
+title: "Hierarchical Private Prototypes: Sharing Budget along the Label Tree"
+authors:
+  - name: "Anonymous Authors"
+version: 0.1.0
+license: MIT

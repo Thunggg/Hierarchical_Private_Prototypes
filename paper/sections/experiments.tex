@@ -1,0 +1,28 @@
+\section{Experiments}
+\label{sec:experiments}
+The evaluation uses three datasets, five privacy budgets and three paired mechanism seeds. The tables and plots mark pending benchmark measurements.
+
+\subsection{Common protocol}
+\paragraph{Datasets and encoders.}
+Lead with a fixed 1,024-species subset of iNaturalist 2018, selected by a public hash of category IDs and retaining the available rank paths. The source release has 437,513 training and 24,426 validation images across 8,142 species \citep{inat18}. The selected subset has 54,647 training images and 3,072 held-out images. ImageNet-LT has 115,846 training images and 1,000 classes. Use the official long-tail splits and reduce WordNet's hypernym graph to a deterministic tree \citep{liu19,miller95}. CIFAR-100 has 50,000 training and 10,000 test images grouped into 20 superclasses \citep{cifar}. Create a fixed 100-fold imbalance in its training split with a public seed. Use frozen CLIP ViT-B/16 as the primary encoder and DINOv2 ViT-B/14 as a sensitivity run. Normalize features to \(R=1\); cache them once per encoder.
+
+\paragraph{Privacy and baselines.}
+Use \(\varepsilon\in\{0.5,1,2,4,8\}\), \(\delta=10^{-6}\), and \(\gamma=\sqrt d/(1+\sqrt d)\) \citep{pdc27}. Compare a flat noisy mean with a count floor, flat PDC from the prototype anchor, a CPU DP-SGD linear probe \citep{abadi16,mironov19,opacus21}, and hierarchical sufficient statistics without score correction. The last baseline uses the same consistency and back-off rule and tests the contribution of correction. In an additional matched operating-point comparison, give flat PDC exactly the same back-off policy and infer ancestors by summing flat leaf statistics. The anchor includes a separate retrieval variant requiring a public bank. The comparison uses its no-bank method and matches information access.
+
+\paragraph{Metrics.}
+Report all-query exact leaf accuracy in many (\(n>100\)), medium (\(20\le n\le100\)), and few (\(n<20\)) bins \citep{zhong21}. An ancestor prediction counts as a leaf miss. Also report forced-leaf accuracy before back-off and macro accuracy within each shot bin. Hierarchical accuracy credits \(v\) if it contains the target leaf. Mean tree distance counts edges from reported node to target, using the original unpadded tree. Report leaf coverage, mean depth, root frequency and conditional leaf accuracy alongside hierarchical accuracy. For label calibration, fit an isotonic mapping from emitted-node margin to ancestor correctness on an external validation fold \citep{zadrozny02} and compute ten-bin ECE on test \citep{guo17}. Report ECE with and without root outputs, using confidence one for root.
+
+\subsection{RQ1: How much do rare leaves gain?}
+Compare at matched privacy against all four baselines, and against flat PDC with identical back-off to isolate the measurement strategy. Use the flat-only diagnostic in Section~\ref{sec:gap} before interpreting the paired method differences. Table~\ref{tab:main} defines the first operating point and Appendix~\ref{app:experiments} defines the complete reporting grid.
+\textbf{Answer pending benchmark measurements.} The hypothesis is that the main low-budget payoff is a reduction in severe errors on few-shot queries, with exact leaf gains assessed independently.
+
+\input{figures/main_table}
+
+\subsection{RQ2: What is the optimal level split?}
+Use the workload in Theorem~\ref{thm:allocation} with public depth weights. On a balanced control tree, compare the closed form with a numeric minimum and empirical statistic MSE. For the real tree, compute the same public linear objective by the tree recursion and minimize it numerically over fixed positive shares. Compare against uniform and a leaf-heavy sweep, logging empirical MSE and prediction utility for each split. Freeze the default split independently of private examples. A best test-accuracy share is reported for sensitivity only.
+\textbf{Answer for balanced frontiers.} Equation~\eqref{eq:allocation} minimizes the stated Gaussian workload. The downstream accuracy optimum is empirical.
+
+\subsection{RQ3: Is back-off calibrated?}
+Sweep the declared release error \(\alpha\) and plot empirical hierarchical accuracy against nonroot depth and leaf coverage. On the same noisy transcript, disable consistency, correction, and back-off separately. When consistency is disabled, recompute score uncertainty from the raw per-level variances. Stress with shallower contractions and deeper unbalanced versions of the public taxonomy. An adaptive observer uses model outputs to select low-margin queries from a fixed unlabeled pool. Compare severity and root frequency with a random pool of the same size. Additional protocol and cost accounting appear in Appendix~\ref{app:experiments}.
+\textbf{Answer pending held-out calibration.} Proposition~\ref{prop:agreement} controls clean-score agreement over mechanism draws. It does not establish confidence calibration against labels.
+

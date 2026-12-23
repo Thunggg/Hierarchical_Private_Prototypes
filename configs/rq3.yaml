@@ -1,0 +1,9 @@
+# RQ3 "Is back-off calibrated?" (Sec. 5.4): alpha sweep, single-component ablations on the shared
+# transcript, tree stress (shallow, unbalanced, padding control) and the adaptive observer.
+# Fills Figure 5 (right) and the ablation/stress rows of the per-seed CSV.
+inherits: default.yaml
+suite: calibration
+alphas: [0.01, 0.05, 0.10, 0.20, 0.40]
+ablations: [without_consistency, without_correction, without_backoff]
+tree_stress: [original, shallow, unbalanced, padding_control]
+gap_diagnostics: false

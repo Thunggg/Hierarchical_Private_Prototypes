@@ -1,0 +1,4 @@
+\begin{assumption}[Central release]\label{ass:central}
+Adjacent datasets differ by adding or removing one labeled example. The taxonomy, encoder, clipping radius, allocation weights and hyperparameters are public and fixed independently of \(D\).
+\end{assumption}
+\paragraph{Threat model.} Sensitivity calibration under this adjacency follows the central privacy model \citep{dwork06}. A trusted curator sees raw records. An observer can inspect the released model and choose an arbitrary sequence of queries based on it. The observer cannot access curator state or alter the training set, taxonomy or checkpoint. Repeated scoring is postprocessing of the one release. The guarantee covers one example's contribution to this training set. Privacy of a queried image, multiple records belonging to the same person, and participation in pretraining require separate analysis \citep{tramer24}.

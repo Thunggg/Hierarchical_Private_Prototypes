@@ -1,0 +1,5 @@
+# RQ1 "How much do rare leaves gain?" (Sec. 5.2): matched-budget grid, 3 datasets x 5 epsilons x 3 seeds.
+# Fills Table 1, Tables 3-6 and Figure 5 (left); gap diagnostics for Sec. 5.5.
+inherits: default.yaml
+suite: main
+methods: [hpp, flat_noisy, flat_pdc, flat_matched, hier_uncorrected, dp_sgd]

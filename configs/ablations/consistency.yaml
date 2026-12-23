@@ -1,0 +1,6 @@
+# Ablation: disable consistency only, on the same noisy transcript as HPP (Sec. 5.4, App. B).
+# Uses the calibration suite at the default alpha on the original tree.
+inherits: ../rq3.yaml
+alphas: [0.10]
+ablations: [without_consistency]
+tree_stress: [original]

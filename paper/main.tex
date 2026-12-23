@@ -1,0 +1,59 @@
+\documentclass{article}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hyperfootnotes=false]{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage{xcolor,tikz,pgfplots,pgfplotstable}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric,
+  shapes.symbols,decorations.pathreplacing,patterns,matrix}
+\pgfplotsset{compat=1.18}
+\input{figures/tikz_styles}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{assumption}{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\icmltitlerunning{Hierarchical Private Prototypes}
+\hypersetup{pdftitle={Hierarchical Private Prototypes: Sharing Budget along the Label Tree},
+  pdfauthor={},pdfsubject={},pdfkeywords={}}
+\begin{document}
+\twocolumn[
+\icmltitle{Hierarchical Private Prototypes: Sharing Budget along the Label Tree}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Author}{anon.email@domain.com}
+\icmlkeywords{differential privacy, label hierarchy, long-tailed classification, selective prediction}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\input{sections/abstract}
+\input{figures/fig_overview}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/background}
+\input{sections/method}
+\input{figures/fig_pipeline}
+\input{figures/alg_inference}
+\input{sections/theory}
+\input{sections/experiments}
+\input{sections/discussion}
+\input{sections/conclusion}
+\input{sections/impact_statement}
+\bibliographystyle{icml2027}
+\bibliography{references_verified}
+\clearpage
+\appendix
+\onecolumn
+\input{appendix/proofs}
+\input{appendix/additional_experiments}
+\input{appendix/implementation_details}
+\end{document}
+
+

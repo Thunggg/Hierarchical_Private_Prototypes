@@ -1,0 +1,5 @@
+# Deeper / shallower / padding-control taxonomies (Sec. 5.4, App. B), default alpha.
+inherits: ../rq3.yaml
+alphas: [0.10]
+ablations: []
+tree_stress: [original, shallow, unbalanced, padding_control]

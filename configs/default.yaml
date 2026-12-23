@@ -1,0 +1,31 @@
+# Shared defaults. Every value cites its location in the draft (paper/main.pdf).
+# Design parameters only; no result values.
+suite: main
+datasets: [inat2018, imagenet_lt, cifar100]   # Sec. 5.1 "Datasets and encoders"
+encoder: clip                                  # CLIP ViT-B/16 primary; DINOv2 ViT-B/14 sensitivity
+epsilons: [0.5, 1, 2, 4, 8]                    # Sec. 5.1 "Privacy and baselines"
+delta: 1.0e-6                                  # Sec. 5.1
+seeds: [11, 29, 47]                            # App. B: independent mechanism seeds
+alpha: 0.10                                    # App. B: fixed default of the alpha sweep
+backoff_mode: calibrated                       # primary empirical rule (anchor #23734 Eq. 25); "certified" reproduces Eq. 4 (Prop. 4 diagnostic)
+radius: 1.0                                    # Sec. 5.1: normalise features to R = 1
+floor_fraction: 0.01                           # App. B: at least 0.01/(L+1) of rho per depth
+shares: null                                   # null -> numeric public split (RQ2 default)
+gap_diagnostics: true                          # Sec. 5.5 "Measuring the gap"
+resume: true
+# DP-SGD linear probe (App. B "Mechanism controls")
+probe_sample_rate: 0.01
+probe_steps: 300
+probe_lr: 0.5
+probe_clip: 1.0
+# Public manifest sizes used as the probe normaliser (no private batch-size normalisation).
+# Table 2 / Sec. 5.1; null -> the extracted cache's recorded train count.
+probe_nominal_sizes: {inat2018: 54647, imagenet_lt: 115846, cifar100: null}
+data:
+  synthetic: false
+  root: /data/hpp/features/clip     # feature caches: <root>/<dataset>/{manifest.json,x_*.npy,y_*.npy}
+threat_model:
+  delta: 1.0e-6
+  epsilons: [0.5, 1, 2, 4, 8]
+  adaptive_fraction: 0.10           # App. B: bottom decile by leaf interval slack
+record_timing: true    # wall-clock columns for the cost accounting (App. B)

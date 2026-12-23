@@ -1,0 +1,15 @@
+# Synthetic smoke test: every suite path on a tiny generated tree.
+# Output is labelled "synthetic smoke-test output, not a paper result".
+inherits: default.yaml
+suite: main
+datasets: [synthetic]
+epsilons: [1, 8]
+seeds: [11, 29, 47]
+probe_steps: 5
+probe_sample_rate: 0.05
+probe_nominal_sizes: {}
+data:
+  synthetic: true
+  root: null
+  synthetic_spec: {branching: [4, 4], dim: 16, head_count: 1500, leaf_scale: 2.0, noise_scale: 0.3, seed: 1503, unbalanced: true}
+record_timing: false

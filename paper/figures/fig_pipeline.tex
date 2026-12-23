@@ -1,0 +1,34 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=\textwidth,y=1cm]
+\path[use as bounding box] (0,0) rectangle (1,2.35);
+\node[honest,text width=.136\textwidth] (features) at (.102,1.18)
+    {\textbf{1} Frozen features\\Norm bound};
+\node[honest,text width=.136\textwidth] (noise) at (.301,1.18)
+    {\textbf{2} Gaussian sums\\and counts};
+\node[proposed,text width=.137\textwidth] (reconcile) at (.500,1.18)
+    {\textbf{3} Weighted least\\squares};
+\node[proposed,text width=.136\textwidth] (correct) at (.698,1.18)
+    {\textbf{4} Project and\\correct scores};
+\node[proposed,text width=.136\textwidth] (climb) at (.897,1.18)
+    {\textbf{5} Compare and\\back off};
+\begin{scope}[on background layer]
+\node[admin,fit=(features)(noise),inner xsep=7pt,inner ysep=8pt] (curator) {};
+\end{scope}
+\node[anchor=south,font=\footnotesize\bfseries] at (curator.north) {Trusted curator};
+\node[anchor=south,font=\footnotesize\bfseries] at (.697,1.91) {Released model and postprocessing};
+\draw[link] (features.east) -- node[edge label,above]{\(x,y\)} (noise.west);
+\draw[link] (noise.east) -- node[edge label,above]{\(Y,N\)} (reconcile.west);
+\draw[link] (reconcile.east) -- node[edge label,above]{\(\widehat t,h\)} (correct.west);
+\draw[safe] (correct.east) -- node[edge label,above]{\(g,E\)} (climb.west);
+\node[box,text width=.199\textwidth,minimum height=15pt] (observer) at (.765,.220)
+  {Observer controls queries};
+\draw[fails] (observer.east) -- (.991,.22) |- (climb.east);
+\draw[control] (climb.south) -- (.897,.55) -| ([xshift=18pt]observer.north);
+\end{tikzpicture}
+\caption{\textbf{One Gaussian release supports both prototype estimation and query-time back-off.}
+Solid arrows show release and score data. Here \(\widehat t\) denotes the reconciled sums and counts. The dashed boundary encloses the trusted curator.
+The observer can inspect the released model and choose queries (dotted arrow). The dashed return arrow denotes the resulting predictions.}
+\label{fig:pipeline}
+\end{figure*}
+

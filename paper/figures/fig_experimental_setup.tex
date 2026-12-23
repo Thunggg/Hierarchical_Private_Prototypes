@@ -1,0 +1,31 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=\textwidth,y=1cm]
+\path[use as bounding box] (0,0) rectangle (1,3.08);
+\node[honest,text width=.185\textwidth] (data) at (.123,2.07)
+   {iNaturalist 2018\\ImageNet-LT\\CIFAR-100};
+\node[honest,text width=.185\textwidth] (enc) at (.375,2.07)
+   {Frozen CLIP or DINOv2\\Cached features};
+\node[proposed,text width=.185\textwidth] (methods) at (.626,2.07)
+   {Four locked baselines\\HPP and controls};
+\node[box,text width=.185\textwidth] (metrics) at (.878,2.07)
+   {Accuracy, distance,\\coverage and ECE};
+\node[guarantee,text width=.184\textwidth] (plan) at (.375,.63)
+   {Five privacy budgets\\Three mechanism seeds};
+\node[failure,text width=.185\textwidth] (stress) at (.626,.63)
+   {Ablations, tree stress,\\adaptive queries};
+\node[box,text width=.185\textwidth] (csv) at (.878,.63)
+   {Per-seed CSVs\\Tables and plots};
+\draw[link] (data.east) -- (enc.west);
+\draw[link] (enc.east) -- (methods.west);
+\draw[safe] (methods.east) -- (metrics.west);
+\draw[control] (plan.east) -- (.497,.63) |- ([yshift=-7pt]methods.west);
+\draw[control] (methods.south) -- (stress.north);
+\draw[link] (metrics.south) -- (csv.north);
+\draw[link] (stress.east) -- (csv.west);
+\end{tikzpicture}
+\caption{\textbf{The benchmark holds public features fixed across matched privacy budgets.}
+Solid arrows follow data and scores. Dashed links send shared settings to the classifiers and vary the evaluation conditions.}
+\label{fig:evalflow}
+\end{figure}
+

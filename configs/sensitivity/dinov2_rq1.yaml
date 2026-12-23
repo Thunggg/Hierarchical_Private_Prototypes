@@ -1,0 +1,4 @@
+# Encoder sensitivity (Sec. 5.1): DINOv2 ViT-B/14 CLS features, RQ1 grid. Export with --encoder dinov2.
+inherits: ../rq1.yaml
+encoder: dinov2
+data: {synthetic: false, root: /data/hpp/features/dinov2}

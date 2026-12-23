@@ -1,0 +1,58 @@
+\section{Theoretical Analysis}
+\label{sec:theory}
+Throughout, condition on \(D\) and the public design. Expectations are over release noise. We compare mechanisms at equal \(\rho\) and \(\gamma\). The flat comparator puts all \(\rho\) on leaves and sums descendant leaf estimates when an internal statistic is needed.
+
+\begin{proposition}[One release]\label{prop:privacy}
+The Gaussian transcript in \eqref{eq:release} is \(\rho\)-zCDP under example-level add/remove adjacency. The coherent release, all prototypes and repeated adaptive predictions satisfy \((\rho+2\sqrt{\rho\log(1/\delta)},\delta)\)-DP for \(0<\delta<1\).
+\end{proposition}
+\emph{Proof sketch.} Sum and count sensitivity at each frontier are \(R\) and 1. Gaussian zCDP costs are \(\gamma\rho_\ell\) and \((1-\gamma)\rho_\ell\). Compose through the release and apply postprocessing \citep{bun16}. Appendix~\ref{app:proofs} gives the conditional transcript argument.
+
+\begin{theorem}[Equal-budget error]\label{thm:mse}
+For \(h_v=A_v B^{-1}A_v^\top\), the sums and counts in \eqref{eq:wls} are unbiased with squared-error risks \(d a_S h_v\) and \(a_n h_v\). The equal-budget flat factor is \(m_v/\rho\).
+For a leaf \(v\), \(h_v\ge 1/\rho\), with strict inequality if a positively funded ancestor also contains another leaf. A sufficient condition for an internal node to improve is \(\rho_{\ell(v)}>\rho/m_v\).
+For \(n_v>0\),
+\begin{equation}
+ \begin{aligned}
+ \mathbb E\|\widehat\mu_v-\mu_v\|^2
+ &\le \frac{8(d a_S+R^2 a_n)h_v}{n_v^2}\\
+ &\quad+8R^2\exp\!\left(-\frac{n_v^2}{8a_n h_v}\right).
+ \end{aligned}
+\label{eq:msebound}
+\end{equation}
+If \(\|\mu_v\|<R\) and \(n_v>1\), as \(h_v\to0\) the mean risk is \((d a_S+a_n\|\mu_v\|^2)h_v/n_v^2+o(h_v)\).
+\end{theorem}
+\emph{Proof sketch.} The leaf covariance is a scalar multiple of \(B^{-1}\). Its diagonal is bounded below by the reciprocal of the corresponding diagonal of \(B\). For a directly measured internal node, weighted least squares improves on its raw unbiased estimate. A truncated-denominator event and projection bound the nonlinear risk. The small-noise term follows from linearizing the ratio at strictly interior parameters.
+
+For example, take four leaves, a root share of \(\rho/4\) and a leaf share of \(3\rho/4\). The root factor is \(16/(7\rho)\) versus \(4/\rho\) for flat. Each leaf factor is \(8/(7\rho)\) versus \(1/\rho\). The instance shows why better fine-grained predictions would require a decision-level explanation, such as distance correction or more effective fallback, and cannot follow from leaf-statistic MSE alone.
+
+\begin{theorem}[Gaussian level allocation]\label{thm:allocation}
+Suppose all nodes at depth \(\ell\) cover the same number \(m_\ell\) of leaves, with \(m_0>\cdots>m_L=1\), and the fixed workload weights \(w_0,\ldots,w_L\) are positive. Let \(P_\ell\) be the orthogonal projector onto vectors constant within each group at depth \(\ell\), and \(q_k=\operatorname{rank}(P_k-P_{k-1})\) with \(P_{-1}=0\). Set
+\begin{equation}
+ \begin{aligned}
+ \beta_k &= q_k\sum_{\ell\ge k} w_\ell m_\ell,\qquad c_0=1/m_0,\\
+ c_k &= 1/m_k-1/m_{k-1}\qquad(k\ge1).
+ \end{aligned}
+\end{equation}
+For the linear workload \(\sum_\ell w_\ell\sum_{v\in V_\ell}h_v\), define \(r_k=\beta_k/c_k\). Pool adjacent blocks whose weighted mean \(r\), with weights \(c_k\), increases from left to right. For every resulting block \(J\), write \(B_J=\sum_{k\in J}\beta_k\) and \(C_J=\sum_{k\in J}c_k\). An optimal split over nonnegative shares is
+\begin{equation}
+ \begin{aligned}
+ u_k &=\frac{\rho\sqrt{B_J/C_J}}{\sum_H\sqrt{B_H C_H}}
+       \qquad(k\in J),\\
+ \rho_k &=(u_k-u_{k+1})/m_k,\qquad u_{L+1}=0 .
+ \end{aligned}
+\label{eq:allocation}
+\end{equation}
+If \(r_k\) is nonincreasing, the formula uses singleton blocks. A zero share means omitting that measurement at the optimum. A fixed positive-share floor is used in the all-level mechanism.
+\end{theorem}
+\emph{Proof sketch.} The nested projectors diagonalize the information matrix. Its eigenvalues are \(u_k=\sum_{\ell\ge k}m_\ell\rho_\ell\), with multiplicity \(q_k\). The objective is \(\sum_k\beta_k/u_k\) and the cost is \(\sum_k c_ku_k\). Block pooling solves the monotonicity constraints. Weighting all coordinates by a common sum/count factor does not change the split.
+
+\begin{proposition}[Simultaneous clean-score agreement]\label{prop:agreement}
+With release probability at least \(1-\alpha\), for every bounded query \(x\), any nonroot output under \eqref{eq:radius} has positive true support and beats every other positive-support clean prototype on its frontier.
+\end{proposition}
+\emph{Proof sketch.} Gaussian norm and scalar tail bounds control projected noise at all nodes on one event. Projection onto the feature ball and a score Lipschitz bound give \(|g_v(x)+\|x-\mu_v\|^2|\le E_v\) for positive-support nodes. A positive corrected lower margin then implies a positive clean margin. The event is uniform in queries, including an adaptive choice. Label accuracy and conditional calibration remain empirical.
+
+\begin{remark}[Frontier blocking in long-tailed high dimensions]\label{rem:blocking}
+For any query with \(\|x\|\le R\), the candidate lower bound under \eqref{eq:radius} satisfies \(g_v(x)-E_v=-\|x-\widehat\mu_v\|^2-4Re_v\le 0\), whereas any competitor \(w\in V_{\ell(v)}\setminus\{v\}\) satisfies \(g_w(x)+E_w\ge -4R^2+4Re_w+2\kappa_w\). Consequently, if a frontier contains even one rare node \(w\) whose count \(\widehat n_w\) is small enough that \(4Re_w+2\kappa_w\ge 4R^2\) (for example, \(\widehat n_w\lesssim 48\) at \(d=512\), \(R=1\), \(\varepsilon=8\), \(\delta=10^{-6}\), \(\alpha=0.10\), \(|V|=1500\), leaf share \(0.6\)), no node on that frontier can be emitted for any query. This motivates reporting the certified rule alongside the noise-calibrated \(z\)-score rule \eqref{eq:zmargin} in long-tailed benchmarks.
+\end{remark}
+
+

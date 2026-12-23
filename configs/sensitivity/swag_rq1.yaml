@@ -1,0 +1,4 @@
+# Encoder sensitivity: SWAG ViT-B/16 features (anchor #23734 App. C), RQ1 grid.
+inherits: ../rq1.yaml
+encoder: swag
+data: {synthetic: false, root: /data/hpp/features/swag}

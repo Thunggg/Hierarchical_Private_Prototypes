@@ -1,0 +1,12 @@
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+__pycache__/
+.venv/
+code/results/
+code/cache/
+

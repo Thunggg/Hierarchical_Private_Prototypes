@@ -1,0 +1,35 @@
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[x=\textwidth,y=1cm]
+\path[use as bounding box] (0,0) rectangle (1,3.08);
+\fill[hredlight!55,rounded corners=3pt] (.005,1.62) rectangle (.995,3.03);
+\fill[hgreenlight!62,rounded corners=3pt] (.005,.03) rectangle (.995,1.44);
+\node[anchor=west,font=\footnotesize\bfseries,text=hred] at (.023,2.78)
+    {(a) Flat release \enspace / \enspace Tail uncertainty is hidden};
+\node[anchor=west,font=\footnotesize\bfseries,text=hgreen] at (.023,1.19)
+    {(b) Hierarchical release \enspace / \enspace Uncertainty controls specificity};
+\foreach \tag/\y in {A/2.19,B/.60}{
+  \node[honest,text width=.133\textwidth] (x\tag) at (.104,\y) {Frozen features\\Unequal counts};
+  \node[honest,text width=.129\textwidth] (q\tag) at (.718,\y) {Same query\\Rare species};
+}
+\node[failure,text width=.155\textwidth] (a1) at (.308,2.19) {Leaf-only\\Gaussian statistics};
+\node[failure,text width=.155\textwidth] (a2) at (.514,2.19) {Rare mean shifts\\Score gap flips};
+\node[failure,text width=.145\textwidth] (a3) at (.910,2.19) {Forced leaf\\Wrong species};
+\node[proposed,text width=.155\textwidth] (b1) at (.308,.60) {Per-level\\Gaussian statistics};
+\node[proposed,text width=.155\textwidth] (b2) at (.514,.60) {Tree consistency\\Corrected margins};
+\node[proposed,text width=.145\textwidth] (b3) at (.910,.60) {Ancestor back-off\\Report genus};
+\draw[link] (xA.east) -- (a1.west);
+\draw[fails] (a1.east) -- (a2.west);
+\draw[fails] (a2.east) -- (qA.west);
+\draw[fails] (qA.east) -- (a3.west);
+\draw[link] (xB.east) -- (b1.west);
+\draw[safe] (b1.east) -- (b2.west);
+\draw[safe] (b2.east) -- (qB.west);
+\draw[safe] (qB.east) -- (b3.west);
+\end{tikzpicture}
+\caption{\textbf{Ancestor back-off preserves a coarser answer when a rare leaf cannot clear its noise margin.}
+(a) In a flat release, dividing noisy sums by small counts can move a species prototype far enough to flip a score gap.
+(b) Hierarchical Private Prototypes reconcile statistics across levels and use corrected margins to choose between a leaf and its ancestors.
+Dotted arrows trace the illustrative failure and solid green arrows trace the proposed path.}
+\label{fig:overview}
+\end{figure*}

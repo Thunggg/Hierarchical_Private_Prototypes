@@ -1,0 +1,11 @@
+# Feature extraction on EC2 (the only GPU step). Install on top of requirements.txt.
+-r requirements.txt
+torch>=2.4,<3
+torchvision>=0.19,<1
+transformers>=4.49,<5
+huggingface_hub>=0.24,<1
+open-clip-torch>=2.24,<3
+Pillow>=10,<14
+nltk>=3.9,<4
+# optional accountant cross-check for the DP-SGD probe
+opacus>=1.5,<2

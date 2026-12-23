@@ -1,0 +1,56 @@
+{
+  "required_core_terms": [
+    "Hierarchical Private Prototypes",
+    "Sharing Budget along the Label Tree",
+    "example-level differential privacy",
+    "frozen public encoder",
+    "Gaussian sums and counts",
+    "tree consistency",
+    "distance correction",
+    "noise-calibrated back-off"
+  ],
+  "required_equations": [
+    "per-depth Gaussian variance from zCDP",
+    "A^T W A covariance",
+    "parent sums and counts equal sums of children",
+    "projected corrected squared-distance margin",
+    "equal-budget flat comparison",
+    "closed-form Gaussian split"
+  ],
+  "required_algorithm_names": [
+    "Hierarchical Private Prototypes",
+    "Projected Distance Correction",
+    "noise-calibrated ancestor back-off"
+  ],
+  "required_theorem_directions": [
+    "compare consistent sufficient statistics and clipped means to equal-budget flat",
+    "derive Gaussian allocation for stated objective",
+    "bound agreement to the clean score rule without claiming label calibration"
+  ],
+  "required_experiment_variables": [
+    "iNaturalist 2018 subset",
+    "ImageNet-LT with WordNet",
+    "CIFAR-100 with 20 superclasses",
+    "epsilon 0.5,1,2,4,8",
+    "three seeds",
+    "depth and imbalance",
+    "adaptive public-query selection",
+    "many, medium, few accuracy",
+    "hierarchical accuracy",
+    "tree distance",
+    "ECE"
+  ],
+  "required_baselines": [
+    "anchor #23734 projected distance correction",
+    "flat noisy prototypes",
+    "DP-SGD linear probe",
+    "hierarchical histogram without correction"
+  ],
+  "forbidden_topic_drifts": [
+    "I4 LLM-judge panels",
+    "new central attack class or domain",
+    "changing the three RQs",
+    "dropping ablation or adaptive stress",
+    "claiming unmeasured rare-class gains"
+  ]
+}

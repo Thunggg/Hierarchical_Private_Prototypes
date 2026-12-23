@@ -1,0 +1,34 @@
+\definecolor{hblue}{HTML}{285577}
+\definecolor{hbluelight}{HTML}{EAF3F9}
+\definecolor{hred}{HTML}{963A46}
+\definecolor{hredlight}{HTML}{FBEDEF}
+\definecolor{hgreen}{HTML}{21654E}
+\definecolor{hgreenlight}{HTML}{E8F4EE}
+\definecolor{hpurple}{HTML}{654A86}
+\definecolor{hpurplelight}{HTML}{F2EDF7}
+\definecolor{hgray}{HTML}{596776}
+\definecolor{hgraylight}{HTML}{F2F4F7}
+\definecolor{hink}{HTML}{203142}
+\tikzset{
+  every picture/.style={font=\footnotesize,text=hink},
+  box/.style={draw=hgray,fill=hgraylight,rounded corners=2pt,
+     align=center,inner sep=2.5pt,minimum height=25pt},
+  honest/.style={box,draw=hblue,fill=hbluelight},
+  failure/.style={box,draw=hred,fill=hredlight},
+  proposed/.style={box,draw=hgreen,fill=hgreenlight},
+  guarantee/.style={box,draw=hpurple,fill=hpurplelight},
+  link/.style={-{Latex[length=4pt,width=3.5pt]},draw=hgray,
+               line width=.65pt,shorten >=2pt,shorten <=2pt},
+  fails/.style={link,draw=hred,densely dotted,line width=.9pt},
+  safe/.style={link,draw=hgreen,line width=.85pt},
+  control/.style={link,dashed},
+  edge label/.style={fill=white,inner sep=1pt,font=\footnotesize},
+  admin/.style={draw=hgray,dashed,rounded corners=3pt,inner sep=6pt}
+}
+\pgfplotsset{
+  manuscript/.style={font=\footnotesize,axis line style={hgray},
+  major grid style={hgray!16},grid=major,tick style={hgray},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,fill=none},
+  every axis plot/.append style={line width=.85pt,mark size=1.8pt}}
+}

@@ -1,0 +1,55 @@
+\section{Implementation Details}
+\label{app:implementation}
+
+\subsection{Two passes on the hierarchy}
+The scalar recursion follows the regression structure of hierarchical BLUE for Census workloads \citep{ghazi26}.
+\begin{lemma}[Recursive reconciliation]
+Under the linear measurement model in Theorem~\ref{thm:mse}, the bottom-up and top-down recursions below compute the WLS estimate and its marginal variance factors with total work linear in the number of nodes for each coordinate.
+\end{lemma}
+\begin{proof}
+For one coordinate, remove the common variance factor \(a\) and write \(r_v=1/\rho_{\ell(v)}\) for the raw variance. At a leaf set \(b_v=y_v\) and \(s_v^{\mathrm{up}}=r_v\). At an internal node let \(s=\sum_{j\in\mathrm{ch}(v)}s_j^{\mathrm{up}}\) and \(b=\sum_{j\in\mathrm{ch}(v)}b_j\). Combine \(y_v\) and \(b\) by precision weighting to obtain
+\[
+ s_v^{\mathrm{up}}=(r_v^{-1}+s^{-1})^{-1},\qquad
+ b_v=s_v^{\mathrm{up}}(y_v/r_v+b/s).
+\]
+This bottom-up recursion minimizes the subtree objective conditional on the node total, producing a quadratic with center \(b_v\) and variance factor \(s_v^{\mathrm{up}}\). The root optimum is \(b_{\mathrm{root}}\), with \(h_{\mathrm{root}}=s_{\mathrm{root}}^{\mathrm{up}}\). With parent value \(\widehat t_v\) fixed, constrained minimization among its children reallocates the residual:
+\[
+ p_j=s_j^{\mathrm{up}}/s,\qquad
+ \widehat t_j=b_j+p_j(\widehat t_v-b),\qquad
+ h_j=s_j^{\mathrm{up}}-p_j^2s+p_j^2h_v .
+\]
+For the last formula, the sibling residual \(b_j-p_j b\) is jointly Gaussian and uncorrelated with \(b\) and with measurements outside its sibling subtrees. Consequently it is independent of the parent estimate, which depends on those measurements and \(b\). Taking variances gives the recursion. Multiplying \(h_v\) by \(a_S\) or \(a_n\) restores units. Each edge is processed twice, so the combined cost is \(O(|V|(d+1))\) time and storage.
+\end{proof}
+\begin{remark}[Inference cost]
+Comparing every frontier on a query path costs \(O(|V|d)\) in the worst case. Feature caches are streamed and softmax baseline evaluation is batched.
+\end{remark}
+
+\paragraph{Numerical scope.} The experiments use public benchmarks and deterministic simulation seeds. Deploying on sensitive data requires a private randomness source, an implementation audit of clipping and sampling, and an explicit privacy unit \citep{near25}. Finite-precision implementations of continuous noise can invalidate idealized guarantees \citep{mironov12}. A discrete Gaussian implementation would require an integer query design and recalibration \citep{canonne20}. This paper analyzes the continuous Gaussian model.
+
+\paragraph{Notation.}
+Table~\ref{tab:notation} lists the symbols used in the release and proofs.
+\begin{table}[ht]
+\centering
+\caption{\textbf{Notation for the release, allocation, and decision rule.}}
+\label{tab:notation}
+\begin{tabular}{ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+\(d,R\) & Feature dimension and norm bound \\
+\(V,V_\ell,\mathcal L,K,L\) & Tree nodes, frontier, leaves, leaf count and height \\
+\(A,A_v,m_v\) & Descendant incidence matrix, node row and descendant leaf count \\
+\(n_v,S_v,\mu_v\) & True count, feature sum and empirical mean \\
+\(Y_v,N_v\) & Gaussian observations of the sum and count \\
+\(\rho,\rho_\ell,\gamma\) & zCDP budget, level allocation and sum fraction \\
+\(a_S,a_n,W,B,h_v\) & Noise scales, WLS precision, information matrix and marginal factor \\
+\(\widehat n_v,\widehat S_v\) & Reconciled count and sum \\
+\(b_v,\widehat\mu_v,\kappa_v\) & Prototype denominator, projected prototype and distance correction \\
+\(\alpha,t,s_v,c_v,e_v,E_v\) & Error level, log factor and uncertainty radii \\
+\(g_v\) & Corrected negative squared-distance score \\
+\(w_\ell,m_\ell,P_\ell,q_k\) & Workload weight, balanced group size, projector and contrast rank \\
+\(\beta_k,c_k,u_k\) in Theorem~\ref{thm:allocation} & Workload coefficient, budget coefficient and contrast precision \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,0 +1,7 @@
+# RQ2 "What is the optimal level split?" (Sec. 5.3): allocation variants (default public split,
+# uniform, balanced closed form + 1% uniform where the tree is balanced, leaf shares 0.2/0.4/0.6/0.8).
+# Fills Figure 5 (middle). Empirical accuracy optimum is reported for sensitivity only.
+inherits: default.yaml
+suite: allocation
+leaf_shares: [0.2, 0.4, 0.6, 0.8]
+gap_diagnostics: false

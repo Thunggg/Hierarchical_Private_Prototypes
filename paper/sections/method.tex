@@ -1,0 +1,73 @@
+\section{Hierarchical Private Prototypes}
+\label{sec:method}
+Figure~\ref{fig:overview} shows why a score gap can fail at a rare leaf while a coarser decision remains useful. Figure~\ref{fig:pipeline} shows the release and scoring boundary.
+
+\paragraph{1. Frozen features.}
+Use a public CLIP ViT-B/16 or DINOv2 checkpoint \citep{radford21,oquab24}. Normalize embedded training and query examples to the same radius \(R\). Feature extraction is the only GPU step.
+
+\paragraph{2. Gaussian sums and counts.}
+Write \(\rho>0\) for the total zCDP budget and \(\rho_\ell>0\) for a depth share, with \(\sum_\ell\rho_\ell=\rho\). Fix the sum share \(\gamma\in(0,1)\). At each node on depth \(\ell\), release internally \(Y_v=S_v+Z_v\) and \(N_v=n_v+\xi_v\), with independent Gaussian noises
+\begin{equation}
+\begin{aligned}
+ Z_v&\sim\mathcal N(0,a_S I_d/\rho_\ell),
+ & a_S&=\frac{R^2}{2\gamma},\\
+ \xi_v&\sim\mathcal N(0,a_n/\rho_\ell),
+ & a_n&=\frac{1}{2(1-\gamma)}.
+\end{aligned}
+\label{eq:release}
+\end{equation}
+Here \(I_d\) is the identity. One record touches one node per depth. The joint sensitivity calculation and additive zCDP accounting yield the single-budget guarantee in Proposition~\ref{prop:privacy}. For comparisons at fixed \((\varepsilon,\delta)\), use
+\(\rho=(\sqrt{\log(1/\delta)+\varepsilon}-\sqrt{\log(1/\delta)})^2\).
+This is a sufficient conversion \citep{bun16}.
+
+\paragraph{3. Weighted consistency.}
+Let \(W=\operatorname{diag}(\rho_{\ell(v)}:v\in V)\), where \(\ell(v)\) is node depth. Independently for the counts and each sum coordinate, project the observed node vector \(y\in\mathbb R^{|V|}\) onto the coherent subspace:
+\begin{equation}
+ \widehat t=A(A^\top W A)^{-1}A^\top W y.
+ \label{eq:wls}
+\end{equation}
+The resulting \(\widehat S,\widehat n\) obey the parent--child sum constraints by construction \citep{hay10}. Leave \(\widehat n\) signed in the coherent release. The lower bound of one applies only when forming a prototype. Define \(B=A^\top W A\) and \(h_v=A_vB^{-1}A_v^\top\). The marginal sum noise is \(a_S h_v\) per coordinate and the marginal count noise variance is \(a_n h_v\). Cross-node correlations remain after reconciliation. Appendix~\ref{app:implementation} gives a two-pass computation that avoids forming \(B\).
+
+\paragraph{4. Projected distance correction.}
+For each \(v\), use
+\begin{equation}
+\begin{aligned}
+ b_v&=\max\{1,\widehat n_v,\|\widehat S_v\|/R\},\\
+ \widehat\mu_v&=\widehat S_v/b_v,\qquad
+ \kappa_v=d a_S h_v/b_v^2,\\
+ g_v(x)&=-\|x-\widehat\mu_v\|^2+\kappa_v.
+\end{aligned}
+\label{eq:pdc}
+\end{equation}
+This is projected distance correction from \citet{pdc27}, with the reconciled variance in place of raw sum variance. Projection and the random denominator affect the noise retained in the score. The correction is a plug-in adjustment, and the interval below includes its magnitude.
+
+\paragraph{5. Back-off rules.}
+We consider two back-off criteria along the climb from the arg-max leaf toward the root, skipping leaf aliases introduced by padding after their deepest representative has failed and returning the root as the final fallback. Ties are resolved by a fixed public node ordering.
+
+\emph{Certified (uniform post-release) rule.}
+Fix \(\alpha\in(0,1)\), set \(t=\log(3|V|/\alpha)\), and form release-only radii
+\begin{align}
+ s_v&=\sqrt{a_S h_v}\bigl(\sqrt d+\sqrt{2t}\bigr),&
+ c_v&=\sqrt{2t a_n h_v},\nonumber\\[-2pt]
+ e_v&=\min\!\left\{2R,\frac{s_v+Rc_v}{\max(1,\widehat n_v)}\right\},&
+ E_v&=4Re_v+\kappa_v .
+\label{eq:radius}
+\end{align}
+On each frontier \(V_{\ell(v)}\), emit \(v\) if \(\widehat n_v-c_v>0\) and \(g_v(x)-E_v>\max_{w\in V_{\ell(v)}\setminus\{v\}}(g_w(x)+E_w)\). Each comparison includes the entire frontier, and unresolved nodes still act as competitors. While \eqref{eq:radius} yields the uniform post-release guarantee in Proposition~\ref{prop:agreement}, a single rare node with \(4Re_w+2\kappa_w\ge 4R^2\) blocks every leaf emission (Remark~\ref{rem:blocking}).
+
+\emph{Noise-calibrated \(z\)-score rule (primary empirical rule).}
+Conditioning on the fixed denominator \(b_v\), let \(v_v=a_S h_v/b_v^2\) and estimate the sum-noise variance of \(g_v(x)\) following \citet{pdc27} as
+\begin{equation}
+\widehat{\operatorname{Var}}[g_v(x)\mid b_v]
+= 4 v_v \max\!\bigl\{\|x-\widehat\mu_v\|^2 - d v_v,\, 0\bigr\} + 2 d v_v^2 .
+\label{eq:scorevar}
+\end{equation}
+Let \(w^\star=\arg\max_{w\in V_{\ell(v)}\setminus\{v\}} g_w(x)\) under the same public tie order and form the normalized margin
+\begin{equation}
+z_v(x)
+= \frac{g_v(x) - g_{w^\star}(x)}{\sqrt{\widehat{\operatorname{Var}}[g_v(x)\mid b_v] + \widehat{\operatorname{Var}}[g_{w^\star}(x)\mid b_{w^\star}] + \varepsilon_0}},
+\label{eq:zmargin}
+\end{equation}
+emitting \(v\) when \(z_v(x)>\tau(\alpha)=\Phi^{-1}(1-\alpha)\) (with small \(\varepsilon_0>0\) for numerical stability). Omitting WLS cross-node covariances in the denominator is a tractable approximation (conservative when sibling errors are positively correlated, and exact for the independent flat comparator). This calibrated mode drops Proposition~\ref{prop:agreement}'s uniform post-release worst-case guarantee in exchange for non-trivial long-tailed utility, and uses the external calibration split solely for isotonic ECE mapping in Section~\ref{sec:experiments}. Algorithm~\ref{alg:hpp} summarizes both modes.
+
+

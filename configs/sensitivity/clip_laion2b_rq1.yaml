@@ -1,0 +1,4 @@
+# Encoder sensitivity: open_clip ViT-B-16 (laion2b_s34b_b88k) features, RQ1 grid.
+inherits: ../rq1.yaml
+encoder: clip_laion2b
+data: {synthetic: false, root: /data/hpp/features/clip_laion2b}

@@ -1,0 +1,16 @@
+\section{Introduction}
+\label{sec:intro}
+A camera-trap image can show the right genus even when the only labeled examples of its species are too few to place a private prototype reliably. When a frozen encoder maps the image into a feature space, a Gaussian perturbation of the species sum is divided by a small, itself noisy count. The resulting species prototype can move far enough that a nearby example is scored against the wrong species. A system that must return a leaf discards the coarser answer (Figure~\ref{fig:overview}a).
+
+Projected distance correction adjusts the score of a noisy class mean for the uncertainty left after projecting it back into the feature ball \citep{pdc27}. It leaves open how to release and use prototypes at multiple taxonomic levels. Hierarchical selective classification and fail-safe consensus can trade specificity for reliability by returning an ancestor \citep{goren24,depth27}. Their stopping rules do not express uncertainty arising from a common private release.
+
+\textbf{Hierarchical Private Prototypes} addresses this gap by sharing budget along the label tree. A trusted curator embeds and normalizes training records once with a frozen public encoder. Under example-level differential privacy, the curator allocates one total budget across Gaussian releases of sums and counts at each level. Weighted least squares enforces tree consistency. At inference, projected distance correction uses the reconciled marginal variance, and noise-calibrated back-off stops at the deepest supported comparison on the leading leaf's path (Figure~\ref{fig:overview}b).
+
+The budget trade-off is asymmetric. Direct ancestor measurements can improve pooled estimates, while at fixed budget a tree release cannot reduce linear statistic variance at a leaf. Inference must use this asymmetry explicitly. A margin based on uncertainty controls when to keep a species decision and when to report a genus or more distant ancestor.
+
+\begin{itemize}
+\item \textbf{One private release across all depths.} The joint sums and counts satisfy example-level privacy and the parent--child constraints. A simultaneous score guarantee covers queries chosen after release (Propositions~\ref{prop:privacy} and~\ref{prop:agreement}).
+\item \textbf{An allocation formula with an equal-budget comparison.} We derive per-node MSE, characterize the leaf penalty, and solve the weighted linear-risk allocation for balanced frontiers (Theorems~\ref{thm:mse} and~\ref{thm:allocation}).
+\item \textbf{A protocol to test rare-leaf gains across 15 settings.} The protocol tests few-shot leaf gains and ancestor utility separately on three datasets over five budgets, and measures the calibration cost of returning a more specific answer (Section~\ref{sec:experiments}).
+\end{itemize}
+

@@ -1,0 +1,4 @@
+# Benchmark extension: FGVC-Aircraft (3-level manufacturer -> family -> variant), RQ1 grid.
+inherits: ../rq1.yaml
+datasets: [fgvc_aircraft]
+data: {synthetic: false, root: /data/hpp/features/clip}

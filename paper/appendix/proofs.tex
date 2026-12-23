@@ -1,0 +1,67 @@
+\section{Proofs}
+\label{app:proofs}
+Figure~\ref{fig:dependencies} maps assumptions to the four results. In the proofs, Gaussian scalars and sum-coordinate vectors use the public scaling constants \(a_n\) and \(a_S\).
+
+\subsection{One-release privacy}
+\begin{proof}[Proof of Proposition~\ref{prop:privacy}]
+At depth \(\ell\), adding one record changes exactly one sum block by a vector with norm at most \(R\) and one count entry by one. The same bounds apply to deletion. A Gaussian query with sensitivity \(\Delta\) and variance \(\sigma^2\) per coordinate is \(\Delta^2/(2\sigma^2)\)-zCDP. The sum vector spends at most \(\gamma\rho_\ell\) and the count vector spends at most \((1-\gamma)\rho_\ell\), by \eqref{eq:release}. Composition over both blocks and all frontiers gives \(\sum_\ell\rho_\ell=\rho\). A server that uses the randomized release and no retained raw information is a (possibly interactive) postprocessor: draw the model once, fix the observer's side information and independent randomness, and generate each new query and answer recursively from the model and prior transcript. The entire transcript is then a function of the one release and the fixed observer information. Postprocessing and the zCDP conversion \citep[Propositions 1.3 and 1.6, Lemmas 2.3 and 2.4]{bun16} give the result.
+\end{proof}
+
+\subsection{Equal-budget error and the ratio estimator}
+\begin{proof}[Proof of Theorem~\ref{thm:mse}]
+Let \(z\in\mathbb R^K\) be the true leaf vector for one coordinate, so \(t=Az\), and write \(y=Az+\eta\), with \(\operatorname{Cov}(\eta)=aW^{-1}\). Since the leaves are measured, \(B=A^\top W A\) is symmetric positive definite. The estimated leaf vector is \(z+B^{-1}A^\top W\eta\). The additive term is centered with covariance \(aB^{-1}\). Node \(v\) has scalar variance \(a h_v\). Different sum coordinates and the counts are independently projected. The squared-norm risk of a sum is the sum of its \(d\) coordinate risks. Under a flat release, independent descendant leaf errors add, producing \(m_v/\rho\) after removing the common scale \(a\).
+
+One record path per leaf gives \(B_{ii}=\rho\). The Schur complement gives \((B^{-1})_{ii}=1/(B_{ii}-b^\top M^{-1}b)\) for \(b\) the off-diagonal part of row \(i\) and \(M\) its complementary principal submatrix. The denominator is at most \(\rho\), strictly smaller if \(b\ne0\). A funded ancestor with a second descendant gives a positive entry in \(b\). For an internal node, the linear estimator in \eqref{eq:wls} minimizes variance over unbiased linear estimators. To see this, a coefficient vector \(c\) obeys \(c^\top A=A_v\), and the minimizing coefficient \(c_*=WA B^{-1}A_v^\top\) is orthogonal to \(c-c_*\) in the \(W^{-1}\) inner product. The raw estimate \(y_v\) is feasible and has variance \(a/\rho_{\ell(v)}\). The proposed sufficient condition follows.
+
+For the mean, suppress the index and use \(U=\widehat S-S\) and \(J=\widehat n-n\), with scalar variances \(a_Sh\) per sum coordinate and \(a_nh\) for the count. For \(n\ge1\), \(C=\max(1,\widehat n)\) satisfies \(|C-n|\le |J|\). On \(|J|\le n/2\) we have \(C\ge n/2\); using the nonexpansiveness of projection onto the feature ball,
+\[
+ \|\widehat\mu-\mu\|\le
+ \|\widehat S/C-\mu\|
+ \le \frac{2(\|U\|+R|J|)}{n}.
+\]
+Apply \((a+b)^2\le 2(a^2+b^2)\) and integrate the untruncated second moments. Off that event, both vectors are in the ball, so the loss is at most \(4R^2\), and the two-sided Gaussian tail gives \eqref{eq:msebound}.
+
+For the small-noise expansion, the map \(F(u,j)=\Pi_R((S+u)/\max(1,n+j))\) is smooth and equals the ordinary ratio on a fixed neighborhood of the origin when \(n>1\) and \(\|\mu\|<R\). Its linear part is \((u-\mu j)/n\). The squared remainder has expectation \(O(h^2)\) in the neighborhood by Gaussian fourth moments. Outside, the probability is exponentially small in \(1/h\), and boundedness of \(F\) plus Gaussian moments makes the contribution \(o(h)\). The cross term is \(O(h^{3/2})\) by Cauchy--Schwarz. Independence of \(U\) and \(J\) gives the claimed leading coefficient. If \(h_v\) and \(m_v/\rho\) scale with different fixed factors times \(1/\rho\), the sign of that factor difference determines the mean MSE ordering for sufficiently large \(\rho\) under the same interior conditions.
+\end{proof}
+
+\begin{corollary}[Interior leaf means]\label{cor:leaf-mean}
+At a leaf with \(n_v>1\) and \(\|\mu_v\|<R\), suppose a fixed positive fraction of \(\rho\) is spent on an ancestor containing another leaf. For fixed shares as fractions of \(\rho\), the coherent projected mean has strictly larger MSE than the equal-budget flat projected mean for all sufficiently large \(\rho\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:mse} gives both factors as constants times \(1/\rho\), with a larger constant for the coherent release. The mean expansion has the same strictly positive coefficient in both mechanisms, so its leading ordering is strict.
+\end{proof}
+
+\subsection{Optimal allocation for balanced frontiers}
+\begin{proof}[Proof of Theorem~\ref{thm:allocation}]
+At depth \(\ell\), \(A_\ell^\top A_\ell\) is block diagonal after a permutation, with an \(m_\ell\times m_\ell\) all-ones block for each group. Thus \(A_\ell^\top A_\ell=m_\ell P_\ell\). The subspaces are nested, and \(P_k-P_{k-1}\) are mutually orthogonal projectors. On the \(k\)-th difference subspace, \(B\) acts by \(u_k=\sum_{\ell\ge k}m_\ell\rho_\ell\). The workload is
+\[
+ \sum_\ell w_\ell\operatorname{tr}(B^{-1}A_\ell^\top A_\ell)
+ =\sum_{k=0}^L\frac{q_k\sum_{\ell\ge k}w_\ell m_\ell}{u_k}.
+\]
+The map \(\rho_k=(u_k-u_{k+1})/m_k\) takes feasible allocations with \(\rho_L>0\) to \(u_0\ge\cdots\ge u_L>0\); collecting coefficients shows \(\sum_k\rho_k=\sum_k c_ku_k\). The objective diverges as \(u_L\downarrow0\) since \(\beta_L>0\); omitting the leaf measurements would leave the finest contrasts unidentified. Strict convexity on the ordered positive cone and the affine budget condition imply uniqueness.
+
+For a candidate block \(J=[a,b]\), let \(\bar r_J=B_J/C_J\). Start with singleton blocks and merge adjacent increases \(\bar r_{J_1}<\bar r_{J_2}\). Each merged block has every proper prefix weighted average at most its own mean. The property holds for singletons. When two blocks are merged, a prefix inside the first inherits an average at most its old mean. For a prefix extending into the second, the second block's prefix average is at most its full mean, and its included weight is at most the second block's full weight. Since that full mean exceeds the first block's, the resulting prefix average is at most the merged mean. At termination the block means are nonincreasing.
+
+Let \(\lambda=(\sum_J\sqrt{B_J C_J}/\rho)^2\) and \(u_k=\sqrt{\bar r_J/\lambda}\) within \(J\). This satisfies the budget. Assign the Lagrange multiplier on \(u_{k+1}-u_k\le0\) for \(k\in[a,b]\) as
+\[
+ \nu_k=\sum_{i=a}^k(\lambda c_i-\beta_i/u_i^2).
+\]
+Each prefix property gives \(\nu_k\ge0\), and \(\nu_b=0\). Set the endpoint multipliers \(\nu_{-1}=\nu_L=0\). Stationarity reads
+\(-\beta_k/u_k^2+\lambda c_k+\nu_{k-1}-\nu_k=0\).
+Complementary slackness holds since an edge within a block has equal \(u\)'s and every block boundary has zero multiplier. The KKT conditions suffice by convexity, proving \eqref{eq:allocation}. If strict all-level measurement is required, mix this allocation with uniform by a predeclared positive fraction \(\eta\). The objective approaches the optimum as \(\eta\downarrow0\).
+\end{proof}
+
+\subsection{Noise-calibrated margins}
+\begin{proof}[Proof of Proposition~\ref{prop:agreement}]
+For \(G\sim\mathcal N(0,I_d)\), \(\Pr[\|G\|>\sqrt d+\sqrt{2t}]\le e^{-t}\), since the squared threshold exceeds \(d+2\sqrt{dt}+2t\), the chi-square upper bound in \citet[Lemma 1]{laurent00}. A scalar Gaussian has a two-sided tail at most \(2e^{-t}\) at \(\sqrt{2t}\) standard deviations. Thus with probability at least \(1-3|V|e^{-t}=1-\alpha\), simultaneously \(\|\widehat S_v-S_v\|\le s_v\) and \(|\widehat n_v-n_v|\le c_v\) for all nodes. This union argument does not require independent nodes.
+
+Let \(C_v=\max(1,\widehat n_v)\). For a positive count, \(|C_v-n_v|\le c_v\) and
+\[
+ \|\widehat\mu_v-\mu_v\|
+ \le \min\{2R,\|\widehat S_v/C_v-\mu_v\|\}
+ \le e_v .
+\]
+For any \(\|x\|\le R\), the absolute difference of squared distances to the two means is at most \(\|\widehat\mu_v-\mu_v\|(\|x-\widehat\mu_v\|+\|x-\mu_v\|)\le4Re_v\). Adding the nonnegative plug-in correction gives the bound by \(E_v\). If \(\widehat n_v>c_v\), then \(n_v>0\). An emitted nonroot \(v\) must satisfy \(g_v-E_v>g_w+E_w\) for every comparator \(w\) on its frontier, including every positive-support comparator. On the simultaneous event the left side is a lower bound for \(v\)'s clean score and the right side is an upper bound for \(w\)'s. The same event proves the claim for all bounded queries without a union over queries. It is a statement about release noise and a clean classifier, not about correctness against test labels.
+\end{proof}
+\input{figures/fig_theory_dependencies}
+
