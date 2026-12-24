@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-cd /home/ubuntu/m3_hierarchical_private_prototypes
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 mkdir -p outputs/logs
 exec > >(tee -a outputs/logs/hpp_reviewer_queue.log) 2>&1
 

@@ -8,6 +8,7 @@ import torch.nn.functional as F
 
 from hierarchical_private_prototype.baselines.base import get_mechanism
 from hierarchical_private_prototype.baselines.dp_sgd_probe import (
+    DEFAULT_OPTIMIZER,
     DEFAULT_SAMPLE_RATE,
     DEFAULT_STEPS,
     analytical_clipped_grad_numpy,
@@ -15,12 +16,16 @@ from hierarchical_private_prototype.baselines.dp_sgd_probe import (
     dp_class_priors,
     dpsgd_epsilon,
     noise_multiplier,
+    train_probe,
+    train_probe_torch,
 )
+from hierarchical_private_prototype.data.tree import Tree
 from hierarchical_private_prototype.experiments.alpha_pareto import (
     build_matched_operating_table,
     interpolate_curve_at,
     run_alpha_pareto,
 )
+from hierarchical_private_prototype.experiments.integrity import audit_outputs
 from hierarchical_private_prototype.methods.allocation import public_split
 from hierarchical_private_prototype.methods.backoff import predict, predict_calibrated_sweep, release_radii
 from hierarchical_private_prototype.methods.consistency import reconcile_release
@@ -200,3 +205,129 @@ def test_run_alpha_pareto_end_to_end_on_cached_synthetic(tmp_path, synthetic):
     assert (out_dir / "run_record.json").is_file()
     assert (out_dir / "plots" / f"pareto_{cache.encoder}_synthetic_ds_eps1.png").is_file()
     assert (out_dir / "plots" / f"pareto_{cache.encoder}_synthetic_ds_eps1.pdf").is_file()
+
+
+def test_dpadamw_postprocessing_and_numpy_torch_equivalence(synthetic):
+    cache, truth = synthetic
+    assert DEFAULT_OPTIMIZER == "adamw"
+
+    w_np = train_probe(
+        cache.x_train, cache.y_train, truth.tree.n_leaves, sigma=0.5,
+        rng=np.random.default_rng(42), sample_rate=0.25, steps=30, lr=0.05,
+        optimizer="adamw", weight_decay=1e-4,
+    )
+    w_th = train_probe_torch(
+        cache.x_train, cache.y_train, truth.tree.n_leaves, sigma=0.5,
+        rng=np.random.default_rng(42), sample_rate=0.25, steps=30, lr=0.05,
+        optimizer="adamw", weight_decay=1e-4, device="cpu",
+    )
+    assert w_np.shape == (cache.dim + 1, truth.tree.n_leaves)
+    np.testing.assert_allclose(w_np, w_th, atol=1e-4, rtol=1e-4)
+
+    ctx = make_ctx(cache, truth.tree, epsilon=4.0)
+    ctx.options.update({"probe_optimizer": "adamw", "probe_lr": 0.05, "probe_steps": 25, "probe_sample_rate": 0.25})
+    out = get_mechanism("dp_sgd").run(ctx)
+    assert out.info["probe_optimizer"] == "adamw"
+    assert out.info["probe_epsilon_accountant"] <= 4.0 + 1e-6
+
+
+def test_parent_shrinkage_unbalanced_padded_tree_correlation_safe():
+    # Unbalanced tree: class 0 is shallow (depth 1 -> padded with unary ~pad chain),
+    # classes 1 and 2 branch at depth 2 under "b".
+    class_paths = [["a"], ["b", "b1"], ["b", "b2"]]
+    tree = Tree.from_paths(class_paths)
+    assert tree.height == 2
+    rng = np.random.default_rng(99)
+    x = rng.normal(size=(40, 8))
+    x /= np.linalg.norm(x, axis=1, keepdims=True)
+    y = np.array([0] * 2 + [1] * 19 + [2] * 19)
+
+    stats = sufficient_statistics(tree, x, y)
+    shares = public_split(tree)
+    rho = rho_for_epsilon(1.0, 1e-6)
+    rel = hierarchical_release(tree, stats, rho, shares, derived_rng(11, "unbal"))
+    protos_base = build_prototypes(reconcile_release(tree, rel))
+
+    # Nearest-branching ancestor mode (skip_unary=False)
+    protos_shr = apply_parent_shrinkage(tree, protos_base, skip_unary=False)
+    v_base = protos_base.a_s * protos_base.h / (protos_base.denominators ** 2)
+    v_shr = protos_shr.a_s * protos_shr.h / (protos_shr.denominators ** 2)
+    leaves = tree.leaf_nodes
+    # Correlation-safe bound never increases leaf variance and never underestimates below ancestor floor
+    assert np.all(v_shr[leaves] <= v_base[leaves] + 1e-12)
+    for v in leaves:
+        p = int(tree.parent[v])
+        while p >= 0 and len(tree.children[p]) < 2:
+            p = int(tree.parent[p])
+        if p >= 0:
+            assert v_shr[v] >= min(v_base[v], v_base[p]) - 1e-12
+
+    # Strict skip_unary=True leaves the unary-padded class 0 leaf untouched
+    protos_skip = apply_parent_shrinkage(tree, protos_base, skip_unary=True)
+    leaf0 = int(tree.leaf_nodes[0])
+    np.testing.assert_allclose(protos_skip.means[leaf0], protos_base.means[leaf0])
+    np.testing.assert_allclose(protos_skip.h[leaf0], protos_base.h[leaf0])
+
+
+def test_merge_dpsgd_runs_updates_provenance_and_passes_audit(tmp_path):
+    import csv
+    import json
+    from scripts.merge_dpsgd_runs import merge_dpsgd_runs
+
+    out_root = tmp_path / "outputs"
+    base_dir = out_root / "real_rq1"
+    patch_dir = out_root / "real_dpsgd_v3"
+    merged_dir = out_root / "real_rq1_merged_v3"
+    for d, meths, lr_val in (
+        (base_dir, ["hpp", "dp_sgd"], 0.5),
+        (patch_dir, ["dp_sgd", "dp_sgd_la"], 0.05),
+    ):
+        d.mkdir(parents=True)
+        rows = []
+        for m in meths:
+            for s in (11, 29, 47):
+                rows.append({
+                    "suite": "main", "dataset": "cifar100", "encoder": "clip", "tree": "original",
+                    "variant": "original", "epsilon": 1.0, "method": m, "alpha": 0.1, "subset": "all",
+                    "seed": s, "leaf": 0.25 if lr_val == 0.05 else 0.05, "hier": 0.25, "distance": 2.5,
+                })
+        with (d / "main.csv").open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+            w.writeheader()
+            w.writerows(rows)
+        (d / "run_record.json").write_text(json.dumps({
+            "result_type": "real_experiment",
+            "code_version": {"source_sha256": "abc"},
+            "config": {"probe_optimizer": "adamw" if lr_val == 0.05 else "sgd", "probe_lr": lr_val, "probe_steps": 800},
+            "seeds": [11, 29, 47],
+            "start_time": "2026-12-23T00:00:00Z",
+            "end_time": "2026-12-23T00:05:00Z",
+            "datasets": {"cifar100": {"path_name": "cifar100", "files": {"manifest.json": "deadbeef"}}},
+        }))
+
+    merge_dpsgd_runs(base_dir=base_dir, patch_dirs=[patch_dir], out_dir=merged_dir)
+    rec = json.loads((merged_dir / "run_record.json").read_text(encoding="utf-8"))
+    assert rec["config"]["probe_optimizer"] == "adamw"
+    assert rec["config"]["probe_lr"] == 0.05
+    assert len(rec["merged_from"]) == 2
+    assert rec["privacy"]["probe"]["probe_lr"] == 0.05
+    assert audit_outputs(out_root) == []
+
+
+def test_node_geometry_lookup_matches_naive_reference():
+    from hierarchical_private_prototype.data.tree import contains, tree_distance
+    from hierarchical_private_prototype.metrics.metrics import node_geometry
+
+    class_paths = (("a",), ("b", "b1"), ("b", "b2", "c1"), ("b", "b2", "c2"))
+    tree = Tree.from_paths(class_paths)
+    rng = np.random.default_rng(7)
+    rep = rng.integers(0, tree.n_nodes, size=200)
+    lbl = rng.integers(0, tree.n_leaves, size=200)
+    c_fast, d_fast, dep_fast, leaf_fast = node_geometry(rep, lbl, tree.canonical, tree.original_paths)
+    leaf_set = set(tree.original_paths)
+    for i, (v, y) in enumerate(zip(rep, lbl)):
+        p, q = tree.canonical[int(v)], tree.original_paths[int(y)]
+        assert c_fast[i] == contains(p, q)
+        assert d_fast[i] == tree_distance(p, q)
+        assert dep_fast[i] == len(p)
+        assert leaf_fast[i] == (p in leaf_set)

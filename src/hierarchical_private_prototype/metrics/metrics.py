@@ -17,7 +17,9 @@ Ported and refactored from the drafting scaffold ``run.py`` (``summarize``).
 """
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Sequence
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
@@ -34,16 +36,52 @@ def mean_or_none(values: np.ndarray) -> float | None:
     return float(values.mean()) if values.size else None
 
 
+@lru_cache(maxsize=16)
+def _geometry_tables(
+    node_paths: tuple[tuple[str, ...], ...],
+    class_paths: tuple[tuple[str, ...], ...],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Precompute exact pairwise ancestor/distance tables for fast repeated evaluation."""
+    n_nodes = len(node_paths)
+    n_classes = len(class_paths)
+    leaf_set = set(class_paths)
+    node_lens = np.array([len(p) for p in node_paths], dtype=np.int64)
+    class_lens = np.array([len(q) for q in class_paths], dtype=np.int64)
+    is_leaf_tbl = np.array([p in leaf_set for p in node_paths], dtype=bool)
+
+    max_depth = max((len(p) for p in node_paths), default=0)
+    common = np.zeros((n_nodes, n_classes), dtype=np.int64)
+    for d in range(1, max_depth + 1):
+        cls_by_pref: dict[tuple[str, ...], list[int]] = defaultdict(list)
+        for y, q in enumerate(class_paths):
+            if len(q) >= d:
+                cls_by_pref[q[:d]].append(y)
+        for v, p in enumerate(node_paths):
+            if len(p) >= d:
+                ys = cls_by_pref.get(p[:d])
+                if ys:
+                    common[v, ys] = d
+
+    corr_tbl = common == node_lens[:, None]
+    dist_tbl = node_lens[:, None] + class_lens[None, :] - 2 * common
+    return corr_tbl, dist_tbl, node_lens, is_leaf_tbl
+
+
 def node_geometry(reported: np.ndarray, labels: np.ndarray, node_paths: Sequence[tuple[str, ...]],
                   class_paths: Sequence[tuple[str, ...]]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Per query: hierarchical correctness, tree distance, reported depth, exact-leaf flag."""
+    rep = np.asarray(reported, dtype=np.int64)
+    lbl = np.asarray(labels, dtype=np.int64)
+    if len(node_paths) * len(class_paths) <= 4_000_000:
+        corr_tbl, dist_tbl, node_lens, is_leaf_tbl = _geometry_tables(tuple(node_paths), tuple(class_paths))
+        return corr_tbl[rep, lbl].copy(), dist_tbl[rep, lbl].copy(), node_lens[rep].copy(), is_leaf_tbl[rep].copy()
     leaf_set = set(class_paths)
-    n = len(labels)
+    n = len(lbl)
     correct = np.zeros(n, dtype=bool)
     distance = np.zeros(n, dtype=np.int64)
     depth = np.zeros(n, dtype=np.int64)
     is_leaf = np.zeros(n, dtype=bool)
-    for i, (v, y) in enumerate(zip(reported, labels)):
+    for i, (v, y) in enumerate(zip(rep, lbl)):
         p, q = node_paths[int(v)], class_paths[int(y)]
         correct[i] = contains(p, q)
         distance[i] = tree_distance(p, q)

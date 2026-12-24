@@ -1,10 +1,14 @@
-"""DP-SGD linear probe and DP-SGD+LA baselines (draft Sec. 5.1, App. B, anchor #23734 App. C.1).
+"""DP-SGD / DP-AdamW linear probe and DP-SGD+LA baselines (draft Sec. 5.1, App. B, anchor #23734 App. C.1).
 
-Softmax linear classifier on the frozen features (with bias), trained with
+Softmax linear classifier on frozen features (with bias), trained with
 per-sample L2 feature normalization, exact analytical per-example gradient
-clipping to norm ``clip``, Poisson subsampling, momentum SGD with cosine LR
-decay, decoupled weight decay outside clipping, and no private early stopping or
-private batch-size normalization (the update is divided by ``q * N_public``).
+clipping to norm ``clip``, Poisson subsampling, DP-AdamW (default) or SGD+momentum
+with cosine LR decay, decoupled weight decay outside clipping, and no private
+early stopping or private batch-size normalization (the update is divided by
+``q * N_public``). Moments in DP-AdamW are updated strictly from the DP-noised
+clipped average gradients, so AdamW state is pure post-processing with zero extra
+privacy cost.
+
 The noise multiplier is calibrated with Google's vetted ``dp_accounting``
 subsampled Gaussian RDP accountant (Abadi et al. 2016; Mironov et al. 2019);
 an Opacus cross-check is available in ``external_wrappers.OpacusAccountantCheck``.
@@ -12,8 +16,8 @@ an Opacus cross-check is available in ``external_wrappers.OpacusAccountantCheck`
 Supports both a NumPy CPU path and a micro-batched PyTorch CUDA/CPU path
 (``probe_device="auto"|"cuda"|"cpu"``), plus the logit-adjusted variant
 ``dp_sgd_la`` (Menon et al. 2021; #23734 App. C.1) that composes an unsubsampled
-Gaussian class-count release with the DP-SGD steps using noise-aware prior
-smoothing.
+Gaussian class-count release with the DP-SGD/DP-AdamW steps using noise-aware
+prior smoothing.
 """
 from __future__ import annotations
 
@@ -31,11 +35,15 @@ from ..methods.privacy import rho_for_epsilon
 from ..utils.seeding import derived_rng
 from .base import Mechanism, MechanismContext, MechanismOutput, register
 
+DEFAULT_OPTIMIZER = "adamw"
 DEFAULT_SAMPLE_RATE = 0.05
 DEFAULT_STEPS = 800
-DEFAULT_LR = 2.0
+DEFAULT_LR = 0.05
 DEFAULT_CLIP = 1.0
 DEFAULT_MOMENTUM = 0.9
+DEFAULT_BETA1 = 0.9
+DEFAULT_BETA2 = 0.999
+DEFAULT_ADAM_EPS = 1e-8
 DEFAULT_WEIGHT_DECAY = 1e-4
 DEFAULT_LR_SCHEDULE = "cosine"
 DEFAULT_PRIOR_RHO_SHARE = 0.05
@@ -179,14 +187,27 @@ def train_probe(
     weight_decay: float = DEFAULT_WEIGHT_DECAY,
     lr_schedule: str = DEFAULT_LR_SCHEDULE,
     logit_prior_shift: np.ndarray | None = None,
+    optimizer: str = DEFAULT_OPTIMIZER,
+    beta1: float = DEFAULT_BETA1,
+    beta2: float = DEFAULT_BETA2,
+    adam_eps: float = DEFAULT_ADAM_EPS,
 ) -> np.ndarray:
+    if optimizer not in ("adamw", "sgd"):
+        raise ValueError(f"optimizer must be 'adamw' or 'sgd', got {optimizer!r}")
     x_norm = bound_features(x, radius)
     n, d = x_norm.shape
     denominator = max(1.0, sample_rate * (nominal_size if nominal_size else n))
     w = np.zeros((n_classes, d), dtype=np.float64)
     b = np.zeros((n_classes,), dtype=np.float64)
-    v_w = np.zeros_like(w) if momentum > 0.0 else None
-    v_b = np.zeros_like(b) if momentum > 0.0 else None
+    if optimizer == "adamw":
+        m_w = np.zeros_like(w)
+        m_b = np.zeros_like(b)
+        v_w = np.zeros_like(w)
+        v_b = np.zeros_like(b)
+    else:
+        m_w = np.zeros_like(w) if momentum > 0.0 else None
+        m_b = np.zeros_like(b) if momentum > 0.0 else None
+        v_w = v_b = None
     micro_bs = 256 if n_classes > 1000 else 512
 
     for step_idx in range(steps):
@@ -207,11 +228,23 @@ def train_probe(
         lr_t = _step_lr(lr, step_idx, steps, lr_schedule)
         if weight_decay > 0.0:
             w *= 1.0 - lr_t * weight_decay
-        if v_w is not None and v_b is not None:
-            v_w = momentum * v_w + avg_w
-            v_b = momentum * v_b + avg_b
-            w -= lr_t * v_w
-            b -= lr_t * v_b
+        if optimizer == "adamw":
+            t = step_idx + 1
+            m_w = beta1 * m_w + (1.0 - beta1) * avg_w
+            m_b = beta1 * m_b + (1.0 - beta1) * avg_b
+            v_w = beta2 * v_w + (1.0 - beta2) * (avg_w * avg_w)
+            v_b = beta2 * v_b + (1.0 - beta2) * (avg_b * avg_b)
+            m_w_hat = m_w / (1.0 - beta1**t)
+            m_b_hat = m_b / (1.0 - beta1**t)
+            v_w_hat = v_w / (1.0 - beta2**t)
+            v_b_hat = v_b / (1.0 - beta2**t)
+            w -= lr_t * m_w_hat / (np.sqrt(v_w_hat) + adam_eps)
+            b -= lr_t * m_b_hat / (np.sqrt(v_b_hat) + adam_eps)
+        elif m_w is not None and m_b is not None:
+            m_w = momentum * m_w + avg_w
+            m_b = momentum * m_b + avg_b
+            w -= lr_t * m_w
+            b -= lr_t * m_b
         else:
             w -= lr_t * avg_w
             b -= lr_t * avg_b
@@ -235,10 +268,16 @@ def train_probe_torch(
     lr_schedule: str = DEFAULT_LR_SCHEDULE,
     logit_prior_shift: np.ndarray | None = None,
     device: str = "cuda",
+    optimizer: str = DEFAULT_OPTIMIZER,
+    beta1: float = DEFAULT_BETA1,
+    beta2: float = DEFAULT_BETA2,
+    adam_eps: float = DEFAULT_ADAM_EPS,
 ) -> np.ndarray:
     """PyTorch GPU/CPU equivalent of ``train_probe`` with chunked micro-batches for large class counts."""
     import torch
 
+    if optimizer not in ("adamw", "sgd"):
+        raise ValueError(f"optimizer must be 'adamw' or 'sgd', got {optimizer!r}")
     x_tr = torch.tensor(bound_features(x, radius), dtype=torch.float32, device=device)
     y_tr = torch.tensor(y, dtype=torch.long, device=device)
     shift_tr = (
@@ -251,8 +290,15 @@ def train_probe_torch(
 
     w = torch.zeros((n_classes, d), dtype=torch.float32, device=device)
     b = torch.zeros((n_classes,), dtype=torch.float32, device=device)
-    v_w = torch.zeros_like(w) if momentum > 0.0 else None
-    v_b = torch.zeros_like(b) if momentum > 0.0 else None
+    if optimizer == "adamw":
+        m_w = torch.zeros_like(w)
+        m_b = torch.zeros_like(b)
+        v_w = torch.zeros_like(w)
+        v_b = torch.zeros_like(b)
+    else:
+        m_w = torch.zeros_like(w) if momentum > 0.0 else None
+        m_b = torch.zeros_like(b) if momentum > 0.0 else None
+        v_w = v_b = None
     micro_bs = 128 if n_classes > 4000 else (256 if n_classes > 1000 else 512)
 
     for step_idx in range(steps):
@@ -275,11 +321,23 @@ def train_probe_torch(
         lr_t = _step_lr(lr, step_idx, steps, lr_schedule)
         if weight_decay > 0.0:
             w *= 1.0 - lr_t * weight_decay
-        if v_w is not None and v_b is not None:
-            v_w = momentum * v_w + avg_w
-            v_b = momentum * v_b + avg_b
-            w -= lr_t * v_w
-            b -= lr_t * v_b
+        if optimizer == "adamw":
+            t = step_idx + 1
+            m_w = beta1 * m_w + (1.0 - beta1) * avg_w
+            m_b = beta1 * m_b + (1.0 - beta1) * avg_b
+            v_w = beta2 * v_w + (1.0 - beta2) * (avg_w * avg_w)
+            v_b = beta2 * v_b + (1.0 - beta2) * (avg_b * avg_b)
+            m_w_hat = m_w / (1.0 - beta1**t)
+            m_b_hat = m_b / (1.0 - beta1**t)
+            v_w_hat = v_w / (1.0 - beta2**t)
+            v_b_hat = v_b / (1.0 - beta2**t)
+            w -= lr_t * m_w_hat / (torch.sqrt(v_w_hat) + adam_eps)
+            b -= lr_t * m_b_hat / (torch.sqrt(v_b_hat) + adam_eps)
+        elif m_w is not None and m_b is not None:
+            m_w = momentum * m_w + avg_w
+            m_b = momentum * m_b + avg_b
+            w -= lr_t * m_w
+            b -= lr_t * m_b
         else:
             w -= lr_t * avg_w
             b -= lr_t * avg_b
@@ -333,11 +391,15 @@ def dp_class_priors(
 
 def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> MechanismOutput:
     opt = ctx.options
+    optimizer = str(opt.get("probe_optimizer", DEFAULT_OPTIMIZER)).lower()
     q = float(opt.get("probe_sample_rate", DEFAULT_SAMPLE_RATE))
     steps = int(opt.get("probe_steps", DEFAULT_STEPS))
     lr = float(opt.get("probe_lr", DEFAULT_LR))
     clip = float(opt.get("probe_clip", DEFAULT_CLIP))
     momentum = float(opt.get("probe_momentum", DEFAULT_MOMENTUM))
+    beta1 = float(opt.get("probe_beta1", DEFAULT_BETA1))
+    beta2 = float(opt.get("probe_beta2", DEFAULT_BETA2))
+    adam_eps = float(opt.get("probe_adam_eps", DEFAULT_ADAM_EPS))
     weight_decay = float(opt.get("probe_weight_decay", DEFAULT_WEIGHT_DECAY))
     lr_schedule = str(opt.get("probe_lr_schedule", DEFAULT_LR_SCHEDULE))
     la_mode = str(opt.get("probe_la_mode", "posthoc"))
@@ -376,6 +438,7 @@ def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> Mechanis
             nominal_size=nominal_int, radius=ctx.radius, momentum=momentum,
             weight_decay=weight_decay, lr_schedule=lr_schedule,
             logit_prior_shift=train_prior_shift, device=device,
+            optimizer=optimizer, beta1=beta1, beta2=beta2, adam_eps=adam_eps,
         )
     else:
         weight = train_probe(
@@ -384,15 +447,20 @@ def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> Mechanis
             nominal_size=nominal_int, radius=ctx.radius, momentum=momentum,
             weight_decay=weight_decay, lr_schedule=lr_schedule,
             logit_prior_shift=train_prior_shift,
+            optimizer=optimizer, beta1=beta1, beta2=beta2, adam_eps=adam_eps,
         )
     cal = predict_probe(ctx.tree, weight, ctx.cache.x_cal, ctx.radius, logit_offset=eval_logit_offset)
     test = predict_probe(ctx.tree, weight, ctx.cache.x_test, ctx.radius, logit_offset=eval_logit_offset)
     info = {
+        "probe_optimizer": optimizer,
         "probe_sigma": sigma,
         "probe_steps": steps,
         "probe_sample_rate": q,
         "probe_lr": lr,
         "probe_momentum": momentum,
+        "probe_beta1": beta1,
+        "probe_beta2": beta2,
+        "probe_adam_eps": adam_eps,
         "probe_weight_decay": weight_decay,
         "probe_lr_schedule": lr_schedule,
         "probe_device": device,

@@ -17,6 +17,7 @@ Variants used by baselines and ablations:
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -69,16 +70,27 @@ def clean_prototypes(truth: np.ndarray, radius: float = 1.0) -> PrototypeSet:
     return build_prototypes(rel, radius=radius, corrected=False, projected=True)
 
 
-def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: float = 1e-6) -> PrototypeSet:
+def apply_parent_shrinkage(
+    tree: Tree,
+    protos: PrototypeSet,
+    min_prior_var: float = 1e-6,
+    skip_unary: bool = False,
+) -> PrototypeSet:
     """Strictly post-processing Empirical-Bayes shrinkage of leaf prototypes toward DP parents.
 
     Uses only DP-released prototypes, denominators ``b_v``, and public variance
-    factors ``a_s * h_v`` (zero extra privacy budget). Each leaf ``v`` with
-    parent ``p = tree.parent[v]`` has per-coordinate sum-noise variance
-    ``v_v = a_s * h_v / b_v^2``. For sibling group ``C(p)``, we estimate
-    between-sibling signal variance ``tau_p^2`` via method-of-moments excess
-    dispersion and shrink ``mu_v`` toward ``mu_p`` with weight
-    ``w_v = tau_p^2 / (tau_p^2 + v_v)``.
+    factors ``a_s * h_v`` (zero extra privacy budget).
+
+    To handle unbalanced padded trees (such as WordNet in ImageNet-LT, where
+    short leaves end in unary ``~pad`` chains):
+    * By default (``skip_unary=False``), each leaf walks up ``tree.parent`` to
+      its nearest branching ancestor ``p`` with ``len(tree.children[p]) >= 2``.
+      When ``skip_unary=True``, leaves whose immediate parent has ``< 2``
+      children are left unshrunk.
+    * Uses the Cauchy--Schwarz / correlation-safe upper bound
+      ``v_eff = (w * sqrt(v_leaf) + (1 - w) * sqrt(v_par)) ** 2`` so positive
+      WLS leaf-ancestor covariance never causes variance underestimation.
+    * Never shrinks a leaf toward an ancestor whose variance ``v_par >= v_leaf``.
     """
     means = protos.means.copy()
     h = protos.h.copy()
@@ -89,9 +101,7 @@ def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: floa
 
     parent_tau: dict[int, float] = {}
     multi_taus: list[float] = []
-    leaf_parents = np.unique(tree.parent[leaves])
-    for p in leaf_parents:
-        p_int = int(p)
+    for p_int in range(tree.n_nodes):
         children = tree.children[p_int]
         if len(children) >= 2:
             diffs = np.sum((means[children] - means[p_int][None, :]) ** 2, axis=1) / dim
@@ -108,14 +118,26 @@ def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: floa
         p_int = int(tree.parent[v_int])
         if p_int < 0:
             continue
-        tau_p = parent_tau.get(p_int, fallback_tau)
+        if skip_unary:
+            if len(tree.children[p_int]) < 2:
+                continue
+        else:
+            while p_int >= 0 and len(tree.children[p_int]) < 2:
+                p_int = int(tree.parent[p_int])
+            if p_int < 0:
+                continue
+
         v_leaf = float(var_per_coord[v_int])
         v_par = float(var_per_coord[p_int])
-        w = tau_p / (tau_p + v_leaf) if (tau_p + v_leaf) > 0 else 1.0
+        if v_leaf <= v_par or v_leaf <= 0.0:
+            continue
+
+        tau_p = parent_tau.get(p_int, fallback_tau)
+        w = tau_p / (tau_p + v_leaf) if (tau_p + v_leaf) > 0.0 else 1.0
         means[v_int] = w * means[v_int] + (1.0 - w) * means[p_int]
-        # Effective per-coordinate variance of convex combination w * mu_v + (1 - w) * mu_p
-        v_eff = (w ** 2) * v_leaf + ((1.0 - w) ** 2) * v_par
-        if protos.a_s > 0:
+        # Correlation-safe Cauchy-Schwarz upper bound on variance of w*mu_leaf + (1-w)*mu_par
+        v_eff = (w * math.sqrt(v_leaf) + (1.0 - w) * math.sqrt(max(v_par, 0.0))) ** 2
+        if protos.a_s > 0.0:
             h[v_int] = v_eff * (float(protos.denominators[v_int]) ** 2) / protos.a_s
         if has_corr:
             correction[v_int] = dim * v_eff

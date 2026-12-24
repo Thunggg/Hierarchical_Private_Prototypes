@@ -13,12 +13,16 @@ floor_fraction: 0.01                           # App. B: at least 0.01/(L+1) of 
 shares: null                                   # null -> numeric public split (RQ2 default)
 gap_diagnostics: true                          # Sec. 5.5 "Measuring the gap"
 resume: true
-# DP-SGD linear probe (App. B "Mechanism controls")
+# DP-SGD / DP-AdamW linear probe (App. B "Mechanism controls")
+probe_optimizer: adamw
 probe_sample_rate: 0.05
 probe_steps: 800
-probe_lr: 2.0
+probe_lr: 0.05
 probe_clip: 1.0
 probe_momentum: 0.9
+probe_beta1: 0.9
+probe_beta2: 0.999
+probe_adam_eps: 1.0e-8
 probe_weight_decay: 1.0e-4
 probe_lr_schedule: cosine
 probe_device: auto

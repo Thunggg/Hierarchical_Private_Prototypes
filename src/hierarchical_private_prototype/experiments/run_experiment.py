@@ -98,8 +98,9 @@ def stage_run(cfg: dict[str, Any], config_name: str, out_root: Path, run_id: str
                             "privacy": {"epsilons": cfg["epsilons"], "delta": cfg["delta"],
                                         "accountant": "zCDP closed form (Bun & Steinke 2016), cross-checked "
                                                       "with dp_accounting RDP",
-                                        "probe": {k: cfg.get(k) for k in ("probe_sample_rate", "probe_steps",
-                                                                         "probe_lr", "probe_clip")}}})
+                                        "probe": {k: cfg.get(k) for k in ("probe_optimizer", "probe_sample_rate",
+                                                                         "probe_steps", "probe_lr", "probe_clip",
+                                                                         "probe_weight_decay", "probe_lr_schedule")}}})
     log.info("run written to %s", run_dir)
     return run_dir
 
