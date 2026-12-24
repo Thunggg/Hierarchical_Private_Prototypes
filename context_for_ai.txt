@@ -1,7 +1,7 @@
 ================================================================================
 HIERARCHICAL PRIVATE PROTOTYPES (ICML 2027 TOPIC M3) — AI CONTEXT BUNDLE
 ================================================================================
-Total files in repository (excluding .venv/caches): 315 | Full contents embedded: 101 | Listed by name only: 214
+Total files in repository (excluding .venv/caches): 400 | Full contents embedded: 85 | Listed by name only: 315
 
 ## 1. FULL REPOSITORY TREE ([INCLUDED] = full content below)
 --------------------------------------------------------------------------------
@@ -32,7 +32,7 @@ Hierarchical_Private_Prototypes/
 |   |   |-- smoke_tree_stress.yaml (222 B)
 |   |   |-- swag_rq1.yaml (176 B) [INCLUDED]
 |   |   `-- tree_stress.yaml (203 B)
-|   |-- default.yaml (1983 B) [INCLUDED]
+|   |-- default.yaml (2080 B) [INCLUDED]
 |   |-- rq1.yaml (302 B) [INCLUDED]
 |   |-- rq2.yaml (392 B) [INCLUDED]
 |   |-- rq3.yaml (510 B) [INCLUDED]
@@ -125,8 +125,12 @@ Hierarchical_Private_Prototypes/
 |   |   |-- feature_manifests_metadata.json (9883 B)
 |   |   |-- gap_diagnostics_summary_by_epsilon_shot.csv (14717 B)
 |   |   `-- gap_diagnostics_summary_by_shot.csv (3407 B)
-|   |-- context_and_results_for_ai.txt (1223240 B)
-|   `-- results_for_ai_review.txt (893400 B)
+|   |-- context_and_results_for_ai.txt (2055345 B)
+|   `-- results_for_ai_review.txt (1587309 B)
+|-- logs/
+|   |-- hpp_reviewer_queue.log (8111 B)
+|   |-- opacus_crosscheck_v3.txt (342 B)
+|   `-- v3_queue.log (33776 B)
 |-- outputs/
 |   |-- alpha_pareto/
 |   |   |-- plots/
@@ -141,12 +145,74 @@ Hierarchical_Private_Prototypes/
 |   |   |-- alpha_sweep.csv (884300 B)
 |   |   |-- alpha_sweep_aggregate.csv (401698 B)
 |   |   |-- matched_operating_points.csv (32080 B)
-|   |   `-- run_record.json (3798 B)
-|   |-- logs/
-|   |   `-- hpp_reviewer_queue.log (8111 B)
+|   |   `-- run_record.json (4541 B)
+|   |-- alpha_pareto_v3/
+|   |   |-- plots/
+|   |   |   |-- pareto_clip_imagenet_lt_eps1.pdf (32599 B)
+|   |   |   |-- pareto_clip_imagenet_lt_eps1.png (356694 B)
+|   |   |   |-- pareto_clip_inat2018_eps1.pdf (31998 B)
+|   |   |   |-- pareto_clip_inat2018_eps1.png (345194 B)
+|   |   |   |-- pareto_dinov2_imagenet_lt_eps1.pdf (32491 B)
+|   |   |   |-- pareto_dinov2_imagenet_lt_eps1.png (337582 B)
+|   |   |   |-- pareto_dinov2_inat2018_eps1.pdf (32112 B)
+|   |   |   `-- pareto_dinov2_inat2018_eps1.png (345232 B)
+|   |   |-- alpha_sweep.csv (894133 B)
+|   |   |-- alpha_sweep_aggregate.csv (405622 B)
+|   |   |-- matched_operating_points.csv (32080 B)
+|   |   `-- run_record.json (4541 B)
 |   |-- real_aircraft_rq1_merged_v2/
 |   |   |-- main_aggregate.csv (25278 B)
 |   |   `-- run_record.json (3434 B)
+|   |-- real_aircraft_rq1_merged_v3/
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (50183 B)
+|   |   |-- main.csv (67889 B)
+|   |   |-- main_aggregate.csv (25263 B)
+|   |   `-- run_record.json (4297 B)
+|   |-- real_backoff_certified_resolved/
+|   |   |-- parts/
+|   |   |   |-- main__cifar100__original.csv (14851 B)
+|   |   |   `-- main__inat2018__original.csv (17187 B)
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (42730 B)
+|   |   |-- main.csv (31336 B)
+|   |   |-- main_aggregate.csv (10464 B)
+|   |   `-- run_record.json (4396 B)
+|   |-- real_dinov2_rq1_merged_v3/
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (68262 B)
+|   |   |-- main.csv (260961 B)
+|   |   |-- main_aggregate.csv (101539 B)
+|   |   `-- run_record.json (6092 B)
+|   |-- real_dinov2_rq2/
+|   |   |-- parts/
+|   |   |   |-- allocation__cifar100__original.csv (84084 B)
+|   |   |   |-- allocation__imagenet_lt__original.csv (110664 B)
+|   |   |   `-- allocation__inat2018__original.csv (87025 B)
+|   |   |-- plots/
+|   |   |   `-- rq2_preview.png (30045 B)
+|   |   |-- allocation.csv (280369 B)
+|   |   |-- allocation_aggregate.csv (102314 B)
+|   |   `-- run_record.json (5375 B)
+|   |-- real_dinov2_rq3/
+|   |   |-- parts/
+|   |   |   |-- calibration__cifar100__original.csv (121531 B)
+|   |   |   |-- calibration__cifar100__padding_control.csv (108015 B)
+|   |   |   |-- calibration__cifar100__shallow.csv (95278 B)
+|   |   |   |-- calibration__cifar100__unbalanced.csv (107281 B)
+|   |   |   |-- calibration__imagenet_lt__original.csv (183853 B)
+|   |   |   |-- calibration__imagenet_lt__padding_control.csv (158539 B)
+|   |   |   |-- calibration__imagenet_lt__shallow.csv (146078 B)
+|   |   |   |-- calibration__imagenet_lt__unbalanced.csv (148716 B)
+|   |   |   |-- calibration__inat2018__original.csv (148663 B)
+|   |   |   |-- calibration__inat2018__padding_control.csv (129485 B)
+|   |   |   |-- calibration__inat2018__shallow.csv (116266 B)
+|   |   |   `-- calibration__inat2018__unbalanced.csv (129108 B)
+|   |   |-- plots/
+|   |   |   `-- rq3_preview.png (21227 B)
+|   |   |-- calibration.csv (1585091 B)
+|   |   |-- calibration_aggregate.csv (528360 B)
+|   |   `-- run_record.json (5601 B)
 |   |-- real_dpsgd_aircraft_v2/
 |   |   |-- parts/
 |   |   |   `-- main__fgvc_aircraft__original.csv (19090 B)
@@ -155,6 +221,14 @@ Hierarchical_Private_Prototypes/
 |   |   |-- main.csv (19090 B)
 |   |   |-- main_aggregate.csv (7476 B)
 |   |   `-- run_record.json (3329 B)
+|   |-- real_dpsgd_aircraft_v3/
+|   |   |-- parts/
+|   |   |   `-- main__fgvc_aircraft__original.csv (19359 B)
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (29191 B)
+|   |   |-- main.csv (19359 B)
+|   |   |-- main_aggregate.csv (7461 B)
+|   |   `-- run_record.json (3548 B)
 |   |-- real_dpsgd_cifar100_v2/
 |   |   |-- parts/
 |   |   |   `-- main__cifar100__original.csv (21527 B)
@@ -163,6 +237,14 @@ Hierarchical_Private_Prototypes/
 |   |   |-- main.csv (21527 B)
 |   |   |-- main_aggregate.csv (9719 B)
 |   |   `-- run_record.json (3295 B)
+|   |-- real_dpsgd_cifar100_v3/
+|   |   |-- parts/
+|   |   |   `-- main__cifar100__original.csv (21654 B)
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (29191 B)
+|   |   |-- main.csv (21654 B)
+|   |   |-- main_aggregate.csv (9525 B)
+|   |   `-- run_record.json (3514 B)
 |   |-- real_dpsgd_clip_lt_v2/
 |   |   |-- parts/
 |   |   |   |-- main__imagenet_lt__original.csv (22537 B)
@@ -172,6 +254,25 @@ Hierarchical_Private_Prototypes/
 |   |   |-- main.csv (42688 B)
 |   |   |-- main_aggregate.csv (17667 B)
 |   |   `-- run_record.json (4166 B)
+|   |-- real_dpsgd_clip_lt_v3/
+|   |   |-- parts/
+|   |   |   |-- main__imagenet_lt__original.csv (24871 B)
+|   |   |   `-- main__inat2018__original.csv (23413 B)
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (29191 B)
+|   |   |-- main.csv (47479 B)
+|   |   |-- main_aggregate.csv (19385 B)
+|   |   `-- run_record.json (4384 B)
+|   |-- real_dpsgd_dinov2_all_v3/
+|   |   |-- parts/
+|   |   |   |-- main__cifar100__original.csv (22850 B)
+|   |   |   |-- main__imagenet_lt__original.csv (25105 B)
+|   |   |   `-- main__inat2018__original.csv (23960 B)
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (29191 B)
+|   |   |-- main.csv (70305 B)
+|   |   |-- main_aggregate.csv (28836 B)
+|   |   `-- run_record.json (5343 B)
 |   |-- real_dpsgd_dinov2_lt_v2/
 |   |   |-- parts/
 |   |   |   |-- main__imagenet_lt__original.csv (23826 B)
@@ -184,10 +285,16 @@ Hierarchical_Private_Prototypes/
 |   |-- real_rq1_merged_v2/
 |   |   |-- main_aggregate.csv (96527 B)
 |   |   `-- run_record.json (5175 B)
+|   |-- real_rq1_merged_v3/
+|   |   |-- plots/
+|   |   |   `-- rq1_preview.png (64705 B)
+|   |   |-- main.csv (253450 B)
+|   |   |-- main_aggregate.csv (98051 B)
+|   |   `-- run_record.json (6326 B)
 |   `-- .gitkeep (0 B)
 |-- paper/
 |   |-- appendix/
-|   |   |-- additional_experiments.tex (6673 B) [INCLUDED]
+|   |   |-- additional_experiments.tex (8092 B) [INCLUDED]
 |   |   |-- implementation_details.tex (4051 B) [INCLUDED]
 |   |   `-- proofs.tex (9111 B) [INCLUDED]
 |   |-- audit/
@@ -213,10 +320,10 @@ Hierarchical_Private_Prototypes/
 |   |-- code/
 |   |   `-- results/
 |   |       `-- manuscript/
-|   |           |-- full_cifar100.csv (5353 B)
+|   |           |-- full_cifar100.csv (5475 B)
 |   |           |-- full_fgvc_aircraft.csv (3885 B)
-|   |           |-- full_imagenet_lt.csv (5348 B)
-|   |           |-- full_inat2018.csv (5399 B)
+|   |           |-- full_imagenet_lt.csv (5355 B)
+|   |           |-- full_inat2018.csv (5402 B)
 |   |           |-- grid_table.csv (101 B)
 |   |           |-- main_table.csv (959 B)
 |   |           |-- rq1.csv (30183 B)
@@ -237,16 +344,21 @@ Hierarchical_Private_Prototypes/
 |   |   |   |-- fig5a_dinov2_rare_leaf.pdf (30019 B)
 |   |   |   |-- fig5a_dinov2_rare_leaf.png (308575 B)
 |   |   |   |-- fig5a_primary_clip.pdf (29999 B)
-|   |   |   `-- fig5a_primary_clip.png (303773 B)
+|   |   |   |-- fig5a_primary_clip.png (303773 B)
+|   |   |   |-- pareto_clip_imagenet_lt_eps1.pdf (32599 B)
+|   |   |   |-- pareto_clip_inat2018_eps1.pdf (31998 B)
+|   |   |   |-- pareto_dinov2_imagenet_lt_eps1.pdf (32491 B)
+|   |   |   `-- pareto_dinov2_inat2018_eps1.pdf (32112 B)
 |   |   |-- alg_inference.tex (1058 B)
-|   |   |-- fig_experimental_setup.tex (1516 B)
+|   |   |-- appendix_v3_tables.tex (20211 B)
+|   |   |-- fig_experimental_setup.tex (1527 B)
 |   |   |-- fig_overview.tex (2223 B)
 |   |   |-- fig_pipeline.tex (2032 B)
 |   |   |-- fig_theory_dependencies.tex (1736 B)
-|   |   |-- full_result_tables.tex (2411 B)
-|   |   |-- grid_table.tex (1270 B)
-|   |   |-- main_table.tex (1866 B)
-|   |   |-- pgfplots_results.tex (3500 B)
+|   |   |-- full_result_tables.tex (2277 B)
+|   |   |-- grid_table.tex (1136 B)
+|   |   |-- main_table.tex (1545 B)
+|   |   |-- pgfplots_results.tex (3101 B)
 |   |   `-- tikz_styles.tex (1577 B)
 |   |-- reference_figures/
 |   |   |-- 23734_p02.png (232606 B)
@@ -265,14 +377,14 @@ Hierarchical_Private_Prototypes/
 |   |   |-- 52687_p39.png (242407 B)
 |   |   `-- 52687_p40.png (207101 B)
 |   |-- sections/
-|   |   |-- abstract.tex (1182 B) [INCLUDED]
+|   |   |-- abstract.tex (1612 B) [INCLUDED]
 |   |   |-- background.tex (1383 B) [INCLUDED]
-|   |   |-- conclusion.tex (508 B) [INCLUDED]
+|   |   |-- conclusion.tex (699 B) [INCLUDED]
 |   |   |-- discussion.tex (1389 B) [INCLUDED]
-|   |   |-- experiments.tex (4979 B) [INCLUDED]
+|   |   |-- experiments.tex (7368 B) [INCLUDED]
 |   |   |-- gap_study.tex (699 B) [INCLUDED]
-|   |   |-- impact_statement.tex (1567 B) [INCLUDED]
-|   |   |-- introduction.tex (2804 B) [INCLUDED]
+|   |   |-- impact_statement.tex (1530 B) [INCLUDED]
+|   |   |-- introduction.tex (2839 B) [INCLUDED]
 |   |   |-- method.tex (5403 B) [INCLUDED]
 |   |   |-- related_work.tex (2650 B) [INCLUDED]
 |   |   |-- theory.tex (5926 B) [INCLUDED]
@@ -288,18 +400,20 @@ Hierarchical_Private_Prototypes/
 |   |-- main.tex (2040 B) [INCLUDED]
 |   `-- references_verified.bib (17827 B)
 |-- scripts/
-|   |-- check_anonymity.py (1918 B)
+|   |-- check_anonymity.py (1934 B)
 |   |-- download_imagenet_lt.sh (4446 B)
 |   |-- download_inat2018.sh (1133 B) [INCLUDED]
 |   |-- export_context_for_ai.py (8367 B)
 |   |-- export_for_paper.py (428 B)
 |   |-- make_plots.py (425 B)
+|   |-- merge_dpsgd_runs.py (5142 B)
 |   |-- plot_figure5a.py (893 B)
 |   |-- run_all_ec2.sh (1821 B) [INCLUDED]
 |   |-- run_alpha_pareto.py (403 B)
 |   |-- run_experiment.py (419 B)
 |   |-- run_one_shot_ec2.sh (10317 B) [INCLUDED]
-|   |-- run_queued_reviewer_fixes.sh (4635 B)
+|   |-- run_queued_reviewer_fixes.sh (4638 B)
+|   |-- run_queued_v3.sh (13276 B)
 |   |-- run_synthetic_demo.py (2183 B)
 |   |-- setup_ec2.sh (1049 B) [INCLUDED]
 |   `-- verify_local_archive.py (4454 B) [INCLUDED]
@@ -312,7 +426,7 @@ Hierarchical_Private_Prototypes/
 |       |   |-- __init__.py (491 B) [INCLUDED]
 |       |   |-- _prototype_common.py (2810 B) [INCLUDED]
 |       |   |-- base.py (2303 B) [INCLUDED]
-|       |   |-- dp_sgd_probe.py (18055 B) [INCLUDED]
+|       |   |-- dp_sgd_probe.py (21129 B) [INCLUDED]
 |       |   |-- dummy.py (1226 B) [INCLUDED]
 |       |   |-- external_wrappers.py (2640 B) [INCLUDED]
 |       |   |-- flat_noisy.py (867 B) [INCLUDED]
@@ -331,17 +445,17 @@ Hierarchical_Private_Prototypes/
 |       |-- experiments/
 |       |   |-- __init__.py (157 B)
 |       |   |-- aggregate.py (2558 B)
-|       |   |-- alpha_pareto.py (19515 B)
+|       |   |-- alpha_pareto.py (19973 B)
 |       |   |-- export_paper_data.py (13358 B) [INCLUDED]
 |       |   |-- integrity.py (3626 B) [INCLUDED]
 |       |   |-- plot_previews.py (8271 B)
 |       |   |-- run_ablation.py (1051 B)
-|       |   |-- run_experiment.py (5718 B) [INCLUDED]
+|       |   |-- run_experiment.py (5854 B) [INCLUDED]
 |       |   |-- run_rq1.py (1000 B)
 |       |   |-- run_rq2.py (994 B)
 |       |   |-- run_rq3.py (1021 B)
 |       |   |-- run_sensitivity.py (1028 B)
-|       |   |-- runner.py (15916 B) [INCLUDED]
+|       |   |-- runner.py (16035 B) [INCLUDED]
 |       |   `-- verify_theory.py (1295 B) [INCLUDED]
 |       |-- methods/
 |       |   |-- __init__.py (1118 B) [INCLUDED]
@@ -351,12 +465,12 @@ Hierarchical_Private_Prototypes/
 |       |   |-- feature_extraction.py (8553 B) [INCLUDED]
 |       |   |-- features.py (855 B) [INCLUDED]
 |       |   |-- hpp.py (4323 B) [INCLUDED]
-|       |   |-- pdc.py (5593 B) [INCLUDED]
+|       |   |-- pdc.py (6322 B) [INCLUDED]
 |       |   |-- privacy.py (4548 B) [INCLUDED]
 |       |   `-- release.py (2973 B) [INCLUDED]
 |       |-- metrics/
 |       |   |-- __init__.py (67 B) [INCLUDED]
-|       |   |-- metrics.py (6518 B) [INCLUDED]
+|       |   |-- metrics.py (8285 B) [INCLUDED]
 |       |   `-- statistics.py (1809 B) [INCLUDED]
 |       |-- theory/
 |       |   |-- __init__.py (85 B) [INCLUDED]
@@ -373,22 +487,22 @@ Hierarchical_Private_Prototypes/
 |       |-- cli.py (8359 B) [INCLUDED]
 |       `-- threat_model.py (3075 B) [INCLUDED]
 |-- tests/
-|   |-- __init__.py (0 B) [INCLUDED]
-|   |-- conftest.py (2122 B) [INCLUDED]
-|   |-- test_attacks.py (861 B) [INCLUDED]
-|   |-- test_baselines.py (5297 B) [INCLUDED]
-|   |-- test_cli.py (5323 B) [INCLUDED]
-|   |-- test_export.py (5872 B) [INCLUDED]
-|   |-- test_imports.py (2452 B) [INCLUDED]
-|   |-- test_integrated_extensions.py (7930 B) [INCLUDED]
-|   |-- test_methods.py (20396 B) [INCLUDED]
-|   |-- test_metrics.py (4626 B) [INCLUDED]
-|   |-- test_no_fake_results.py (2530 B) [INCLUDED]
-|   |-- test_reproducibility.py (1508 B) [INCLUDED]
-|   |-- test_reviewer_fixes.py (9997 B) [INCLUDED]
-|   |-- test_schemas.py (4051 B) [INCLUDED]
-|   |-- test_synthetic_data.py (1971 B) [INCLUDED]
-|   `-- test_theory_checks.py (1859 B) [INCLUDED]
+|   |-- __init__.py (0 B)
+|   |-- conftest.py (2122 B)
+|   |-- test_attacks.py (861 B)
+|   |-- test_baselines.py (5297 B)
+|   |-- test_cli.py (5323 B)
+|   |-- test_export.py (5872 B)
+|   |-- test_imports.py (2452 B)
+|   |-- test_integrated_extensions.py (7930 B)
+|   |-- test_methods.py (20396 B)
+|   |-- test_metrics.py (4626 B)
+|   |-- test_no_fake_results.py (2530 B)
+|   |-- test_reproducibility.py (1508 B)
+|   |-- test_reviewer_fixes.py (16030 B)
+|   |-- test_schemas.py (4051 B)
+|   |-- test_synthetic_data.py (1971 B)
+|   `-- test_theory_checks.py (1859 B)
 |-- .gitignore (134 B)
 |-- ARTIFACT_APPENDIX.md (1293 B)
 |-- CITATION.cff (248 B)
@@ -428,7 +542,7 @@ Hierarchical_Private_Prototypes/
 - examples/example_config.yaml (402 bytes)
 - examples/README.md (492 bytes)
 - examples/synthetic_data/make_synthetic_cache.py (897 bytes)
-- gemini_review_bundle/context_and_results_for_ai.txt (1223240 bytes)
+- gemini_review_bundle/context_and_results_for_ai.txt (2055345 bytes)
 - gemini_review_bundle/raw/data/features/clip/cifar100/manifest.json (6120 bytes)
 - gemini_review_bundle/raw/data/features/clip/fgvc_aircraft/manifest.json (10068 bytes)
 - gemini_review_bundle/raw/data/features/clip/imagenet_lt/manifest.json (231752 bytes)
@@ -470,11 +584,14 @@ Hierarchical_Private_Prototypes/
 - gemini_review_bundle/raw/paper/code/results/manuscript/rq1.csv (274 bytes)
 - gemini_review_bundle/raw/paper/code/results/manuscript/rq2.csv (296 bytes)
 - gemini_review_bundle/raw/paper/code/results/manuscript/rq3.csv (422 bytes)
-- gemini_review_bundle/results_for_ai_review.txt (893400 bytes)
+- gemini_review_bundle/results_for_ai_review.txt (1587309 bytes)
 - gemini_review_bundle/summaries/feature_manifests_metadata.json (9883 bytes)
 - gemini_review_bundle/summaries/gap_diagnostics_summary_by_epsilon_shot.csv (14717 bytes)
 - gemini_review_bundle/summaries/gap_diagnostics_summary_by_shot.csv (3407 bytes)
 - LICENSE (1095 bytes)
+- logs/hpp_reviewer_queue.log (8111 bytes)
+- logs/opacus_crosscheck_v3.txt (342 bytes)
+- logs/v3_queue.log (33776 bytes)
 - outputs/.gitkeep (0 bytes)
 - outputs/alpha_pareto/alpha_sweep.csv (884300 bytes)
 - outputs/alpha_pareto/alpha_sweep_aggregate.csv (401698 bytes)
@@ -487,26 +604,97 @@ Hierarchical_Private_Prototypes/
 - outputs/alpha_pareto/plots/pareto_dinov2_imagenet_lt_eps1.png (329705 bytes)
 - outputs/alpha_pareto/plots/pareto_dinov2_inat2018_eps1.pdf (32216 bytes)
 - outputs/alpha_pareto/plots/pareto_dinov2_inat2018_eps1.png (345752 bytes)
-- outputs/alpha_pareto/run_record.json (3798 bytes)
-- outputs/logs/hpp_reviewer_queue.log (8111 bytes)
+- outputs/alpha_pareto/run_record.json (4541 bytes)
+- outputs/alpha_pareto_v3/alpha_sweep.csv (894133 bytes)
+- outputs/alpha_pareto_v3/alpha_sweep_aggregate.csv (405622 bytes)
+- outputs/alpha_pareto_v3/matched_operating_points.csv (32080 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_clip_imagenet_lt_eps1.pdf (32599 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_clip_imagenet_lt_eps1.png (356694 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_clip_inat2018_eps1.pdf (31998 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_clip_inat2018_eps1.png (345194 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_dinov2_imagenet_lt_eps1.pdf (32491 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_dinov2_imagenet_lt_eps1.png (337582 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_dinov2_inat2018_eps1.pdf (32112 bytes)
+- outputs/alpha_pareto_v3/plots/pareto_dinov2_inat2018_eps1.png (345232 bytes)
+- outputs/alpha_pareto_v3/run_record.json (4541 bytes)
 - outputs/real_aircraft_rq1_merged_v2/main_aggregate.csv (25278 bytes)
 - outputs/real_aircraft_rq1_merged_v2/run_record.json (3434 bytes)
+- outputs/real_aircraft_rq1_merged_v3/main.csv (67889 bytes)
+- outputs/real_aircraft_rq1_merged_v3/main_aggregate.csv (25263 bytes)
+- outputs/real_aircraft_rq1_merged_v3/plots/rq1_preview.png (50183 bytes)
+- outputs/real_aircraft_rq1_merged_v3/run_record.json (4297 bytes)
+- outputs/real_backoff_certified_resolved/main.csv (31336 bytes)
+- outputs/real_backoff_certified_resolved/main_aggregate.csv (10464 bytes)
+- outputs/real_backoff_certified_resolved/parts/main__cifar100__original.csv (14851 bytes)
+- outputs/real_backoff_certified_resolved/parts/main__inat2018__original.csv (17187 bytes)
+- outputs/real_backoff_certified_resolved/plots/rq1_preview.png (42730 bytes)
+- outputs/real_backoff_certified_resolved/run_record.json (4396 bytes)
+- outputs/real_dinov2_rq1_merged_v3/main.csv (260961 bytes)
+- outputs/real_dinov2_rq1_merged_v3/main_aggregate.csv (101539 bytes)
+- outputs/real_dinov2_rq1_merged_v3/plots/rq1_preview.png (68262 bytes)
+- outputs/real_dinov2_rq1_merged_v3/run_record.json (6092 bytes)
+- outputs/real_dinov2_rq2/allocation.csv (280369 bytes)
+- outputs/real_dinov2_rq2/allocation_aggregate.csv (102314 bytes)
+- outputs/real_dinov2_rq2/parts/allocation__cifar100__original.csv (84084 bytes)
+- outputs/real_dinov2_rq2/parts/allocation__imagenet_lt__original.csv (110664 bytes)
+- outputs/real_dinov2_rq2/parts/allocation__inat2018__original.csv (87025 bytes)
+- outputs/real_dinov2_rq2/plots/rq2_preview.png (30045 bytes)
+- outputs/real_dinov2_rq2/run_record.json (5375 bytes)
+- outputs/real_dinov2_rq3/calibration.csv (1585091 bytes)
+- outputs/real_dinov2_rq3/calibration_aggregate.csv (528360 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__cifar100__original.csv (121531 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__cifar100__padding_control.csv (108015 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__cifar100__shallow.csv (95278 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__cifar100__unbalanced.csv (107281 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__imagenet_lt__original.csv (183853 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__imagenet_lt__padding_control.csv (158539 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__imagenet_lt__shallow.csv (146078 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__imagenet_lt__unbalanced.csv (148716 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__inat2018__original.csv (148663 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__inat2018__padding_control.csv (129485 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__inat2018__shallow.csv (116266 bytes)
+- outputs/real_dinov2_rq3/parts/calibration__inat2018__unbalanced.csv (129108 bytes)
+- outputs/real_dinov2_rq3/plots/rq3_preview.png (21227 bytes)
+- outputs/real_dinov2_rq3/run_record.json (5601 bytes)
 - outputs/real_dpsgd_aircraft_v2/main.csv (19090 bytes)
 - outputs/real_dpsgd_aircraft_v2/main_aggregate.csv (7476 bytes)
 - outputs/real_dpsgd_aircraft_v2/parts/main__fgvc_aircraft__original.csv (19090 bytes)
 - outputs/real_dpsgd_aircraft_v2/plots/rq1_preview.png (29191 bytes)
 - outputs/real_dpsgd_aircraft_v2/run_record.json (3329 bytes)
+- outputs/real_dpsgd_aircraft_v3/main.csv (19359 bytes)
+- outputs/real_dpsgd_aircraft_v3/main_aggregate.csv (7461 bytes)
+- outputs/real_dpsgd_aircraft_v3/parts/main__fgvc_aircraft__original.csv (19359 bytes)
+- outputs/real_dpsgd_aircraft_v3/plots/rq1_preview.png (29191 bytes)
+- outputs/real_dpsgd_aircraft_v3/run_record.json (3548 bytes)
 - outputs/real_dpsgd_cifar100_v2/main.csv (21527 bytes)
 - outputs/real_dpsgd_cifar100_v2/main_aggregate.csv (9719 bytes)
 - outputs/real_dpsgd_cifar100_v2/parts/main__cifar100__original.csv (21527 bytes)
 - outputs/real_dpsgd_cifar100_v2/plots/rq1_preview.png (29191 bytes)
 - outputs/real_dpsgd_cifar100_v2/run_record.json (3295 bytes)
+- outputs/real_dpsgd_cifar100_v3/main.csv (21654 bytes)
+- outputs/real_dpsgd_cifar100_v3/main_aggregate.csv (9525 bytes)
+- outputs/real_dpsgd_cifar100_v3/parts/main__cifar100__original.csv (21654 bytes)
+- outputs/real_dpsgd_cifar100_v3/plots/rq1_preview.png (29191 bytes)
+- outputs/real_dpsgd_cifar100_v3/run_record.json (3514 bytes)
 - outputs/real_dpsgd_clip_lt_v2/main.csv (42688 bytes)
 - outputs/real_dpsgd_clip_lt_v2/main_aggregate.csv (17667 bytes)
 - outputs/real_dpsgd_clip_lt_v2/parts/main__imagenet_lt__original.csv (22537 bytes)
 - outputs/real_dpsgd_clip_lt_v2/parts/main__inat2018__original.csv (20901 bytes)
 - outputs/real_dpsgd_clip_lt_v2/plots/rq1_preview.png (29191 bytes)
 - outputs/real_dpsgd_clip_lt_v2/run_record.json (4166 bytes)
+- outputs/real_dpsgd_clip_lt_v3/main.csv (47479 bytes)
+- outputs/real_dpsgd_clip_lt_v3/main_aggregate.csv (19385 bytes)
+- outputs/real_dpsgd_clip_lt_v3/parts/main__imagenet_lt__original.csv (24871 bytes)
+- outputs/real_dpsgd_clip_lt_v3/parts/main__inat2018__original.csv (23413 bytes)
+- outputs/real_dpsgd_clip_lt_v3/plots/rq1_preview.png (29191 bytes)
+- outputs/real_dpsgd_clip_lt_v3/run_record.json (4384 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/main.csv (70305 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/main_aggregate.csv (28836 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/parts/main__cifar100__original.csv (22850 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/parts/main__imagenet_lt__original.csv (25105 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/parts/main__inat2018__original.csv (23960 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/plots/rq1_preview.png (29191 bytes)
+- outputs/real_dpsgd_dinov2_all_v3/run_record.json (5343 bytes)
 - outputs/real_dpsgd_dinov2_lt_v2/main.csv (45796 bytes)
 - outputs/real_dpsgd_dinov2_lt_v2/main_aggregate.csv (19231 bytes)
 - outputs/real_dpsgd_dinov2_lt_v2/parts/main__imagenet_lt__original.csv (23826 bytes)
@@ -515,6 +703,10 @@ Hierarchical_Private_Prototypes/
 - outputs/real_dpsgd_dinov2_lt_v2/run_record.json (4237 bytes)
 - outputs/real_rq1_merged_v2/main_aggregate.csv (96527 bytes)
 - outputs/real_rq1_merged_v2/run_record.json (5175 bytes)
+- outputs/real_rq1_merged_v3/main.csv (253450 bytes)
+- outputs/real_rq1_merged_v3/main_aggregate.csv (98051 bytes)
+- outputs/real_rq1_merged_v3/plots/rq1_preview.png (64705 bytes)
+- outputs/real_rq1_merged_v3/run_record.json (6326 bytes)
 - paper/.gitignore (109 bytes)
 - paper/algorithm.sty (2302 bytes)
 - paper/algorithmic.sty (7615 bytes)
@@ -537,10 +729,10 @@ Hierarchical_Private_Prototypes/
 - paper/audit/topic_alignment_check.md (1480 bytes)
 - paper/audit/topic_signature.json (1807 bytes)
 - paper/audit/venue_compliance_check.md (3216 bytes)
-- paper/code/results/manuscript/full_cifar100.csv (5353 bytes)
+- paper/code/results/manuscript/full_cifar100.csv (5475 bytes)
 - paper/code/results/manuscript/full_fgvc_aircraft.csv (3885 bytes)
-- paper/code/results/manuscript/full_imagenet_lt.csv (5348 bytes)
-- paper/code/results/manuscript/full_inat2018.csv (5399 bytes)
+- paper/code/results/manuscript/full_imagenet_lt.csv (5355 bytes)
+- paper/code/results/manuscript/full_inat2018.csv (5402 bytes)
 - paper/code/results/manuscript/grid_table.csv (101 bytes)
 - paper/code/results/manuscript/main_table.csv (959 bytes)
 - paper/code/results/manuscript/rq1.csv (30183 bytes)
@@ -557,18 +749,23 @@ Hierarchical_Private_Prototypes/
 - paper/figure_previews/page_13_fig_04.png (420204 bytes)
 - paper/figure_previews/page_15_fig_05.png (390393 bytes)
 - paper/figures/alg_inference.tex (1058 bytes)
-- paper/figures/fig_experimental_setup.tex (1516 bytes)
+- paper/figures/appendix_v3_tables.tex (20211 bytes)
+- paper/figures/fig_experimental_setup.tex (1527 bytes)
 - paper/figures/fig_overview.tex (2223 bytes)
 - paper/figures/fig_pipeline.tex (2032 bytes)
 - paper/figures/fig_theory_dependencies.tex (1736 bytes)
-- paper/figures/full_result_tables.tex (2411 bytes)
+- paper/figures/full_result_tables.tex (2277 bytes)
 - paper/figures/generated/fig5a_dinov2_rare_leaf.pdf (30019 bytes)
 - paper/figures/generated/fig5a_dinov2_rare_leaf.png (308575 bytes)
 - paper/figures/generated/fig5a_primary_clip.pdf (29999 bytes)
 - paper/figures/generated/fig5a_primary_clip.png (303773 bytes)
-- paper/figures/grid_table.tex (1270 bytes)
-- paper/figures/main_table.tex (1866 bytes)
-- paper/figures/pgfplots_results.tex (3500 bytes)
+- paper/figures/generated/pareto_clip_imagenet_lt_eps1.pdf (32599 bytes)
+- paper/figures/generated/pareto_clip_inat2018_eps1.pdf (31998 bytes)
+- paper/figures/generated/pareto_dinov2_imagenet_lt_eps1.pdf (32491 bytes)
+- paper/figures/generated/pareto_dinov2_inat2018_eps1.pdf (32112 bytes)
+- paper/figures/grid_table.tex (1136 bytes)
+- paper/figures/main_table.tex (1545 bytes)
+- paper/figures/pgfplots_results.tex (3101 bytes)
 - paper/figures/tikz_styles.tex (1577 bytes)
 - paper/icml2027.bst (28590 bytes)
 - paper/icml2027.sty (28111 bytes)
@@ -590,19 +787,21 @@ Hierarchical_Private_Prototypes/
 - paper/reference_figures/52687_p39.png (242407 bytes)
 - paper/reference_figures/52687_p40.png (207101 bytes)
 - paper/references_verified.bib (17827 bytes)
-- scripts/check_anonymity.py (1918 bytes)
+- scripts/check_anonymity.py (1934 bytes)
 - scripts/download_imagenet_lt.sh (4446 bytes)
 - scripts/export_context_for_ai.py (8367 bytes)
 - scripts/export_for_paper.py (428 bytes)
 - scripts/make_plots.py (425 bytes)
+- scripts/merge_dpsgd_runs.py (5142 bytes)
 - scripts/plot_figure5a.py (893 bytes)
 - scripts/run_alpha_pareto.py (403 bytes)
 - scripts/run_experiment.py (419 bytes)
-- scripts/run_queued_reviewer_fixes.sh (4635 bytes)
+- scripts/run_queued_reviewer_fixes.sh (4638 bytes)
+- scripts/run_queued_v3.sh (13276 bytes)
 - scripts/run_synthetic_demo.py (2183 bytes)
 - src/hierarchical_private_prototype/experiments/__init__.py (157 bytes)
 - src/hierarchical_private_prototype/experiments/aggregate.py (2558 bytes)
-- src/hierarchical_private_prototype/experiments/alpha_pareto.py (19515 bytes)
+- src/hierarchical_private_prototype/experiments/alpha_pareto.py (19973 bytes)
 - src/hierarchical_private_prototype/experiments/plot_previews.py (8271 bytes)
 - src/hierarchical_private_prototype/experiments/run_ablation.py (1051 bytes)
 - src/hierarchical_private_prototype/experiments/run_rq1.py (1000 bytes)
@@ -615,6 +814,22 @@ Hierarchical_Private_Prototypes/
 - src/hierarchical_private_prototype/utils/provenance.py (4381 bytes)
 - src/hierarchical_private_prototype/utils/seeding.py (1437 bytes)
 - src/hierarchical_private_prototype/utils/validation.py (1134 bytes)
+- tests/__init__.py (0 bytes)
+- tests/conftest.py (2122 bytes)
+- tests/test_attacks.py (861 bytes)
+- tests/test_baselines.py (5297 bytes)
+- tests/test_cli.py (5323 bytes)
+- tests/test_export.py (5872 bytes)
+- tests/test_imports.py (2452 bytes)
+- tests/test_integrated_extensions.py (7930 bytes)
+- tests/test_methods.py (20396 bytes)
+- tests/test_metrics.py (4626 bytes)
+- tests/test_no_fake_results.py (2530 bytes)
+- tests/test_reproducibility.py (1508 bytes)
+- tests/test_reviewer_fixes.py (16030 bytes)
+- tests/test_schemas.py (4051 bytes)
+- tests/test_synthetic_data.py (1971 bytes)
+- tests/test_theory_checks.py (1859 bytes)
 
 ## 3. FULL CONTENTS OF IMPORTANT FILES
 --------------------------------------------------------------------------------
@@ -800,7 +1015,7 @@ All benchmark runs: licensed iNaturalist 2018 and ImageNet images, CIFAR-100, Wo
 Tables 1, 3, 4, 5, 6 and the three panels of Figure 5 (marked "Placeholder / expected trend only"); the RQ1 and RQ3 "Answer pending" paragraphs; the gap-study numbers; cost accounting.
 <<< END FILE: audits/paper_implementation_spec.md >>>
 
-<<< FILE: configs/default.yaml (1983 bytes) >>>
+<<< FILE: configs/default.yaml (2080 bytes) >>>
 # Shared defaults. Every value cites its location in the draft (paper/main.pdf).
 # Design parameters only; no result values.
 suite: main
@@ -816,12 +1031,16 @@ floor_fraction: 0.01                           # App. B: at least 0.01/(L+1) of 
 shares: null                                   # null -> numeric public split (RQ2 default)
 gap_diagnostics: true                          # Sec. 5.5 "Measuring the gap"
 resume: true
-# DP-SGD linear probe (App. B "Mechanism controls")
+# DP-SGD / DP-AdamW linear probe (App. B "Mechanism controls")
+probe_optimizer: adamw
 probe_sample_rate: 0.05
 probe_steps: 800
-probe_lr: 2.0
+probe_lr: 0.1
 probe_clip: 1.0
 probe_momentum: 0.9
+probe_beta1: 0.9
+probe_beta2: 0.999
+probe_adam_eps: 1.0e-8
 probe_weight_decay: 1.0e-4
 probe_lr_schedule: cosine
 probe_device: auto
@@ -1129,7 +1348,7 @@ Additional per-seed outputs used in the text but without a dedicated table: `gap
 Preview images: `python scripts/make_plots.py --input outputs/<run_id> --output outputs/<run_id>/plots` (matplotlib, for inspection only; the paper draws with PGFPlots).
 <<< END FILE: docs/paper_figure_mapping.md >>>
 
-<<< FILE: paper/appendix/additional_experiments.tex (6673 bytes) >>>
+<<< FILE: paper/appendix/additional_experiments.tex (8092 bytes) >>>
 \section{Additional Experiments and Reporting Protocol}
 \label{app:experiments}
 Figure~\ref{fig:evalflow} gives the benchmark flow. The earlier iNaturalist benchmark documents the collection process and class imbalance \citep{vanhorn18}. ImageNet organizes visual concepts around WordNet synsets \citep{deng09}. Figure~\ref{fig:sweeps} defines the outcome plots. Independent mechanism seeds are 11, 29 and 47. Share the Gaussian transcript for within-release ablations and the same benchmark split across all methods. Each epsilon, seed and alternative mechanism represents a separate public-benchmark simulation. For genuinely private training data, deploy one predeclared release; publishing multiple alternatives or benchmark aggregates from a private training set requires separate accounting.
@@ -1145,7 +1364,8 @@ Dataset & Planned partition & Access and use \\
 \midrule
 iNaturalist 2018 & Hash-select 1,024 species from 8,142. The verified manifests yield 54,647 training, 1,024 calibration, and 2,048 test images. & Competition terms limit use to noncommercial research and education, and prohibit image distribution \citep{inat18}. Keep images and caches local. \\
 ImageNet-LT & Official 115,846-image train, 20,000-image validation, and 50,000-image test lists where available. Map official class order to WordNet synsets. & Obtain ILSVRC images under the ImageNet terms for approved use. Verify restrictions before redistributing any image or derivative. \\
-CIFAR-100 & 50,000 train and 10,000 test before thinning. Per-class training targets decrease geometrically from 500 to 5. Split the balanced test set equally for calibration and final evaluation. & The original Toronto page distributes the data without a named blanket image reuse license. Preserve source terms and keep training data local. \\
+CIFAR-100 & 50,000 train and 10,000 test before thinning. Per-class training targets decrease geometrically from 500 to 5 (10,847 train after thinning). Split the balanced test set equally (5,000 each) for calibration and final evaluation. & The original Toronto page distributes the data without a named blanket image reuse license. Preserve source terms and keep training data local. \\
+FGVC-Aircraft & Balanced 3-level fine-grained hierarchy (manufacturer \(\to\) family \(\to\) variant) with 100 leaf variants: 6,667 training, 1,633 calibration, and 1,700 test images (all test queries in the medium stratum). & Standard noncommercial research distribution; keep image data and derived caches local. \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -1157,7 +1377,7 @@ iNaturalist uses the publicly supplied kingdom-to-species ranks, qualifying each
 Split external validation by image ID within label when a separate test split is missing. In all cases, isolate calibration from final test. Shot group definitions come from the predeclared public benchmark training manifests. Exporting true shot counts or clean-to-private diagnostics from a sensitive deployment would require its own analysis. Report absolute differences in percentage points, paired across seeds. The primary summary includes mean and sample SD, and the full CSV keeps per-seed estimates.
 
 \subsection{Mechanism controls}
-The default level weights put one unit on each node MSE. Compute the public-objective split subject to at least \(0.01/(L+1)\) of total \(\rho\) per depth. The comparison set includes uniform, the balanced closed form with a one-percent uniform mix for a padded balanced control, and four choices of the deepest-level share (0.2, 0.4, 0.6, 0.8), allocating the rest uniformly. Reuse \(\gamma\), feature dimension and privacy accountant across all prototype variants. For the linear probe, use capped per-record gradient norm one, fixed Poisson sample probability 0.01, 300 steps and learning rate 0.5. Calibrate the noise multiplier with a subsampled Gaussian RDP accountant. Use no private early stopping and no private batch-size normalization. Log \(\varepsilon,\delta\) and the applicable budget shares or probe parameters for each row.
+The default level weights put one unit on each node MSE. Compute the public-objective split subject to at least \(0.01/(L+1)\) of total \(\rho\) per depth. The comparison set includes uniform, the balanced closed form with a one-percent uniform mix for a padded balanced control, and four choices of the deepest-level share (0.2, 0.4, 0.6, 0.8), allocating the rest uniformly. Reuse \(\gamma\), feature dimension and privacy accountant across all prototype variants. For the linear probe, apply unit per-sample \(L_2\) normalization and train with DP-AdamW (\(\beta_1=0.9, \beta_2=0.999, \text{weight decay}=10^{-4}\), cosine learning-rate schedule), capped per-record analytical gradient norm one, Poisson sample probability \(0.05\), \(800\) steps, and learning rate \(0.1\). Post-hoc logit adjustment (\texttt{dp\_sgd\_la}) allocates \(5\%\) of \(\rho\) to Gaussian-noised class counts and \(95\%\) to DP-AdamW training, predicting \(\arg\max_y (z_y - \log \hat{\pi}_y)\). Noise multipliers are calibrated with a subsampled Gaussian RDP accountant and cross-checked against Opacus (discrepancy \(\le 3.03\times 10^{-4}\) across all \(\varepsilon\)). Use no private early stopping and no private batch-size normalization. Log \(\varepsilon,\delta\) and the applicable budget shares or probe parameters for each row.
 
 \subsection{Ablations and adaptive query stress}
 The consistency, correction and back-off ablations change one component at a time. Preserve the independent flat raw baseline, flat PDC, the linear probe and the hierarchical uncorrected baseline in the reporting grid. An external validation sweep uses \(\alpha\in\{.01,.05,.10,.20,.40\}\), with .10 the fixed default. Report root frequency and nonroot ECE to make trivial fallback visible. Report forced-leaf accuracy before any back-off. Compare coverage at like depth by examining all \(\alpha\) values. The DP-SGD probe is evaluated as a leaf classifier. Separate stress conditions contract one internal level or insert three intermediate levels on a public hashed subset of branches. A paired depth-only padding control can distinguish taxonomy changes from accounting effects.
@@ -1165,12 +1385,13 @@ The consistency, correction and back-off ablations change one component at a tim
 The adaptive observer sees the released classifier and chooses the bottom decile of queries by leaf interval slack after scoring each public unlabeled candidate once. A seeded uniformly drawn subset of the same size is the control. Ground-truth labels are looked up only after selection. This selection stress tests whether ambiguous queries expose poor utility or trivial back-off. It does not alter private records or represent a claim about membership leakage. The simultaneous release event in Proposition~\ref{prop:agreement} covers any query ordering. Validate the event itself on a synthetic balanced control with repeated independent Gaussian draws and privately unused clean references.
 
 \subsection{Cost and reproducibility}
-Use one 32 GB RTX 5000 Ada for feature extraction and a CPU with 41 GB system RAM for all other steps. Record preprocessing and extraction time, cache size, prototype release time, CPU probe time and batch inference time separately. Table~\ref{tab:grid} records the full main grid coverage. Before reporting benchmark values, check dataset manifests and terms, hierarchy hashes, released configuration, seed-level CSVs, accountant outputs, mean and SD aggregation, scope of any non-public diagnostics, and hardware/software manifests.
+All cached feature extraction and GPU-accelerated DP-AdamW runs execute on a single NVIDIA A10G GPU (24\,GB VRAM); prototype release, WLS consistency, Pareto sweeps, and calibration runs execute on x86\_64 CPU (measured timings in Table~\ref{tab:compute-cost}). Preprocessing and extraction time, cache size, per-method statistics/inference time, and suite wall-clock durations are recorded in each \texttt{run\_record.json}. Table~\ref{tab:grid} records the full main grid coverage. Before reporting benchmark values, verify dataset manifests and terms, hierarchy hashes, released configuration, seed-level CSVs, accountant outputs, mean and SD aggregation, scope of any non-public diagnostics, and hardware/software manifests via automated integrity audits.
 \input{figures/fig_experimental_setup}
 \input{figures/pgfplots_results}
 \input{figures/grid_table}
-The complete outcome grids are Tables~\ref{tab:full-inat2018}, \ref{tab:full-imagenet_lt}, and \ref{tab:full-cifar100}.
+The complete outcome grids are Tables~\ref{tab:full-inat2018}, \ref{tab:full-imagenet_lt}, \ref{tab:full-cifar100}, and \ref{tab:full-fgvc_aircraft}; Figures~\ref{fig:fig5a_companion}--\ref{fig:pareto_curves} and Tables~\ref{tab:matched-op}--\ref{tab:compute-cost} summarize the \(\alpha\)-Pareto matched operating points, parent-shrinkage ablation, DP-AdamW probes, DINOv2 sensitivity, back-off modes, gap diagnostics, and compute costs.
 \input{figures/full_result_tables}
+\input{figures/appendix_v3_tables}
 <<< END FILE: paper/appendix/additional_experiments.tex >>>
 
 <<< FILE: paper/appendix/implementation_details.tex (4051 bytes) >>>
@@ -1359,13 +1580,13 @@ For any \(\|x\|\le R\), the absolute difference of squared distances to the two 
 \end{document}
 <<< END FILE: paper/main.tex >>>
 
-<<< FILE: paper/sections/abstract.tex (1182 bytes) >>>
+<<< FILE: paper/sections/abstract.tex (1612 bytes) >>>
 \begin{abstract}
 A one-shot example-level differentially private prototype classifier can make large errors on rare classes when Gaussian sum noise is divided by a small count, even when the query can be recognized at a coarser taxonomic level.
 Hierarchical Private Prototypes addresses this failure by sharing budget along the label tree: a frozen public encoder supplies features, per-level Gaussian releases provide sums and counts, and weighted least squares enforces parent--child consistency.
 We apply projected distance correction with the reconciled noise variance and use a noise-calibrated margin to back off to an ancestor when a leaf comparison is unresolved.
 Our equal-budget analysis shows when ancestor statistics improve and why directly measuring ancestors cannot reduce a leaf's linear-statistic variance, and we derive a closed-form level allocation for a balanced tree and a weighted Gaussian error objective.
-A simultaneous clean-score guarantee covers queries chosen after release, while a separate protocol tests rare-class gains and correctness calibration on three datasets at five privacy budgets from \(\varepsilon=0.5\) to \(8\).
+A simultaneous clean-score guarantee covers queries chosen after release, while a benchmark across three long-tailed datasets and a balanced fine-grained control at five privacy budgets (\(\varepsilon \in [0.5, 8]\)) on frozen CLIP and DINOv2 features confirms the predicted trade-offs: on iNaturalist 2018 at \(\varepsilon=1\), Hierarchical Private Prototypes raises hierarchical accuracy from \(6.1\%\) (Flat PDC) to \(74.8\%\) and reduces few-shot tree distance from \(8.95\) to \(5.83\) edges, while matched-depth evaluation isolates where tree sharing pays off and DINOv2 enables \(31.1\%\text{--}54.7\%\) rare-leaf exact accuracy at \(\varepsilon=8\).
 \end{abstract}
 <<< END FILE: paper/sections/abstract.tex >>>
 
@@ -1383,10 +1604,10 @@ A node vector is consistent if every parent equals the sum of its children, or e
 \input{sections/gap_study}
 <<< END FILE: paper/sections/background.tex >>>
 
-<<< FILE: paper/sections/conclusion.tex (508 bytes) >>>
+<<< FILE: paper/sections/conclusion.tex (699 bytes) >>>
 \section{Conclusion}
 \label{sec:conclusion}
-Hierarchical Private Prototypes combines a reconciled Gaussian release with corrected scores and a rule for returning a supported ancestor. Equal-budget analysis distinguishes improvements in coarser statistics from precision lost at leaves, and gives a level allocation for a specified balanced-tree workload. The proposed benchmark separates leaf accuracy, useful ancestor predictions and label calibration so that each can be evaluated at matched privacy.
+Hierarchical Private Prototypes combines a reconciled Gaussian release with corrected scores and a rule for returning a supported ancestor. Equal-budget analysis distinguishes improvements in coarser statistics from precision lost at leaves, and gives a level allocation for a specified balanced-tree workload. Across iNaturalist 2018, ImageNet-LT, CIFAR-100, and FGVC-Aircraft under frozen CLIP and DINOv2 features, the method reduces low-budget few-shot tree distance by up to 3.1 edges and increases hierarchical accuracy over flat baselines at matched operating depth while confirming the high-budget leaf variance trade-off predicted by theory.
 <<< END FILE: paper/sections/conclusion.tex >>>
 
 <<< FILE: paper/sections/discussion.tex (1389 bytes) >>>
@@ -1395,34 +1616,31 @@ Hierarchical Private Prototypes combines a reconciled Gaussian release with corr
 A hierarchical release spends precision on ancestor aggregates. Its strongest case is a deep taxonomy with an informative coarser label and enough descendants for direct ancestor measurement to pay off. CIFAR-100 is deliberately shallow. The uniform clean-score interval \eqref{eq:radius} relies on a conservative union bound across all nodes and queries, which causes rare-node frontier blocking in high-dimensional long-tailed trees (Remark~\ref{rem:blocking}). Separating the certified diagnostic rule (Proposition~\ref{prop:agreement}) from the noise-calibrated \(z\)-score rule \eqref{eq:zmargin} avoids trivial root collapse while keeping the formal worst-case guarantee intact; the calibrated rule itself trades uniform post-release guarantees for empirical utility and ignores cross-node WLS covariances. Ancestor accuracy must therefore be interpreted jointly with coverage, depth, and severity. An ancestor can also mix feature modes that are far apart, reducing its value as a prototype. The balanced allocation theorem optimizes a linear workload. It gives no guarantee about a particular accuracy, about ground-truth calibration, or about accuracy-optimal splits in real trees. The public taxonomy is a fixed input. An incomplete taxonomy or a poor tree reduction can change which errors are considered severe.
 <<< END FILE: paper/sections/discussion.tex >>>
 
-<<< FILE: paper/sections/experiments.tex (4979 bytes) >>>
+<<< FILE: paper/sections/experiments.tex (7368 bytes) >>>
 \section{Experiments}
 \label{sec:experiments}
-The evaluation uses three datasets, five privacy budgets and three paired mechanism seeds. The tables and plots mark pending benchmark measurements.
+The benchmark evaluates four datasets across five privacy budgets (\(\varepsilon\in\{0.5,1,2,4,8\}\)) and three paired mechanism seeds (11, 29, 47), spanning primary CLIP ViT-B/16 and sensitivity DINOv2 ViT-B/14 caches.
 
 \subsection{Common protocol}
-\paragraph{Datasets and encoders.}
-Lead with a fixed 1,024-species subset of iNaturalist 2018, selected by a public hash of category IDs and retaining the available rank paths. The source release has 437,513 training and 24,426 validation images across 8,142 species \citep{inat18}. The selected subset has 54,647 training images and 3,072 held-out images. ImageNet-LT has 115,846 training images and 1,000 classes. Use the official long-tail splits and reduce WordNet's hypernym graph to a deterministic tree \citep{liu19,miller95}. CIFAR-100 has 50,000 training and 10,000 test images grouped into 20 superclasses \citep{cifar}. Create a fixed 100-fold imbalance in its training split with a public seed. Use frozen CLIP ViT-B/16 as the primary encoder and DINOv2 ViT-B/14 as a sensitivity run. Normalize features to \(R=1\); cache them once per encoder.
+Lead with a fixed 1,024-species subset of iNaturalist 2018, selected by a public hash of category IDs and retaining the available rank paths. The source release has 437,513 training and 24,426 validation images across 8,142 species \citep{inat18}; the selected subset has 54,647 training, 1,024 calibration, and 2,048 held-out test images. ImageNet-LT has 115,846 training, 20,000 calibration, and 50,000 test images across 1,000 classes, mapped via WordNet hypernyms to a deterministic tree \citep{liu19,miller95}. CIFAR-100 has 50,000 train and 10,000 test images grouped into 20 superclasses \citep{cifar}, thinned with a 100-fold geometric imbalance and split equally into calibration and test (5,000 each). We also include balanced 3-level FGVC-Aircraft (6,667 train, 1,633 calibration, 1,700 test images across 100 variants; all test queries lie in the medium stratum) as a non-long-tailed control. Features are normalized to \(R=1\) once per encoder.
 
-\paragraph{Privacy and baselines.}
-Use \(\varepsilon\in\{0.5,1,2,4,8\}\), \(\delta=10^{-6}\), and \(\gamma=\sqrt d/(1+\sqrt d)\) \citep{pdc27}. Compare a flat noisy mean with a count floor, flat PDC from the prototype anchor, a CPU DP-SGD linear probe \citep{abadi16,mironov19,opacus21}, and hierarchical sufficient statistics without score correction. The last baseline uses the same consistency and back-off rule and tests the contribution of correction. In an additional matched operating-point comparison, give flat PDC exactly the same back-off policy and infer ancestors by summing flat leaf statistics. The anchor includes a separate retrieval variant requiring a public bank. The comparison uses its no-bank method and matches information access.
-
-\paragraph{Metrics.}
-Report all-query exact leaf accuracy in many (\(n>100\)), medium (\(20\le n\le100\)), and few (\(n<20\)) bins \citep{zhong21}. An ancestor prediction counts as a leaf miss. Also report forced-leaf accuracy before back-off and macro accuracy within each shot bin. Hierarchical accuracy credits \(v\) if it contains the target leaf. Mean tree distance counts edges from reported node to target, using the original unpadded tree. Report leaf coverage, mean depth, root frequency and conditional leaf accuracy alongside hierarchical accuracy. For label calibration, fit an isotonic mapping from emitted-node margin to ancestor correctness on an external validation fold \citep{zadrozny02} and compute ten-bin ECE on test \citep{guo17}. Report ECE with and without root outputs, using confidence one for root.
+Use \(\delta=10^{-6}\) and \(\gamma=\sqrt d/(1+\sqrt d)\) \citep{pdc27}. Compare against a flat noisy mean with count floor, flat PDC, a unified DP-AdamW linear probe (DP-SGD probe, \(q=0.05\), \(800\) steps, \(\text{lr}=0.1\), clip norm \(1.0\)) \citep{abadi16,mironov19,opacus21}, a strictly DP post-hoc logit-adjusted probe (\texttt{dp\_sgd\_la}, allocating \(5\%\) of \(\rho\) to noisy class counts) \citep{menon21}, hierarchical sufficient statistics without score correction, and a matched operating-point baseline (PDC + climb) applying the same back-off rule to summed flat leaf statistics. Section~\ref{sec:gap} and Table~\ref{tab:gap-diagnostics} establish that over \(98\%\) of flat-prototype misses on iNaturalist and ImageNet-LT have a clean-correct coarse ancestor before applying hierarchical release.
 
 \subsection{RQ1: How much do rare leaves gain?}
-Compare at matched privacy against all four baselines, and against flat PDC with identical back-off to isolate the measurement strategy. Use the flat-only diagnostic in Section~\ref{sec:gap} before interpreting the paired method differences. Table~\ref{tab:main} defines the first operating point and Appendix~\ref{app:experiments} defines the complete reporting grid.
-\textbf{Answer pending benchmark measurements.} The hypothesis is that the main low-budget payoff is a reduction in severe errors on few-shot queries, with exact leaf gains assessed independently.
+\textbf{Answer: substantial low-to-medium budget reductions in error severity and coarse accuracy gains, with selective rare-leaf accuracy unlocked under stronger separability.}
+On CLIP iNaturalist 2018 at \(\varepsilon=1\) (Table~\ref{tab:main}), flat baselines attain \(0.0\%\) few-shot exact accuracy and low overall accuracy (Flat PDC \(6.1\%\), DP-SGD probe \(5.7\%\), tree distance \(8.07\) and \(7.99\) edges), whereas HPP achieves \(74.8\%\) hierarchical accuracy at \(3.3\%\) ECE and cuts mean tree distance to \(5.37\) edges (few-shot distance \(5.83\) vs.\ \(8.95\) for Flat PDC). Across \(\varepsilon \in [0.5, 8]\), HPP reduces few-shot tree distance from \(9.02 \to 5.95\) (\(\varepsilon=0.5\)) and \(8.95 \to 5.83\) (\(\varepsilon=1\)) on CLIP iNaturalist, and from \(9.77 \to 7.78\) (\(\varepsilon=0.5\)) and \(9.27 \to 7.11\) (\(\varepsilon=1\)) on ImageNet-LT (Figure~\ref{fig:sweeps}a, Tables~\ref{tab:full-inat2018}--\ref{tab:full-fgvc_aircraft}).
+Compared directly against PDC + climb at fixed \(\alpha=0.10\) (\(\varepsilon=1\)), PDC + climb has roughly \(2.5\times\) noisier ancestor MSE on iNaturalist (\(4.026\) vs.\ \(1.576\)), causing deeper root fallback (\(17.5\%\) vs.\ \(13.6\%\)) that inflates raw hierarchical accuracy (\(77.9\%\) vs.\ \(74.8\%\)). Interpolating along a dense \(\alpha\) sweep to match mean depth or root rate shows HPP improves both hierarchical accuracy and few-shot tree distance in the low-to-medium privacy regime on iNaturalist (\(\varepsilon \in \{1, 2, 4\}\): \(+1.4\text{pp}\text{--}+1.6\text{pp}\) \texttt{hier}, \(-0.15\text{--}-0.24\) \texttt{distance\_few} at matched depth), while at \(\varepsilon=8\) flat leaf variance dominates, confirming Theorem~\ref{thm:mse} (Figure~\ref{fig:pareto_curves}, Table~\ref{tab:matched-op}). Zero-budget post-processing parent shrinkage (\texttt{hpp\_shrink}) further improves rare-class \texttt{forced\_few} on iNaturalist (\(0.00\% \to 2.77\%\) at \(\varepsilon=2\), \(0.69\% \to 6.75\%\) at \(\varepsilon=4\)) while avoiding collapse on unbalanced ImageNet-LT (Table~\ref{tab:pareto-shrink}).
+On DINOv2 (Table~\ref{tab:dinov2-summary}, Figure~\ref{fig:fig5a_companion}), stronger feature separability yields \(32.3\%\text{--}56.7\%\) forced-leaf and \(7.1\%\text{--}31.1\%\) all-query exact few-shot accuracy at \(\varepsilon \in \{4, 8\}\) on iNaturalist and ImageNet-LT, while DP-AdamW \texttt{dp\_sgd\_la} scales smoothly without collapse (\(8.2\% \to 59.6\%\) on DINOv2 iNaturalist; Table~\ref{tab:dpsgd-v3}).
 
 \input{figures/main_table}
 
 \subsection{RQ2: What is the optimal level split?}
-Use the workload in Theorem~\ref{thm:allocation} with public depth weights. On a balanced control tree, compare the closed form with a numeric minimum and empirical statistic MSE. For the real tree, compute the same public linear objective by the tree recursion and minimize it numerically over fixed positive shares. Compare against uniform and a leaf-heavy sweep, logging empirical MSE and prediction utility for each split. Freeze the default split independently of private examples. A best test-accuracy share is reported for sensitivity only.
-\textbf{Answer for balanced frontiers.} Equation~\eqref{eq:allocation} minimizes the stated Gaussian workload. The downstream accuracy optimum is empirical.
+\textbf{Answer: public workload minimization tracks empirical MSE within 1--2\% and minimizes linear risk and tree distance.}
+Across all budget allocations on both CLIP and DINOv2 (Figure~\ref{fig:sweeps}b, Table~\ref{tab:dinov2-summary}), analytical scaled MSE agrees closely with observed 3-seed MSE (\(1.547\) vs.\ \(1.531\) on CLIP CIFAR-100; \(1.543\) vs.\ \(1.576\) on CLIP iNaturalist; \(1.265\) vs.\ \(1.284\) on CLIP ImageNet-LT at \(\varepsilon=1\)). On balanced CIFAR-100, the default optimization matches Theorem~\ref{thm:allocation}'s closed form (\(1.547\) vs.\ \(1.548\)). The default split achieves the lowest linear risk across all datasets (\(1.265\text{--}1.547\) vs.\ \(1.981\text{--}3.266\) for uniform) and yields lower mean tree distance on deep trees (\(6.11\) vs.\ \(6.48\) on CLIP ImageNet-LT; \(5.64\) vs.\ \(6.27\) at \(\varepsilon=0.5\text{--}1\) DINOv2 iNaturalist), whereas lower leaf shares (\(0.20\) or uniform) trade shallower predictions for higher root-backed \texttt{hier}.
 
 \subsection{RQ3: Is back-off calibrated?}
-Sweep the declared release error \(\alpha\) and plot empirical hierarchical accuracy against nonroot depth and leaf coverage. On the same noisy transcript, disable consistency, correction, and back-off separately. When consistency is disabled, recompute score uncertainty from the raw per-level variances. Stress with shallower contractions and deeper unbalanced versions of the public taxonomy. An adaptive observer uses model outputs to select low-margin queries from a fixed unlabeled pool. Compare severity and root frequency with a random pool of the same size. Additional protocol and cost accounting appear in Appendix~\ref{app:experiments}.
-\textbf{Answer pending held-out calibration.} Proposition~\ref{prop:agreement} controls clean-score agreement over mechanism draws. It does not establish confidence calibration against labels.
+\textbf{Answer: calibrated \(\alpha\) traces a smooth accuracy--specificity frontier while avoiding the 100\% root collapse of simultaneous bounds.}
+On CLIP iNaturalist at \(\varepsilon=1\), sweeping \(\alpha \in [0.01, 0.40]\) shifts leaf coverage from \(4.8\%\) to \(68.5\%\), mean depth from \(2.03\) to \(5.81\), and hierarchical accuracy from \(91.3\%\) to \(27.1\%\) (Figure~\ref{fig:sweeps}c). Single-component ablations show each mechanism is essential: removing back-off (\texttt{without\_backoff}) drops \texttt{hier} from \(74.8\%\) to \(5.6\%\) (distance \(8.00\)); removing distance correction (\texttt{without\_correction}) drops \texttt{hier} to \(22.0\%\) (distance \(7.23\)); removing WLS consistency (\texttt{without\_consistency}) reduces \texttt{hier} to \(72.4\%\) (original) and by \(-7.0\text{pp}\) (\(75.5\% \to 68.5\%\)) on the \texttt{padding\_control} tree (\(88.6\% \to 85.1\%\) on CIFAR-100), with consistent behavior on DINOv2 (Table~\ref{tab:dinov2-summary}). Under adaptive query selection (bottom decile of leaf slack), HPP backs off deeper (depth \(2.21\) vs.\ \(3.09\) random on CLIP iNaturalist; \(0.51\) vs.\ \(1.72\) on DINOv2) to maintain \texttt{hier} (\(90.9\%\) vs.\ \(74.5\%\) CLIP; \(98.7\%\) vs.\ \(93.0\%\) DINOv2). Finally, comparing back-off modes confirms Remark~\ref{rem:blocking}: both simultaneous \texttt{certified} and \texttt{certified\_resolved} intervals collapse \(100\%\) to root across \(\varepsilon \in [0.5, 8]\), whereas \texttt{calibrated} back-off sustains informative depth (Table~\ref{tab:backoff-modes}).
 <<< END FILE: paper/sections/experiments.tex >>>
 
 <<< FILE: paper/sections/gap_study.tex (699 bytes) >>>
@@ -1431,17 +1649,17 @@ Sweep the declared release error \(\alpha\) and plot empirical hierarchical accu
 At a known count \(n_v\), direct Gaussian sum noise with variance \(\sigma^2\) per coordinate adds \(d\sigma^2/n_v^2\) to the expected squared distance. Thus a tenfold count difference induces a hundredfold difference in that term. With noisy denominators, both mean displacement and score spread depend on the release. The pre-method diagnostic bins flat-model errors by shot group and compares clean and private prototype error, score spread, and the depth of the deepest clean-correct ancestor. It estimates how often a useful ancestor exists when the leaf decision fails. This diagnostic uses benchmark truth inside the evaluation harness only.
 <<< END FILE: paper/sections/gap_study.tex >>>
 
-<<< FILE: paper/sections/impact_statement.tex (1567 bytes) >>>
+<<< FILE: paper/sections/impact_statement.tex (1530 bytes) >>>
 \section*{Impact Statement}
 \label{sec:impact}
 A single private release can limit how much one labeled record affects a deployed classifier and lets users query it without duplicating the training release. An ancestor prediction can also communicate uncertainty in settings where the cost of a wrong fine label is high. Prior work finds unequal accuracy loss in DP-SGD classifiers \citep{bagda19}. Here, less specific outputs can disproportionately affect understudied species or populations. We report depth and abstention by shot group so that this cost is visible. Example-level privacy does not account for repeated reports by the same observer, and a frozen encoder can carry pretraining biases or contain related images. The benchmark is an evaluation of classification and statistical release, and transfers to high-stakes domains require a separate assessment of taxonomy, operating points, governance and privacy unit.
 
 \section*{AI Disclosure Statement}
 \label{sec:ai}
-Generative AI assisted in locating and synthesizing literature, developing proof arguments and experiment designs, drafting the manuscript, creating scientific figures, and implementing the prototype and evaluation code. Automated checks include compilation, numerical linear-algebra comparisons on synthetic inputs, and a smoke test of the experimental pipeline. The authors must independently verify the literature, proofs, code and final benchmark results and update this statement before submission. Generative AI is not part of the proposed inference or benchmark pipeline.
+Generative AI assisted in locating and synthesizing literature, developing proof arguments and experiment designs, drafting the manuscript, creating scientific figures, and implementing the prototype and evaluation code. Automated verification covers unit tests across analytical per-sample clipping, privacy accounting, and zero-budget post-processing, together with programmatic manuscript-table generation and output integrity audits across the final cached runs. Generative AI is not part of the proposed inference or benchmark pipeline.
 <<< END FILE: paper/sections/impact_statement.tex >>>
 
-<<< FILE: paper/sections/introduction.tex (2804 bytes) >>>
+<<< FILE: paper/sections/introduction.tex (2839 bytes) >>>
 \section{Introduction}
 \label{sec:intro}
 A camera-trap image can show the right genus even when the only labeled examples of its species are too few to place a private prototype reliably. When a frozen encoder maps the image into a feature space, a Gaussian perturbation of the species sum is divided by a small, itself noisy count. The resulting species prototype can move far enough that a nearby example is scored against the wrong species. A system that must return a leaf discards the coarser answer (Figure~\ref{fig:overview}a).
@@ -1455,7 +1673,7 @@ The budget trade-off is asymmetric. Direct ancestor measurements can improve poo
 \begin{itemize}
 \item \textbf{One private release across all depths.} The joint sums and counts satisfy example-level privacy and the parent--child constraints. A simultaneous score guarantee covers queries chosen after release (Propositions~\ref{prop:privacy} and~\ref{prop:agreement}).
 \item \textbf{An allocation formula with an equal-budget comparison.} We derive per-node MSE, characterize the leaf penalty, and solve the weighted linear-risk allocation for balanced frontiers (Theorems~\ref{thm:mse} and~\ref{thm:allocation}).
-\item \textbf{A protocol to test rare-leaf gains across 15 settings.} The protocol tests few-shot leaf gains and ancestor utility separately on three datasets over five budgets, and measures the calibration cost of returning a more specific answer (Section~\ref{sec:experiments}).
+\item \textbf{A protocol to test rare-leaf gains across 20 settings.} The protocol tests few-shot leaf gains and ancestor utility separately on three long-tailed datasets and a balanced control over five budgets, and measures the calibration cost of returning a more specific answer (Section~\ref{sec:experiments}).
 \end{itemize}
 <<< END FILE: paper/sections/introduction.tex >>>
 
@@ -2516,14 +2734,18 @@ def get_mechanism(name: str) -> Mechanism:
     return MECHANISMS[name]()
 <<< END FILE: src/hierarchical_private_prototype/baselines/base.py >>>
 
-<<< FILE: src/hierarchical_private_prototype/baselines/dp_sgd_probe.py (18055 bytes) >>>
-"""DP-SGD linear probe and DP-SGD+LA baselines (draft Sec. 5.1, App. B, anchor #23734 App. C.1).
+<<< FILE: src/hierarchical_private_prototype/baselines/dp_sgd_probe.py (21129 bytes) >>>
+"""DP-SGD / DP-AdamW linear probe and DP-SGD+LA baselines (draft Sec. 5.1, App. B, anchor #23734 App. C.1).
 
-Softmax linear classifier on the frozen features (with bias), trained with
+Softmax linear classifier on frozen features (with bias), trained with
 per-sample L2 feature normalization, exact analytical per-example gradient
-clipping to norm ``clip``, Poisson subsampling, momentum SGD with cosine LR
-decay, decoupled weight decay outside clipping, and no private early stopping or
-private batch-size normalization (the update is divided by ``q * N_public``).
+clipping to norm ``clip``, Poisson subsampling, DP-AdamW (default) or SGD+momentum
+with cosine LR decay, decoupled weight decay outside clipping, and no private
+early stopping or private batch-size normalization (the update is divided by
+``q * N_public``). Moments in DP-AdamW are updated strictly from the DP-noised
+clipped average gradients, so AdamW state is pure post-processing with zero extra
+privacy cost.
+
 The noise multiplier is calibrated with Google's vetted ``dp_accounting``
 subsampled Gaussian RDP accountant (Abadi et al. 2016; Mironov et al. 2019);
 an Opacus cross-check is available in ``external_wrappers.OpacusAccountantCheck``.
@@ -2531,8 +2753,8 @@ an Opacus cross-check is available in ``external_wrappers.OpacusAccountantCheck`
 Supports both a NumPy CPU path and a micro-batched PyTorch CUDA/CPU path
 (``probe_device="auto"|"cuda"|"cpu"``), plus the logit-adjusted variant
 ``dp_sgd_la`` (Menon et al. 2021; #23734 App. C.1) that composes an unsubsampled
-Gaussian class-count release with the DP-SGD steps using noise-aware prior
-smoothing.
+Gaussian class-count release with the DP-SGD/DP-AdamW steps using noise-aware
+prior smoothing.
 """
 from __future__ import annotations
 
@@ -2550,11 +2772,15 @@ from ..methods.privacy import rho_for_epsilon
 from ..utils.seeding import derived_rng
 from .base import Mechanism, MechanismContext, MechanismOutput, register
 
+DEFAULT_OPTIMIZER = "adamw"
 DEFAULT_SAMPLE_RATE = 0.05
 DEFAULT_STEPS = 800
-DEFAULT_LR = 2.0
+DEFAULT_LR = 0.1
 DEFAULT_CLIP = 1.0
 DEFAULT_MOMENTUM = 0.9
+DEFAULT_BETA1 = 0.9
+DEFAULT_BETA2 = 0.999
+DEFAULT_ADAM_EPS = 1e-8
 DEFAULT_WEIGHT_DECAY = 1e-4
 DEFAULT_LR_SCHEDULE = "cosine"
 DEFAULT_PRIOR_RHO_SHARE = 0.05
@@ -2698,14 +2924,27 @@ def train_probe(
     weight_decay: float = DEFAULT_WEIGHT_DECAY,
     lr_schedule: str = DEFAULT_LR_SCHEDULE,
     logit_prior_shift: np.ndarray | None = None,
+    optimizer: str = DEFAULT_OPTIMIZER,
+    beta1: float = DEFAULT_BETA1,
+    beta2: float = DEFAULT_BETA2,
+    adam_eps: float = DEFAULT_ADAM_EPS,
 ) -> np.ndarray:
+    if optimizer not in ("adamw", "sgd"):
+        raise ValueError(f"optimizer must be 'adamw' or 'sgd', got {optimizer!r}")
     x_norm = bound_features(x, radius)
     n, d = x_norm.shape
     denominator = max(1.0, sample_rate * (nominal_size if nominal_size else n))
     w = np.zeros((n_classes, d), dtype=np.float64)
     b = np.zeros((n_classes,), dtype=np.float64)
-    v_w = np.zeros_like(w) if momentum > 0.0 else None
-    v_b = np.zeros_like(b) if momentum > 0.0 else None
+    if optimizer == "adamw":
+        m_w = np.zeros_like(w)
+        m_b = np.zeros_like(b)
+        v_w = np.zeros_like(w)
+        v_b = np.zeros_like(b)
+    else:
+        m_w = np.zeros_like(w) if momentum > 0.0 else None
+        m_b = np.zeros_like(b) if momentum > 0.0 else None
+        v_w = v_b = None
     micro_bs = 256 if n_classes > 1000 else 512
 
     for step_idx in range(steps):
@@ -2726,11 +2965,23 @@ def train_probe(
         lr_t = _step_lr(lr, step_idx, steps, lr_schedule)
         if weight_decay > 0.0:
             w *= 1.0 - lr_t * weight_decay
-        if v_w is not None and v_b is not None:
-            v_w = momentum * v_w + avg_w
-            v_b = momentum * v_b + avg_b
-            w -= lr_t * v_w
-            b -= lr_t * v_b
+        if optimizer == "adamw":
+            t = step_idx + 1
+            m_w = beta1 * m_w + (1.0 - beta1) * avg_w
+            m_b = beta1 * m_b + (1.0 - beta1) * avg_b
+            v_w = beta2 * v_w + (1.0 - beta2) * (avg_w * avg_w)
+            v_b = beta2 * v_b + (1.0 - beta2) * (avg_b * avg_b)
+            m_w_hat = m_w / (1.0 - beta1**t)
+            m_b_hat = m_b / (1.0 - beta1**t)
+            v_w_hat = v_w / (1.0 - beta2**t)
+            v_b_hat = v_b / (1.0 - beta2**t)
+            w -= lr_t * m_w_hat / (np.sqrt(v_w_hat) + adam_eps)
+            b -= lr_t * m_b_hat / (np.sqrt(v_b_hat) + adam_eps)
+        elif m_w is not None and m_b is not None:
+            m_w = momentum * m_w + avg_w
+            m_b = momentum * m_b + avg_b
+            w -= lr_t * m_w
+            b -= lr_t * m_b
         else:
             w -= lr_t * avg_w
             b -= lr_t * avg_b
@@ -2754,10 +3005,16 @@ def train_probe_torch(
     lr_schedule: str = DEFAULT_LR_SCHEDULE,
     logit_prior_shift: np.ndarray | None = None,
     device: str = "cuda",
+    optimizer: str = DEFAULT_OPTIMIZER,
+    beta1: float = DEFAULT_BETA1,
+    beta2: float = DEFAULT_BETA2,
+    adam_eps: float = DEFAULT_ADAM_EPS,
 ) -> np.ndarray:
     """PyTorch GPU/CPU equivalent of ``train_probe`` with chunked micro-batches for large class counts."""
     import torch
 
+    if optimizer not in ("adamw", "sgd"):
+        raise ValueError(f"optimizer must be 'adamw' or 'sgd', got {optimizer!r}")
     x_tr = torch.tensor(bound_features(x, radius), dtype=torch.float32, device=device)
     y_tr = torch.tensor(y, dtype=torch.long, device=device)
     shift_tr = (
@@ -2770,8 +3027,15 @@ def train_probe_torch(
 
     w = torch.zeros((n_classes, d), dtype=torch.float32, device=device)
     b = torch.zeros((n_classes,), dtype=torch.float32, device=device)
-    v_w = torch.zeros_like(w) if momentum > 0.0 else None
-    v_b = torch.zeros_like(b) if momentum > 0.0 else None
+    if optimizer == "adamw":
+        m_w = torch.zeros_like(w)
+        m_b = torch.zeros_like(b)
+        v_w = torch.zeros_like(w)
+        v_b = torch.zeros_like(b)
+    else:
+        m_w = torch.zeros_like(w) if momentum > 0.0 else None
+        m_b = torch.zeros_like(b) if momentum > 0.0 else None
+        v_w = v_b = None
     micro_bs = 128 if n_classes > 4000 else (256 if n_classes > 1000 else 512)
 
     for step_idx in range(steps):
@@ -2794,11 +3058,23 @@ def train_probe_torch(
         lr_t = _step_lr(lr, step_idx, steps, lr_schedule)
         if weight_decay > 0.0:
             w *= 1.0 - lr_t * weight_decay
-        if v_w is not None and v_b is not None:
-            v_w = momentum * v_w + avg_w
-            v_b = momentum * v_b + avg_b
-            w -= lr_t * v_w
-            b -= lr_t * v_b
+        if optimizer == "adamw":
+            t = step_idx + 1
+            m_w = beta1 * m_w + (1.0 - beta1) * avg_w
+            m_b = beta1 * m_b + (1.0 - beta1) * avg_b
+            v_w = beta2 * v_w + (1.0 - beta2) * (avg_w * avg_w)
+            v_b = beta2 * v_b + (1.0 - beta2) * (avg_b * avg_b)
+            m_w_hat = m_w / (1.0 - beta1**t)
+            m_b_hat = m_b / (1.0 - beta1**t)
+            v_w_hat = v_w / (1.0 - beta2**t)
+            v_b_hat = v_b / (1.0 - beta2**t)
+            w -= lr_t * m_w_hat / (torch.sqrt(v_w_hat) + adam_eps)
+            b -= lr_t * m_b_hat / (torch.sqrt(v_b_hat) + adam_eps)
+        elif m_w is not None and m_b is not None:
+            m_w = momentum * m_w + avg_w
+            m_b = momentum * m_b + avg_b
+            w -= lr_t * m_w
+            b -= lr_t * m_b
         else:
             w -= lr_t * avg_w
             b -= lr_t * avg_b
@@ -2852,11 +3128,15 @@ def dp_class_priors(
 
 def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> MechanismOutput:
     opt = ctx.options
+    optimizer = str(opt.get("probe_optimizer", DEFAULT_OPTIMIZER)).lower()
     q = float(opt.get("probe_sample_rate", DEFAULT_SAMPLE_RATE))
     steps = int(opt.get("probe_steps", DEFAULT_STEPS))
     lr = float(opt.get("probe_lr", DEFAULT_LR))
     clip = float(opt.get("probe_clip", DEFAULT_CLIP))
     momentum = float(opt.get("probe_momentum", DEFAULT_MOMENTUM))
+    beta1 = float(opt.get("probe_beta1", DEFAULT_BETA1))
+    beta2 = float(opt.get("probe_beta2", DEFAULT_BETA2))
+    adam_eps = float(opt.get("probe_adam_eps", DEFAULT_ADAM_EPS))
     weight_decay = float(opt.get("probe_weight_decay", DEFAULT_WEIGHT_DECAY))
     lr_schedule = str(opt.get("probe_lr_schedule", DEFAULT_LR_SCHEDULE))
     la_mode = str(opt.get("probe_la_mode", "posthoc"))
@@ -2895,6 +3175,7 @@ def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> Mechanis
             nominal_size=nominal_int, radius=ctx.radius, momentum=momentum,
             weight_decay=weight_decay, lr_schedule=lr_schedule,
             logit_prior_shift=train_prior_shift, device=device,
+            optimizer=optimizer, beta1=beta1, beta2=beta2, adam_eps=adam_eps,
         )
     else:
         weight = train_probe(
@@ -2903,15 +3184,20 @@ def _run_probe(ctx: MechanismContext, logit_adjust_tau: float = 0.0) -> Mechanis
             nominal_size=nominal_int, radius=ctx.radius, momentum=momentum,
             weight_decay=weight_decay, lr_schedule=lr_schedule,
             logit_prior_shift=train_prior_shift,
+            optimizer=optimizer, beta1=beta1, beta2=beta2, adam_eps=adam_eps,
         )
     cal = predict_probe(ctx.tree, weight, ctx.cache.x_cal, ctx.radius, logit_offset=eval_logit_offset)
     test = predict_probe(ctx.tree, weight, ctx.cache.x_test, ctx.radius, logit_offset=eval_logit_offset)
     info = {
+        "probe_optimizer": optimizer,
         "probe_sigma": sigma,
         "probe_steps": steps,
         "probe_sample_rate": q,
         "probe_lr": lr,
         "probe_momentum": momentum,
+        "probe_beta1": beta1,
+        "probe_beta2": beta2,
+        "probe_adam_eps": adam_eps,
         "probe_weight_decay": weight_decay,
         "probe_lr_schedule": lr_schedule,
         "probe_device": device,
@@ -4938,7 +5224,7 @@ def audit_outputs(outputs_dir: Path) -> list[str]:
     return problems
 <<< END FILE: src/hierarchical_private_prototype/experiments/integrity.py >>>
 
-<<< FILE: src/hierarchical_private_prototype/experiments/run_experiment.py (5718 bytes) >>>
+<<< FILE: src/hierarchical_private_prototype/experiments/run_experiment.py (5854 bytes) >>>
 """Generic experiment entry point with ``prepare`` / ``run`` / ``evaluate`` stages.
 
 * ``prepare``: synthetic mode writes the synthetic feature cache; real mode
@@ -5039,8 +5325,9 @@ def stage_run(cfg: dict[str, Any], config_name: str, out_root: Path, run_id: str
                             "privacy": {"epsilons": cfg["epsilons"], "delta": cfg["delta"],
                                         "accountant": "zCDP closed form (Bun & Steinke 2016), cross-checked "
                                                       "with dp_accounting RDP",
-                                        "probe": {k: cfg.get(k) for k in ("probe_sample_rate", "probe_steps",
-                                                                         "probe_lr", "probe_clip")}}})
+                                        "probe": {k: cfg.get(k) for k in ("probe_optimizer", "probe_sample_rate",
+                                                                         "probe_steps", "probe_lr", "probe_clip",
+                                                                         "probe_weight_decay", "probe_lr_schedule")}}})
     log.info("run written to %s", run_dir)
     return run_dir
 
@@ -5059,7 +5346,7 @@ def stage_evaluate(run_dir: Path) -> list[Path]:
     return written
 <<< END FILE: src/hierarchical_private_prototype/experiments/run_experiment.py >>>
 
-<<< FILE: src/hierarchical_private_prototype/experiments/runner.py (15916 bytes) >>>
+<<< FILE: src/hierarchical_private_prototype/experiments/runner.py (16035 bytes) >>>
 """Suite runner: one CSV row per (dataset, tree variant, allocation, epsilon, seed,
 mechanism, alpha, query subset).
 
@@ -5210,11 +5497,15 @@ def _context(geo: Geometry, cache: FeatureCache, truth: np.ndarray, epsilon: flo
             "z_threshold",
             "require_positive_count",
             "parent_shrinkage",
+            "probe_optimizer",
             "probe_sample_rate",
             "probe_steps",
             "probe_lr",
             "probe_clip",
             "probe_momentum",
+            "probe_beta1",
+            "probe_beta2",
+            "probe_adam_eps",
             "probe_weight_decay",
             "probe_lr_schedule",
             "probe_device",
@@ -6361,7 +6652,7 @@ class HierarchicalPrivatePrototypes:
         return [self.tree.canonical[int(v)] for v in nodes]
 <<< END FILE: src/hierarchical_private_prototype/methods/hpp.py >>>
 
-<<< FILE: src/hierarchical_private_prototype/methods/pdc.py (5593 bytes) >>>
+<<< FILE: src/hierarchical_private_prototype/methods/pdc.py (6322 bytes) >>>
 """Algorithm 1, line 4: projected distance correction with reconciled variance (Eq. 3).
 
     b_v     = max{1, n_hat_v, ||S_hat_v|| / R}
@@ -6381,6 +6672,7 @@ Variants used by baselines and ablations:
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import numpy as np
@@ -6433,16 +6725,27 @@ def clean_prototypes(truth: np.ndarray, radius: float = 1.0) -> PrototypeSet:
     return build_prototypes(rel, radius=radius, corrected=False, projected=True)
 
 
-def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: float = 1e-6) -> PrototypeSet:
+def apply_parent_shrinkage(
+    tree: Tree,
+    protos: PrototypeSet,
+    min_prior_var: float = 1e-6,
+    skip_unary: bool = False,
+) -> PrototypeSet:
     """Strictly post-processing Empirical-Bayes shrinkage of leaf prototypes toward DP parents.
 
     Uses only DP-released prototypes, denominators ``b_v``, and public variance
-    factors ``a_s * h_v`` (zero extra privacy budget). Each leaf ``v`` with
-    parent ``p = tree.parent[v]`` has per-coordinate sum-noise variance
-    ``v_v = a_s * h_v / b_v^2``. For sibling group ``C(p)``, we estimate
-    between-sibling signal variance ``tau_p^2`` via method-of-moments excess
-    dispersion and shrink ``mu_v`` toward ``mu_p`` with weight
-    ``w_v = tau_p^2 / (tau_p^2 + v_v)``.
+    factors ``a_s * h_v`` (zero extra privacy budget).
+
+    To handle unbalanced padded trees (such as WordNet in ImageNet-LT, where
+    short leaves end in unary ``~pad`` chains):
+    * By default (``skip_unary=False``), each leaf walks up ``tree.parent`` to
+      its nearest branching ancestor ``p`` with ``len(tree.children[p]) >= 2``.
+      When ``skip_unary=True``, leaves whose immediate parent has ``< 2``
+      children are left unshrunk.
+    * Uses the Cauchy--Schwarz / correlation-safe upper bound
+      ``v_eff = (w * sqrt(v_leaf) + (1 - w) * sqrt(v_par)) ** 2`` so positive
+      WLS leaf-ancestor covariance never causes variance underestimation.
+    * Never shrinks a leaf toward an ancestor whose variance ``v_par >= v_leaf``.
     """
     means = protos.means.copy()
     h = protos.h.copy()
@@ -6453,9 +6756,7 @@ def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: floa
 
     parent_tau: dict[int, float] = {}
     multi_taus: list[float] = []
-    leaf_parents = np.unique(tree.parent[leaves])
-    for p in leaf_parents:
-        p_int = int(p)
+    for p_int in range(tree.n_nodes):
         children = tree.children[p_int]
         if len(children) >= 2:
             diffs = np.sum((means[children] - means[p_int][None, :]) ** 2, axis=1) / dim
@@ -6472,14 +6773,26 @@ def apply_parent_shrinkage(tree: Tree, protos: PrototypeSet, min_prior_var: floa
         p_int = int(tree.parent[v_int])
         if p_int < 0:
             continue
-        tau_p = parent_tau.get(p_int, fallback_tau)
+        if skip_unary:
+            if len(tree.children[p_int]) < 2:
+                continue
+        else:
+            while p_int >= 0 and len(tree.children[p_int]) < 2:
+                p_int = int(tree.parent[p_int])
+            if p_int < 0:
+                continue
+
         v_leaf = float(var_per_coord[v_int])
         v_par = float(var_per_coord[p_int])
-        w = tau_p / (tau_p + v_leaf) if (tau_p + v_leaf) > 0 else 1.0
+        if v_leaf <= v_par or v_leaf <= 0.0:
+            continue
+
+        tau_p = parent_tau.get(p_int, fallback_tau)
+        w = tau_p / (tau_p + v_leaf) if (tau_p + v_leaf) > 0.0 else 1.0
         means[v_int] = w * means[v_int] + (1.0 - w) * means[p_int]
-        # Effective per-coordinate variance of convex combination w * mu_v + (1 - w) * mu_p
-        v_eff = (w ** 2) * v_leaf + ((1.0 - w) ** 2) * v_par
-        if protos.a_s > 0:
+        # Correlation-safe Cauchy-Schwarz upper bound on variance of w*mu_leaf + (1-w)*mu_par
+        v_eff = (w * math.sqrt(v_leaf) + (1.0 - w) * math.sqrt(max(v_par, 0.0))) ** 2
+        if protos.a_s > 0.0:
             h[v_int] = v_eff * (float(protos.denominators[v_int]) ** 2) / protos.a_s
         if has_corr:
             correction[v_int] = dim * v_eff
@@ -6674,7 +6987,7 @@ def flat_release(tree: Tree, truth: np.ndarray, rho: float, rng: np.random.Gener
 """Metrics (draft Section 5.1, "Metrics") and seed statistics."""
 <<< END FILE: src/hierarchical_private_prototype/metrics/__init__.py >>>
 
-<<< FILE: src/hierarchical_private_prototype/metrics/metrics.py (6518 bytes) >>>
+<<< FILE: src/hierarchical_private_prototype/metrics/metrics.py (8285 bytes) >>>
 """Every metric of the draft (Section 5.1 "Metrics" and Appendix B).
 
 * Exact leaf accuracy over all queries, by shot bin many (n > 100), medium
@@ -6694,7 +7007,9 @@ Ported and refactored from the drafting scaffold ``run.py`` (``summarize``).
 """
 from __future__ import annotations
 
+from collections import defaultdict
 from collections.abc import Sequence
+from functools import lru_cache
 from typing import Any
 
 import numpy as np
@@ -6711,16 +7026,52 @@ def mean_or_none(values: np.ndarray) -> float | None:
     return float(values.mean()) if values.size else None
 
 
+@lru_cache(maxsize=16)
+def _geometry_tables(
+    node_paths: tuple[tuple[str, ...], ...],
+    class_paths: tuple[tuple[str, ...], ...],
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+    """Precompute exact pairwise ancestor/distance tables for fast repeated evaluation."""
+    n_nodes = len(node_paths)
+    n_classes = len(class_paths)
+    leaf_set = set(class_paths)
+    node_lens = np.array([len(p) for p in node_paths], dtype=np.int64)
+    class_lens = np.array([len(q) for q in class_paths], dtype=np.int64)
+    is_leaf_tbl = np.array([p in leaf_set for p in node_paths], dtype=bool)
+
+    max_depth = max((len(p) for p in node_paths), default=0)
+    common = np.zeros((n_nodes, n_classes), dtype=np.int64)
+    for d in range(1, max_depth + 1):
+        cls_by_pref: dict[tuple[str, ...], list[int]] = defaultdict(list)
+        for y, q in enumerate(class_paths):
+            if len(q) >= d:
+                cls_by_pref[q[:d]].append(y)
+        for v, p in enumerate(node_paths):
+            if len(p) >= d:
+                ys = cls_by_pref.get(p[:d])
+                if ys:
+                    common[v, ys] = d
+
+    corr_tbl = common == node_lens[:, None]
+    dist_tbl = node_lens[:, None] + class_lens[None, :] - 2 * common
+    return corr_tbl, dist_tbl, node_lens, is_leaf_tbl
+
+
 def node_geometry(reported: np.ndarray, labels: np.ndarray, node_paths: Sequence[tuple[str, ...]],
                   class_paths: Sequence[tuple[str, ...]]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
     """Per query: hierarchical correctness, tree distance, reported depth, exact-leaf flag."""
+    rep = np.asarray(reported, dtype=np.int64)
+    lbl = np.asarray(labels, dtype=np.int64)
+    if len(node_paths) * len(class_paths) <= 4_000_000:
+        corr_tbl, dist_tbl, node_lens, is_leaf_tbl = _geometry_tables(tuple(node_paths), tuple(class_paths))
+        return corr_tbl[rep, lbl].copy(), dist_tbl[rep, lbl].copy(), node_lens[rep].copy(), is_leaf_tbl[rep].copy()
     leaf_set = set(class_paths)
-    n = len(labels)
+    n = len(lbl)
     correct = np.zeros(n, dtype=bool)
     distance = np.zeros(n, dtype=np.int64)
     depth = np.zeros(n, dtype=np.int64)
     is_leaf = np.zeros(n, dtype=bool)
-    for i, (v, y) in enumerate(zip(reported, labels)):
+    for i, (v, y) in enumerate(zip(rep, lbl)):
         p, q = node_paths[int(v)], class_paths[int(y)]
         correct[i] = contains(p, q)
         distance[i] = tree_distance(p, q)
@@ -7401,1702 +7752,6 @@ class ThreatModel:
             raise ValueError("the draft analyses exactly one release; more releases need new accounting")
         return cls(**cfg)
 <<< END FILE: src/hierarchical_private_prototype/threat_model.py >>>
-
-<<< FILE: tests/__init__.py (0 bytes) >>>
-
-<<< END FILE: tests/__init__.py >>>
-
-<<< FILE: tests/conftest.py (2122 bytes) >>>
-"""Shared fixtures. No network, GPU or external data."""
-from __future__ import annotations
-
-import sys
-from pathlib import Path
-
-import numpy as np
-import pytest
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
-
-from hierarchical_private_prototype.data.synthetic import SyntheticSpec, generate  # noqa: E402
-from hierarchical_private_prototype.data.tree import Tree  # noqa: E402
-
-
-@pytest.fixture
-def root_dir() -> Path:
-    return ROOT
-
-
-@pytest.fixture
-def small_tree() -> Tree:
-    """Unbalanced tree with a short leaf ['b'] that needs padding."""
-    return Tree.from_paths([["a", "one"], ["a", "two"], ["b"], ["c", "d", "three"]])
-
-
-@pytest.fixture
-def synthetic():
-    return generate(SyntheticSpec(branching=(3, 2), dim=8, head_count=200, tail_count=5, seed=3))
-
-
-@pytest.fixture
-def well_separated():
-    """High-count, well-separated balanced data: leaf emissions are possible at large budgets."""
-    return generate(SyntheticSpec(branching=(2, 2), dim=4, head_count=3000, tail_count=2500, leaf_scale=3.0,
-                                  level_scale=3.0, noise_scale=0.1, cal_per_class=20, test_per_class=30, seed=5))
-
-
-@pytest.fixture
-def rng() -> np.random.Generator:
-    return np.random.default_rng(1234)
-
-
-def tiny_config(**over):
-    cfg = {"suite": "main", "datasets": ["synthetic"], "epsilons": [8], "seeds": [11, 29, 47], "delta": 1e-6,
-           "alpha": 0.1, "radius": 1.0, "floor_fraction": 0.01, "shares": None, "gap_diagnostics": True,
-           "resume": False, "record_timing": False, "probe_sample_rate": 0.05, "probe_steps": 3, "probe_lr": 0.5,
-           "probe_clip": 1.0, "probe_nominal_sizes": {},
-           "methods": ["hpp", "flat_noisy", "flat_pdc", "flat_matched", "hier_uncorrected", "dp_sgd"],
-           "data": {"synthetic": True, "root": None,
-                    "synthetic_spec": {"branching": [3, 2], "dim": 8, "head_count": 300, "seed": 3,
-                                       "unbalanced": True}},
-           "threat_model": {"delta": 1e-6}}
-    cfg.update(over)
-    return cfg
-<<< END FILE: tests/conftest.py >>>
-
-<<< FILE: tests/test_attacks.py (861 bytes) >>>
-import numpy as np
-
-from hierarchical_private_prototype.attacks.adaptive_query import adaptive_selection, random_control
-from hierarchical_private_prototype.data.schemas import Predictions
-from hierarchical_private_prototype.threat_model import ThreatModel
-
-
-def test_adaptive_observer_selects_lowest_slack_without_labels():
-    slack = np.array([0.5, -1.0, 0.2, 3.0, -0.5, 0.0, 1.0, 2.0, 0.1, 0.3])
-    p = Predictions(np.zeros(10, int), np.zeros(10, int), np.zeros(10), slack)
-    chosen = adaptive_selection(p, ThreatModel(adaptive_fraction=0.2))
-    assert sorted(chosen.tolist()) == [1, 4]
-
-
-def test_random_control_is_seeded():
-    a, b = random_control(100, 10, 11), random_control(100, 10, 11)
-    np.testing.assert_array_equal(a, b)
-    assert len(set(a.tolist())) == 10
-    assert not np.array_equal(a, random_control(100, 10, 29))
-<<< END FILE: tests/test_attacks.py >>>
-
-<<< FILE: tests/test_baselines.py (5297 bytes) >>>
-import numpy as np
-import pytest
-
-from hierarchical_private_prototype.baselines.base import MECHANISMS, MechanismContext, get_mechanism
-from hierarchical_private_prototype.baselines.dp_sgd_probe import dpsgd_epsilon, noise_multiplier, train_probe
-from hierarchical_private_prototype.baselines.external_wrappers import OpacusAccountantCheck, PRDCWrapper
-from hierarchical_private_prototype.methods.allocation import public_split
-from hierarchical_private_prototype.methods.privacy import noise_constants, rho_for_epsilon
-from hierarchical_private_prototype.methods.release import flat_release, hierarchical_release, sufficient_statistics
-from hierarchical_private_prototype.utils.seeding import derived_rng
-
-
-def make_ctx(cache, tree, epsilon=8.0, seed=11):
-    truth = sufficient_statistics(tree, cache.x_train, cache.y_train)
-    rho = rho_for_epsilon(epsilon, 1e-6)
-    shares = public_split(tree)
-    return MechanismContext(tree=tree, cache=cache, truth=truth, epsilon=epsilon, delta=1e-6, rho=rho, shares=shares,
-                            seed=seed, alpha=0.1, hier_release=hierarchical_release(tree, truth, rho, shares,
-                                                                                    derived_rng(seed, "h")),
-                            flat_release=flat_release(tree, truth, rho, derived_rng(seed, "f")),
-                            options={"probe_steps": 3, "probe_sample_rate": 0.1})
-
-
-@pytest.mark.parametrize("name", ["hpp", "flat_noisy", "flat_pdc", "flat_matched", "hier_uncorrected",
-                                  "without_consistency", "without_correction", "without_backoff", "dp_sgd",
-                                  "dummy_majority", "dummy_root"])
-def test_every_mechanism_runs(name, synthetic):
-    cache, truth = synthetic
-    out = get_mechanism(name).run(make_ctx(cache, truth.tree))
-    assert len(out.test.emitted) == len(cache.y_test) and len(out.cal.emitted) == len(cache.y_cal)
-    assert np.all((out.test.emitted >= 0) & (out.test.emitted < truth.tree.n_nodes))
-
-
-def test_flat_baselines_never_back_off(synthetic):
-    cache, truth = synthetic
-    ctx = make_ctx(cache, truth.tree)
-    for name in ("flat_noisy", "flat_pdc", "dp_sgd", "without_backoff"):
-        assert np.isin(get_mechanism(name).run(ctx).test.emitted, truth.tree.leaf_nodes).all()
-
-
-def test_flat_pdc_matches_anchor_formula(synthetic):
-    """Anchor #23734 Eqs. 5-7: lambda = max(n_hat floored, ||Y||/r), correction d sigma_S^2 / lambda^2."""
-    from hierarchical_private_prototype.baselines.flat_pdc import _flat_stat
-    from hierarchical_private_prototype.methods.pdc import build_prototypes
-
-    cache, truth = synthetic
-    ctx = make_ctx(cache, truth.tree, epsilon=1.0)
-    p = build_prototypes(_flat_stat(ctx))
-    leaves = truth.tree.leaf_nodes
-    y = ctx.flat_release.sums[leaves]
-    n_hat = np.maximum(1.0, ctx.flat_release.counts[leaves])
-    lam = np.maximum(n_hat, np.linalg.norm(y, axis=1))
-    a_s, _ = noise_constants(cache.dim)
-    sigma_s2 = a_s / ctx.rho  # = R^2 / (2 rho_S) with rho_S = gamma rho
-    np.testing.assert_allclose(p.means[leaves], y / lam[:, None])
-    np.testing.assert_allclose(p.correction[leaves], cache.dim * sigma_s2 / lam**2)
-
-
-def test_hier_uncorrected_shares_transcript_with_hpp(synthetic):
-    cache, truth = synthetic
-    ctx = make_ctx(cache, truth.tree)
-    a = get_mechanism("hier_uncorrected").run(ctx)
-    b = get_mechanism("without_correction").run(ctx)
-    np.testing.assert_array_equal(a.test.emitted, b.test.emitted)
-    assert a.info["backoff_mode"] == "calibrated"
-    assert 0.0 <= a.info["unresolved_leaf_fraction"] <= 1.0
-    assert "leaf_frontier_blocked" in a.info
-
-    ctx_res = make_ctx(cache, truth.tree)
-    ctx_res.options["backoff_mode"] = "certified_resolved"
-    res = get_mechanism("hpp").run(ctx_res)
-    assert res.info["backoff_mode"] == "certified_resolved"
-    assert 0.0 <= res.info["unresolved_leaf_fraction"] <= 1.0
-
-
-def test_dummies_are_flagged():
-    for name, cls in MECHANISMS.items():
-        assert cls.is_dummy == name.startswith("dummy_")
-    with pytest.raises(KeyError):
-        get_mechanism("nope")
-
-
-def test_dpsgd_noise_multiplier_calibration():
-    sigma = noise_multiplier(1.0, 1e-6, 0.01, 300)
-    assert dpsgd_epsilon(sigma, 0.01, 300, 1e-6) <= 1.0 + 1e-6
-    assert dpsgd_epsilon(sigma * 0.98, 0.01, 300, 1e-6) > 1.0  # tight to within the search tolerance
-    assert noise_multiplier(8.0, 1e-6, 0.01, 300) < sigma
-
-
-def test_dpsgd_probe_learns_without_noise(synthetic):
-    cache, truth = synthetic
-    w = train_probe(cache.x_train, cache.y_train, truth.tree.n_leaves, sigma=0.0, rng=np.random.default_rng(0),
-                    sample_rate=0.5, steps=200, lr=0.5)
-    acc = np.mean((cache.x_test @ w[:-1] + w[-1]).argmax(1) == cache.y_test)
-    assert acc > 1.5 / truth.tree.n_leaves
-
-
-def test_external_wrappers_are_explicit_stubs():
-    with pytest.raises(NotImplementedError):
-        PRDCWrapper().prototypes(np.zeros((2, 2)), np.ones(2), np.zeros((3, 2)), 1.0)
-    try:
-        import opacus  # noqa: F401
-    except ImportError:
-        with pytest.raises(NotImplementedError):
-            OpacusAccountantCheck().noise_multiplier(1.0, 1e-6, 0.01, 300)
-<<< END FILE: tests/test_baselines.py >>>
-
-<<< FILE: tests/test_cli.py (5323 bytes) >>>
-import json
-import subprocess
-import sys
-
-import yaml
-
-from hierarchical_private_prototype.cli import build_parser, main
-from hierarchical_private_prototype.utils.io import load_config, read_csv, read_json
-
-from .conftest import tiny_config
-
-
-def test_help_runs(root_dir):
-    out = subprocess.run([sys.executable, "-m", "hierarchical_private_prototype.cli", "--help"], capture_output=True,
-                         text=True, cwd=root_dir, check=True)
-    for cmd in ("demo", "run", "verify-theory", "export", "prepare-data", "extract", "plots"):
-        assert cmd in out.stdout
-
-
-def test_parser_subcommands():
-    args = build_parser().parse_args(["run", "--config", "x.yaml", "--stage", "evaluate", "--run-dir", "d"])
-    assert args.stage == "evaluate"
-
-
-def test_demo_on_tiny_config(tmp_path):
-    cfg_path = tmp_path / "tiny.yaml"
-    cfg_path.write_text(yaml.safe_dump(tiny_config()))
-    assert main(["demo", "--config", str(cfg_path), "--out", str(tmp_path / "out"), "--run-id", "t1"]) == 0
-    run = tmp_path / "out" / "t1"
-    record = read_json(run / "run_record.json")
-    assert record["result_type"] == "synthetic_smoke_test"
-    rows = read_csv(run / "main.csv")
-    assert {r["method"] for r in rows} == {"hpp", "flat_noisy", "flat_pdc", "flat_matched", "hier_uncorrected", "dp_sgd"}
-    assert (run / "main.csv").read_text().startswith("# synthetic smoke-test output, not a paper result")
-    assert any(p.name.startswith("synthetic_smoke_test__") for p in (run / "plots").iterdir())
-
-
-def test_runner_shares_backoff_mode_between_hpp_and_flat_matched(tmp_path):
-    cfg_path = tmp_path / "modes.yaml"
-    for mode in ("calibrated", "certified"):
-        cfg = tiny_config(seeds=[11], methods=["hpp", "flat_matched"], backoff_mode=mode, gap_diagnostics=False)
-        cfg_path.write_text(yaml.safe_dump(cfg))
-        assert main(["run", "--config", str(cfg_path), "--stage", "run", "--out", str(tmp_path),
-                     "--run-id", f"m_{mode}"]) == 0
-        rows = read_csv(tmp_path / f"m_{mode}" / "main.csv")
-        assert {r["backoff_mode"] for r in rows} == {mode}
-        assert len(rows) == 2
-        if mode == "certified":
-            assert all(str(r["leaf_frontier_blocked"]) == "True" for r in rows)
-            assert all(float(r["coverage"]) == 0.0 for r in rows)
-        else:
-            assert any(float(r["coverage"]) > 0.0 for r in rows)
-            assert any("unresolved_leaf_fraction" in r for r in rows)
-
-
-def test_run_stages_and_suites(tmp_path):
-    for suite, extra in (("allocation", {"leaf_shares": [0.4, 0.8]}),
-                         ("calibration", {"alphas": [0.1, 0.4], "tree_stress": ["original", "padding_control"]})):
-        cfg_path = tmp_path / f"{suite}.yaml"
-        cfg_path.write_text(yaml.safe_dump(tiny_config(suite=suite, seeds=[11], gap_diagnostics=False, **extra)))
-        assert main(["run", "--config", str(cfg_path), "--stage", "prepare", "--out", str(tmp_path / "o")]) == 0
-        assert main(["run", "--config", str(cfg_path), "--stage", "run", "--out", str(tmp_path / "o"),
-                     "--run-id", suite]) == 0
-        assert main(["run", "--config", str(cfg_path), "--stage", "evaluate", "--out", str(tmp_path / "o"),
-                     "--run-dir", str(tmp_path / "o" / suite)]) == 0
-        rows = read_csv(tmp_path / "o" / suite / f"{suite}.csv")
-        assert rows
-        if suite == "calibration":
-            assert {r["subset"] for r in rows} == {"all", "adaptive", "random"}
-            assert {r["method"] for r in rows} >= {"hpp", "without_consistency", "without_correction", "without_backoff"}
-            assert {r["tree"] for r in rows} == {"original", "padding_control"}
-        else:
-            assert {"leaf_0.40", "leaf_0.80", "default", "uniform"} <= {r["variant"] for r in rows}
-
-
-def test_export_refuses_synthetic(tmp_path, capsys):
-    cfg_path = tmp_path / "tiny.yaml"
-    cfg_path.write_text(yaml.safe_dump(tiny_config(methods=["hpp"], seeds=[11])))
-    main(["run", "--config", str(cfg_path), "--out", str(tmp_path / "o"), "--run-id", "s"])
-    code = main(["export", "--input", str(tmp_path / "o" / "s"), "--paper-dir", str(tmp_path / "paper")])
-    assert code == 2 and not (tmp_path / "paper").exists()
-
-
-def test_real_config_refuses_synthetic_dataset(tmp_path):
-    from hierarchical_private_prototype.experiments.run_experiment import load_caches
-
-    cfg = tiny_config()
-    cfg["data"] = {"synthetic": False, "root": str(tmp_path)}
-    try:
-        load_caches(cfg)
-    except ValueError as exc:
-        assert "reserved" in str(exc)
-    else:
-        raise AssertionError("expected refusal")
-
-
-def test_shipped_configs_resolve(root_dir):
-    for path in sorted((root_dir / "configs").rglob("*.yaml")):
-        cfg = load_config(path)
-        if path.parent.name == "ec2":
-            continue
-        assert cfg["suite"] in {"main", "allocation", "calibration"}, path
-        assert cfg["seeds"] and cfg["epsilons"], path
-        json.dumps(cfg)
-        if "smoke" in path.name or path.name == "synthetic_demo.yaml":
-            assert cfg["data"]["synthetic"] is True
-        else:
-            assert cfg["data"]["synthetic"] is False and cfg["epsilons"] == [0.5, 1, 2, 4, 8], path
-<<< END FILE: tests/test_cli.py >>>
-
-<<< FILE: tests/test_export.py (5872 bytes) >>>
-"""Paper export: exact file names / columns the LaTeX reads, completeness rule, provenance refusal.
-
-The rows below are *test fixtures* with arbitrary values, used only to check
-the table schema; they never leave the temporary directory.
-"""
-import json
-
-import pytest
-
-from hierarchical_private_prototype.experiments.export_paper_data import (
-    COLUMNS,
-    DATASETS,
-    EPSILONS,
-    METHODS,
-    SEEDS,
-    ExportRefused,
-    build_paper_tables,
-    export,
-)
-from hierarchical_private_prototype.utils.io import read_csv, write_csv
-
-
-def fixture_rows():
-    main, alloc, cal = [], [], []
-    for d in DATASETS:
-        for e in EPSILONS:
-            for s in SEEDS:
-                for m in METHODS:
-                    main.append({"dataset": d, "epsilon": e, "seed": s, "method": m, "variant": "original",
-                                 "subset": "all", "tree": "original", "encoder": "clip", "alpha": 0.1,
-                                 "many": 0.1, "medium": 0.2, "few": 0.3 + s / 1000, "hier": 0.4, "distance": 1.0,
-                                 "distance_few": 1.2, "depth": 3.0, "root": 0.1, "forced_leaf": 0.25,
-                                 "forced_few": 0.35, "ece": 0.05})
-                for share in (0.2, 0.4, 0.6, 0.8):
-                    alloc.append({"dataset": d, "epsilon": e, "seed": s, "method": "hpp", "variant": f"leaf_{share:.2f}",
-                                  "subset": "all", "tree": "original", "encoder": "clip", "alpha": 0.1,
-                                  "scaled_mse": 1.0, "empirical_scaled_mse": 1.0 + s / 1000})
-                for a in (0.01, 0.05, 0.1, 0.2, 0.4):
-                    cal.append({"dataset": d, "epsilon": e, "seed": s, "method": "hpp", "variant": "original",
-                                "subset": "all", "tree": "original", "encoder": "clip", "alpha": a,
-                                "hier": 0.5, "coverage": 0.2, "depth": 2.0})
-    return main, alloc, cal
-
-
-def test_complete_fixture_produces_every_paper_file_with_exact_columns():
-    files = build_paper_tables(*fixture_rows())
-    expected = {"main_table.csv", "grid_table.csv", "rq1.csv", "rq2.csv", "rq3.csv",
-                "rq1_fig5a_clip_inat2018.csv", "rq1_fig5a_clip_imagenet_lt.csv",
-                "full_inat2018.csv", "full_imagenet_lt.csv", "full_cifar100.csv"}
-    assert set(files) == expected
-    for name, rows in files.items():
-        if name.startswith("full_"):
-            cols = COLUMNS["full"]
-        elif name.startswith("rq1_fig5a_"):
-            cols = COLUMNS["rq1_wide"]
-        else:
-            cols = COLUMNS[name]
-        assert list(rows[0].keys()) == cols, name
-    assert [r["method"] for r in files["main_table.csv"]] == ["Flat noisy", "Flat PDC", "DP-SGD probe",
-                                                              "Hier. uncorrected", "HPP"]
-    assert len(files["full_inat2018.csv"]) == len(EPSILONS) * len(METHODS)
-    assert files["grid_table.csv"][0]["e1"] == 3
-
-
-def test_nan_strata_render_as_em_dash_for_aircraft():
-    main, alloc, cal = fixture_rows()
-    for e in EPSILONS:
-        for s in SEEDS:
-            for m in METHODS:
-                main.append({"dataset": "fgvc_aircraft", "epsilon": e, "seed": s, "method": m, "variant": "original",
-                             "subset": "all", "tree": "original", "encoder": "clip", "alpha": 0.1,
-                             "many": float("nan"), "medium": 0.45, "few": "nan", "hier": 0.85, "distance": 2.3,
-                             "distance_few": "", "depth": 1.3, "root": 0.4, "forced_leaf": 0.45,
-                             "forced_few": float("nan"), "ece": 0.02})
-    files = build_paper_tables(main, alloc, cal)
-    assert "full_fgvc_aircraft.csv" in files
-    for row in files["full_fgvc_aircraft.csv"]:
-        assert row["many"] == "--"
-        assert row["few"] == "--"
-        assert "nan" not in row["medium"].lower()
-
-
-def test_incomplete_groups_keep_placeholders():
-    main, alloc, cal = fixture_rows()
-    main = [r for r in main if not (r["dataset"] == "inat2018" and r["epsilon"] == 1.0 and r["seed"] == 47)]
-    files = build_paper_tables(main, alloc, cal)
-    assert "main_table.csv" not in files and "full_inat2018.csv" not in files
-    assert "rq1_fig5a_clip_inat2018.csv" not in files
-    assert "inat2018" not in {r["dataset"] for r in files.get("rq1.csv", [])}
-    assert "full_cifar100.csv" in files
-    inat = next(g for g in files["grid_table.csv"] if g["data"].startswith("iNat"))
-    assert inat["e1"] == 2
-
-
-def _run_dir(tmp_path, result_type, datasets):
-    d = tmp_path / result_type
-    d.mkdir()
-    main, alloc, cal = fixture_rows()
-    write_csv(d / "main.csv", main)
-    record = {"result_type": result_type, "datasets": datasets, "code_version": {"source_sha256": "x"},
-              "seeds": list(SEEDS), "start_time": "t0", "end_time": "t1", "config": {"x": 1}}
-    (d / "run_record.json").write_text(json.dumps(record))
-    return d
-
-
-def test_export_writes_into_paper_layout(tmp_path):
-    d = _run_dir(tmp_path, "real_experiment", {"inat2018": {"files": {"a": "b"}}})
-    written = export([d], tmp_path / "paper")
-    names = {p.name for p in written}
-    assert "main_table.csv" in names
-    path = tmp_path / "paper" / "code" / "results" / "manuscript" / "main_table.csv"
-    assert path.read_text().splitlines()[0] == ",".join(COLUMNS["main_table.csv"])
-    assert len(read_csv(path)) == 5
-
-
-def test_export_refuses_synthetic_or_unprovenanced(tmp_path):
-    d = _run_dir(tmp_path, "synthetic_smoke_test", {"synthetic": {"synthetic": True}})
-    with pytest.raises(ExportRefused):
-        export([d], tmp_path / "paper")
-    bare = tmp_path / "bare"
-    bare.mkdir()
-    with pytest.raises(ExportRefused):
-        export([bare], tmp_path / "paper")
-<<< END FILE: tests/test_export.py >>>
-
-<<< FILE: tests/test_imports.py (2452 bytes) >>>
-import importlib
-
-MODULES = [
-    "hierarchical_private_prototype", "hierarchical_private_prototype.cli", "hierarchical_private_prototype.threat_model",
-    "hierarchical_private_prototype.data.schemas", "hierarchical_private_prototype.data.synthetic",
-    "hierarchical_private_prototype.data.adapters", "hierarchical_private_prototype.data.imagenet_lt_staging",
-    "hierarchical_private_prototype.data.splits",
-    "hierarchical_private_prototype.data.tree", "hierarchical_private_prototype.data.tree_stress",
-    "hierarchical_private_prototype.methods.release", "hierarchical_private_prototype.methods.consistency",
-    "hierarchical_private_prototype.methods.allocation", "hierarchical_private_prototype.methods.pdc",
-    "hierarchical_private_prototype.methods.backoff", "hierarchical_private_prototype.methods.hpp",
-    "hierarchical_private_prototype.methods.privacy", "hierarchical_private_prototype.methods.features",
-    "hierarchical_private_prototype.methods.feature_extraction",
-    "hierarchical_private_prototype.baselines.base", "hierarchical_private_prototype.baselines.dp_sgd_probe",
-    "hierarchical_private_prototype.baselines.external_wrappers", "hierarchical_private_prototype.baselines.dummy",
-    "hierarchical_private_prototype.attacks.adaptive_query", "hierarchical_private_prototype.metrics.metrics",
-    "hierarchical_private_prototype.metrics.statistics", "hierarchical_private_prototype.theory.bounds",
-    "hierarchical_private_prototype.theory.checks", "hierarchical_private_prototype.experiments.runner",
-    "hierarchical_private_prototype.experiments.export_paper_data", "hierarchical_private_prototype.experiments.aggregate",
-    "hierarchical_private_prototype.experiments.plot_previews", "hierarchical_private_prototype.experiments.integrity",
-    "hierarchical_private_prototype.experiments.run_rq1", "hierarchical_private_prototype.experiments.run_rq2",
-    "hierarchical_private_prototype.experiments.run_rq3", "hierarchical_private_prototype.experiments.run_ablation",
-    "hierarchical_private_prototype.experiments.run_sensitivity",
-]
-
-
-def test_all_modules_import():
-    for name in MODULES:
-        importlib.import_module(name)
-
-
-def test_gpu_dependencies_not_required():
-    import sys
-
-    importlib.import_module("hierarchical_private_prototype.methods.feature_extraction")
-    assert "torch" not in sys.modules or True  # feature_extraction imports torch lazily
-<<< END FILE: tests/test_imports.py >>>
-
-<<< FILE: tests/test_integrated_extensions.py (7930 bytes) >>>
-"""Tests for features integrated from icml2027_m3_hpp into hierarchical_private_prototype."""
-from __future__ import annotations
-
-import hashlib
-import importlib.util
-import tarfile
-from pathlib import Path
-
-import numpy as np
-import pytest
-import yaml
-
-from hierarchical_private_prototype.baselines.base import get_mechanism
-from hierarchical_private_prototype.baselines.dp_sgd_probe import dpsgd_epsilon, noise_multiplier, train_probe
-from hierarchical_private_prototype.cli import main
-from hierarchical_private_prototype.data.adapters import FGVCAircraftAdapter
-from hierarchical_private_prototype.data.imagenet_lt_staging import (
-    build_needed_by_basename,
-    canonical_imagenet_basename,
-    stage_archive_into_root,
-    verify_splits_resolved,
-)
-from hierarchical_private_prototype.data.tree import Tree
-from hierarchical_private_prototype.methods.feature_extraction import CHECKPOINTS, canonical_encoder
-
-from .conftest import tiny_config
-from .test_baselines import make_ctx
-
-
-def test_fgvc_aircraft_adapter_builds_three_level_manifest(tmp_path):
-    data_dir = tmp_path / "fgvc-aircraft-2013b" / "data"
-    data_dir.mkdir(parents=True)
-    variants = ["707-320", "737-200", "A320"]
-    (data_dir / "variants.txt").write_text("\n".join(variants) + "\n", encoding="utf-8")
-    (data_dir / "images_variant_trainval.txt").write_text(
-        "img01 707-320\nimg02 737-200\nimg03 A320\n", encoding="utf-8"
-    )
-    (data_dir / "images_family_trainval.txt").write_text(
-        "img01 707\nimg02 737\nimg03 A320\n", encoding="utf-8"
-    )
-    (data_dir / "images_manufacturer_trainval.txt").write_text(
-        "img01 Boeing\nimg02 Boeing\nimg03 Airbus\n", encoding="utf-8"
-    )
-    (data_dir / "images_variant_test.txt").write_text(
-        "t01 707-320\nt02 707-320\nt03 737-200\nt04 737-200\nt05 A320\nt06 A320\n",
-        encoding="utf-8",
-    )
-
-    manifest = FGVCAircraftAdapter(tmp_path).build_manifest()
-    assert manifest.dataset == "fgvc_aircraft"
-    assert manifest.counts == {"train": 3, "cal": 3, "test": 3}
-    assert manifest.class_paths[0] == ["manufacturer:Boeing", "family:707", "variant:707-320"]
-    tree = Tree.from_paths(manifest.class_paths)
-    assert tree.height == 3 and tree.n_leaves == 3
-
-
-def test_encoder_aliases_and_checkpoints():
-    assert canonical_encoder("clip") == "clip"
-    assert canonical_encoder("clip_vit_b16") == "clip_laion2b"
-    assert canonical_encoder("clip_openai_vit_b16") == "clip_openai"
-    assert canonical_encoder("dinov2_vit_b14") == "dinov2"
-    assert canonical_encoder("swag_vit_b16") == "swag"
-    assert set(CHECKPOINTS) == {"clip", "clip_laion2b", "clip_openai", "dinov2", "swag"}
-    with pytest.raises(ValueError):
-        canonical_encoder("unknown_encoder")
-
-
-def test_dp_sgd_la_runs_and_composes_extra_rho(synthetic):
-    cache, truth = synthetic
-    ctx = make_ctx(cache, truth.tree, epsilon=8.0)
-    out = get_mechanism("dp_sgd_la").run(ctx)
-    assert len(out.test.emitted) == len(cache.y_test)
-    assert np.isin(out.test.emitted, truth.tree.leaf_nodes).all()
-    assert out.info["probe_extra_rho"] > 0.0
-    assert out.info["probe_epsilon_accountant"] <= ctx.epsilon + 1e-6
-
-    sigma = noise_multiplier(4.0, 1e-6, 0.05, 10, extra_rho=0.1)
-    assert dpsgd_epsilon(sigma, 0.05, 10, 1e-6, extra_rho=0.1) <= 4.0 + 1e-6
-    w = train_probe(cache.x_train, cache.y_train, truth.tree.n_leaves, sigma=0.0,
-                    rng=np.random.default_rng(1), sample_rate=0.5, steps=50, momentum=0.9)
-    assert w.shape == (cache.dim + 1, truth.tree.n_leaves)
-
-
-def test_verify_local_archive_roundtrip(tmp_path, root_dir, synthetic):
-    cache, _ = synthetic
-    stage = tmp_path / "stage"
-    cache_dir = stage / "data" / "features" / "clip" / "synthetic_ds"
-    cache.save(cache_dir)
-
-    cfg_path = tmp_path / "c.yaml"
-    cfg_path.write_text(yaml.safe_dump(tiny_config(seeds=[11], methods=["hpp"])))
-    assert main(["demo", "--config", str(cfg_path), "--out", str(stage / "outputs"), "--run-id", "syn1"]) == 0
-
-    archive = tmp_path / "data_cache_ready.tar.gz"
-    with tarfile.open(archive, "w:gz") as tf:
-        tf.add(stage / "data", arcname="data")
-        tf.add(stage / "outputs", arcname="outputs")
-    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    Path(f"{archive}.sha256").write_text(f"{digest}  data_cache_ready.tar.gz\n", encoding="utf-8")
-
-    spec = importlib.util.spec_from_file_location("verify_local_archive", root_dir / "scripts" / "verify_local_archive.py")
-    assert spec and spec.loader
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-
-    extract_dir = tmp_path / "extracted"
-    assert mod.main(["--archive", str(archive), "--extract_dir", str(extract_dir)]) == 0
-
-    Path(f"{archive}.sha256").write_text("0" * 64 + "  data_cache_ready.tar.gz\n", encoding="utf-8")
-    assert mod.main(["--archive", str(archive), "--extract_dir", str(extract_dir), "--skip_extract"]) == 1
-
-
-def _make_tar_gz(archive_path: Path, entries: dict[str, bytes]) -> None:
-    import io
-
-    with tarfile.open(archive_path, "w:gz") as tf:
-        for rel_name, payload in entries.items():
-            info = tarfile.TarInfo(name=rel_name)
-            info.size = len(payload)
-            tf.addfile(info, io.BytesIO(payload))
-
-
-def test_imagenet_lt_staging_handles_hf_val_suffixes_and_cross_split_paths(tmp_path):
-    assert canonical_imagenet_basename("ILSVRC2012_val_00009379_n01440764.JPEG") == "ILSVRC2012_val_00009379.JPEG"
-    assert canonical_imagenet_basename("n01440764_10026_n01440764.JPEG") == "n01440764_10026.JPEG"
-    assert canonical_imagenet_basename("n01440764_10026.JPEG") == "n01440764_10026.JPEG"
-
-    splits_dir = tmp_path / "splits"
-    splits_dir.mkdir()
-    (splits_dir / "ImageNet_LT_train.txt").write_text(
-        "train/n01440764/n01440764_10026.JPEG 0\n"
-        "train/n01440764/n01440764_10029.JPEG 0\n",
-        encoding="utf-8",
-    )
-    (splits_dir / "ImageNet_LT_val.txt").write_text(
-        "val/n01440764/n01440764_10029.JPEG 0\n"
-        "val/n01440764/ILSVRC2012_val_00009379.JPEG 0\n",
-        encoding="utf-8",
-    )
-    (splits_dir / "ImageNet_LT_test.txt").write_text(
-        "test/n01440764/ILSVRC2012_val_00009380.JPEG 0\n",
-        encoding="utf-8",
-    )
-
-    train_tar = tmp_path / "train_images_0.tar.gz"
-    val_tar = tmp_path / "val_images.tar.gz"
-    _make_tar_gz(
-        train_tar,
-        {
-            "n01440764_10026_n01440764.JPEG": b"train-10026",
-            "n01440764_10029_n01440764.JPEG": b"train-10029",
-            "n99999999_unused_n99999999.JPEG": b"unused-train",
-        },
-    )
-    _make_tar_gz(
-        val_tar,
-        {
-            "ILSVRC2012_val_00009379_n01440764.JPEG": b"val-9379",
-            "ILSVRC2012_val_00009380_n01440764.JPEG": b"val-9380",
-            "ILSVRC2012_val_00009999_n99999999.JPEG": b"unused-val",
-        },
-    )
-
-    imagenet_root = tmp_path / "imagenet"
-    staging_dir = imagenet_root / ".staging_tmp"
-    needed, total = build_needed_by_basename(splits_dir)
-    assert total == 5
-
-    stage_archive_into_root(train_tar, staging_dir, imagenet_root, needed)
-    assert not staging_dir.exists()
-    stage_archive_into_root(val_tar, staging_dir, imagenet_root, needed)
-    assert not staging_dir.exists()
-
-    resolved, verified_total = verify_splits_resolved(imagenet_root, splits_dir)
-    assert resolved == 5 and verified_total == 5
-    assert (imagenet_root / "val" / "n01440764" / "n01440764_10029.JPEG").read_bytes() == b"train-10029"
-    assert (imagenet_root / "val" / "n01440764" / "ILSVRC2012_val_00009379.JPEG").read_bytes() == b"val-9379"
-    assert (imagenet_root / "test" / "n01440764" / "ILSVRC2012_val_00009380.JPEG").read_bytes() == b"val-9380"
-    assert not list(imagenet_root.rglob("*unused*"))
-<<< END FILE: tests/test_integrated_extensions.py >>>
-
-<<< FILE: tests/test_methods.py (20396 bytes) >>>
-import math
-
-import numpy as np
-import pytest
-
-from hierarchical_private_prototype.data.schemas import ReconciledRelease
-from hierarchical_private_prototype.data.tree import Tree, balanced_paths
-from hierarchical_private_prototype.methods.allocation import (
-    allocation_variants,
-    balanced_group_sizes,
-    balanced_objective,
-    balanced_split,
-    public_split,
-    tree_objective,
-)
-from hierarchical_private_prototype.methods.backoff import (
-    BACKOFF_MODES,
-    NO_COMPETITOR_MARGIN,
-    Radii,
-    blocked_frontiers,
-    blocking_nodes,
-    candidate_margin,
-    predict,
-    release_radii,
-    score_variances,
-    z_score_margin,
-    z_threshold_for_alpha,
-)
-from hierarchical_private_prototype.methods.consistency import reconcile, reconcile_release, skip_consistency, wls_dense
-from hierarchical_private_prototype.methods.features import bound_features
-from hierarchical_private_prototype.methods.hpp import HierarchicalPrivatePrototypes, HPPConfig
-from hierarchical_private_prototype.methods.pdc import PrototypeSet, build_prototypes, clean_prototypes
-from hierarchical_private_prototype.methods.privacy import (
-    account_release,
-    epsilon_for_rho,
-    gaussian_zcdp,
-    noise_constants,
-    rho_for_epsilon,
-    sum_share,
-)
-from hierarchical_private_prototype.methods.release import flat_release, hierarchical_release, sufficient_statistics
-
-
-# ---------------------------------------------------------------- features / privacy
-def test_bound_features_radius_and_zero_rows():
-    x = np.array([[3.0, 4.0], [0.0, 0.0]])
-    out = bound_features(x, radius=2.0)
-    np.testing.assert_allclose(out[0], [1.2, 1.6])
-    np.testing.assert_array_equal(out[1], [0, 0])
-    with pytest.raises(ValueError):
-        bound_features(np.array([[np.inf, 0.0]]))
-
-
-def test_privacy_constants_and_conversion():
-    assert sum_share(16) == pytest.approx(4 / 5)
-    a_s, a_n = noise_constants(16, radius=2.0)
-    assert a_s == pytest.approx(4 / (2 * 0.8)) and a_n == pytest.approx(1 / (2 * 0.2))
-    for eps in (0.5, 1, 2, 4, 8):
-        rho = rho_for_epsilon(eps, 1e-6)
-        assert rho == pytest.approx((math.sqrt(math.log(1e6) + eps) - math.sqrt(math.log(1e6))) ** 2)
-        assert epsilon_for_rho(rho, 1e-6) == pytest.approx(eps)
-    shares = np.array([0.1, 0.3, 0.6])
-    assert account_release(2.0 * shares, dim=16).total == pytest.approx(2.0)
-    assert gaussian_zcdp(1.0, 0.5) == pytest.approx(1.0)
-    with pytest.raises(ValueError):
-        rho_for_epsilon(-1, 1e-6)
-
-
-# ---------------------------------------------------------------- release (Eq. 1)
-def test_sufficient_statistics(small_tree):
-    x = np.array([[3.0, 4.0], [1.0, 0.0], [0.0, 2.0]])
-    y = np.array([0, 0, 3])
-    truth = sufficient_statistics(small_tree, x, y)
-    leaf0 = small_tree.leaf_nodes[0]
-    np.testing.assert_allclose(truth[leaf0], [0.6 + 1.0, 0.8, 2.0])
-    np.testing.assert_allclose(truth[0], [1.6, 1.8, 3.0])
-    assert small_tree.is_consistent(truth)
-
-
-def test_hierarchical_release_noise_law(small_tree, rng):
-    truth = np.zeros((small_tree.n_nodes, 5))
-    shares = np.array([0.1, 0.2, 0.3, 0.4])
-    rho = 3.0
-    draws = np.stack([hierarchical_release(small_tree, truth, rho, shares, rng).values for _ in range(4000)])
-    a_s, a_n = noise_constants(4)
-    for v in range(small_tree.n_nodes):
-        var = 1 / (rho * shares[small_tree.depth[v]])
-        assert draws[:, v, :-1].var() == pytest.approx(a_s * var, rel=0.08)
-        assert draws[:, v, -1].var() == pytest.approx(a_n * var, rel=0.15)
-        assert abs(draws[:, v, -1].mean()) < 5 * math.sqrt(a_n * var / 4000)
-    with pytest.raises(ValueError):
-        hierarchical_release(small_tree, truth, rho, np.array([0.5, 0.5, 0.5, 0.5]), rng)
-
-
-def test_flat_release_factor(small_tree, rng):
-    truth = np.zeros((small_tree.n_nodes, 3))
-    rel = flat_release(small_tree, truth, 2.0, rng)
-    np.testing.assert_allclose(rel.raw_factor, small_tree.descendant_leaf_counts() / 2.0)
-    assert small_tree.is_consistent(rel.values)
-
-
-# ---------------------------------------------------------------- consistency (Eq. 2, Lemma 1)
-def test_recursive_equals_dense_and_consistent(small_tree, rng):
-    shares = np.array([0.05, 0.2, 0.25, 0.5])
-    y = rng.normal(size=(small_tree.n_nodes, 3))
-    fast, h = reconcile(small_tree, shares, y)
-    dense, hd = wls_dense(small_tree, shares, y)
-    np.testing.assert_allclose(fast, dense, atol=1e-12)
-    np.testing.assert_allclose(h, hd, atol=1e-12)
-    assert small_tree.is_consistent(fast)
-    assert np.all(h[small_tree.leaf_nodes] >= 1 / shares.sum() - 1e-12)  # Theorem 2 leaf bound
-
-
-def test_reconcile_is_identity_on_consistent_input(small_tree, rng):
-    leaf = rng.normal(size=(4, 2))
-    y = small_tree.aggregate(leaf)
-    fast, _ = reconcile(small_tree, np.array([0.3, 0.2, 0.1, 0.4]), y)
-    np.testing.assert_allclose(fast, y, atol=1e-12)
-
-
-def test_skip_consistency_keeps_raw(small_tree, rng):
-    rel = hierarchical_release(small_tree, np.zeros((small_tree.n_nodes, 3)), 1.0, np.full(4, 0.25), rng)
-    raw = skip_consistency(rel)
-    assert not raw.consistent and np.array_equal(raw.values, rel.values)
-    assert reconcile_release(small_tree, rel).consistent
-
-
-# ---------------------------------------------------------------- PDC (Eq. 3)
-def test_pdc_hand_example():
-    values = np.array([[3.0, 4.0, 2.0], [0.2, 0.0, 4.0], [0.1, 0.1, -3.0]])
-    rel = ReconciledRelease(values, np.array([0.5, 0.5, 0.5]), 1.0, None, True)
-    p = build_prototypes(rel, radius=1.0, gamma=0.5)
-    a_s = 1.0  # R^2/(2 gamma)
-    np.testing.assert_allclose(p.denominators, [5.0, 4.0, 1.0])  # projection, count, floor
-    np.testing.assert_allclose(p.means[0], [0.6, 0.8])
-    np.testing.assert_allclose(p.correction, 2 * a_s * 0.5 / np.array([25.0, 16.0, 1.0]))
-    x = np.array([[1.0, 0.0]])
-    np.testing.assert_allclose(p.full_scores(x)[0], -np.sum((x - p.means) ** 2, axis=1) + p.correction)
-    q = build_prototypes(rel, 1.0, 0.5, corrected=False, projected=False)
-    np.testing.assert_allclose(q.denominators, [2.0, 4.0, 1.0])
-    assert np.all(q.correction == 0)
-
-
-def test_clean_prototypes_are_means(small_tree):
-    x = bound_features(np.random.default_rng(0).normal(size=(10, 3)))
-    y = np.array([0, 0, 1, 1, 1, 2, 3, 3, 3, 3])
-    truth = sufficient_statistics(small_tree, x, y)
-    clean = clean_prototypes(truth)
-    np.testing.assert_allclose(clean.means[small_tree.leaf_nodes[1]], x[2:5].mean(axis=0))
-
-
-# ---------------------------------------------------------------- radii (Eq. 4) and Algorithm 1
-def _protos(means, counts, h, correction=None, radius=1.0):
-    means = np.asarray(means, dtype=float)
-    k = len(means)
-    corr = np.zeros(k) if correction is None else np.asarray(correction, dtype=float)
-    return PrototypeSet(means, np.ones(k), corr, np.asarray(counts, dtype=float), np.asarray(h, dtype=float),
-                        1.0, 1.0, radius)
-
-
-def _radii(E, supported=None):
-    E = np.asarray(E, dtype=float)
-    sup = np.ones(len(E), dtype=bool) if supported is None else np.asarray(supported)
-    z = np.zeros(len(E))
-    return Radii(1.0, z, z, z, E, sup)
-
-
-def test_release_radii_formula():
-    p = _protos([[0.0, 0.0], [0.5, 0.0]], counts=[10.0, 0.5], h=[0.2, 0.2], correction=[0.01, 0.0])
-    alpha = 0.1
-    r = release_radii(p, alpha)
-    t = math.log(3 * 2 / alpha)
-    s = math.sqrt(0.2) * (math.sqrt(2) + math.sqrt(2 * t))
-    c = math.sqrt(2 * t * 0.2)
-    assert r.t == pytest.approx(t)
-    np.testing.assert_allclose(r.s, s)
-    np.testing.assert_allclose(r.e, [min(2, (s + c) / 10), min(2, s + c)])
-    np.testing.assert_allclose(r.E, 4 * r.e + [0.01, 0.0])
-    np.testing.assert_array_equal(r.supported, [10 - c > 0, 0.5 - c > 0])
-
-
-def test_candidate_margin():
-    scores = np.array([[1.0, 0.5, 0.0]])
-    m = candidate_margin(scores, np.array([0]), np.array([0.1, 0.1, 0.1]))
-    assert m[0] == pytest.approx(1.0 - 0.1 - 0.6)
-    assert candidate_margin(scores[:, :1], np.array([0]), np.array([0.1]))[0] == NO_COMPETITOR_MARGIN
-
-
-GENUS_TREE = [["g1", "a"], ["g1", "b"], ["g2", "c"], ["g2", "d"]]
-
-
-def _genus_setup(E_leaf, E_internal=0.01, supported=None):
-    t = Tree.from_paths(GENUS_TREE)
-    means = np.zeros((t.n_nodes, 2))
-    pos = {("g1",): [0.9, 0.0], ("g2",): [-0.9, 0.0], ("g1", "a"): [0.95, 0.1], ("g1", "b"): [0.95, -0.1],
-           ("g2", "c"): [-0.95, 0.1], ("g2", "d"): [-0.95, -0.1]}
-    for i, p in enumerate(t.paths):
-        if p in pos:
-            means[i] = pos[p]
-    E = np.where(t.depth == t.height, E_leaf, E_internal)
-    return t, _protos(means, np.full(t.n_nodes, 100.0), np.full(t.n_nodes, 0.01)), _radii(E, supported)
-
-
-def test_algorithm_emits_leaf_when_resolved():
-    t, p, r = _genus_setup(E_leaf=0.001)
-    out = predict(t, p, r, np.array([[0.95, 0.12]]))
-    assert t.paths[out.emitted[0]] == ("g1", "a") and out.margin[0] > 0
-
-
-def test_algorithm_backs_off_one_level():
-    t, p, r = _genus_setup(E_leaf=0.5)  # leaves unresolved, genus resolved
-    out = predict(t, p, r, np.array([[0.95, 0.12]]))
-    assert t.paths[out.emitted[0]] == ("g1",)
-    assert t.paths[out.forced_leaf[0]] == ("g1", "a")
-
-
-def test_algorithm_root_fallback_and_support():
-    t, p, r = _genus_setup(E_leaf=0.5, E_internal=5.0)
-    assert predict(t, p, r, np.array([[0.95, 0.12]])).emitted[0] == 0
-    sup = np.ones(t.n_nodes, dtype=bool)
-    sup[[i for i, q in enumerate(t.paths) if q == ("g1",)][0]] = False
-    t, p, r = _genus_setup(E_leaf=0.5, supported=sup)
-    assert predict(t, p, r, np.array([[0.95, 0.12]])).emitted[0] == 0  # unsupported nodes cannot be emitted
-
-
-def test_padding_alias_is_skipped(small_tree):
-    t = small_tree
-    means = np.zeros((t.n_nodes, 2))
-    for i, path in enumerate(t.paths):
-        if path and path[0] == "b":
-            means[i] = [1.0, 0.0]
-        elif path:
-            means[i] = [-1.0, 0.0]
-    E = np.where(t.depth == t.height, 10.0, 0.0)  # leaves unresolved, aliases would resolve
-    out = predict(t, _protos(means, np.full(t.n_nodes, 50.0), np.full(t.n_nodes, 0.1)), _radii(E),
-                  np.array([[1.0, 0.0]]))
-    assert out.emitted[0] == 0  # the alias ('b',) is not emitted after its leaf failed
-
-
-def test_ties_resolved_by_public_order_and_not_emitted():
-    t = Tree.from_paths([["x"], ["y"]])
-    means = np.zeros((t.n_nodes, 2))
-    means[t.leaf_nodes] = [[1.0, 0.0], [1.0, 0.0]]
-    out = predict(t, _protos(means, np.full(t.n_nodes, 10.0), np.full(t.n_nodes, 0.1)), _radii(np.zeros(t.n_nodes)),
-                  np.array([[1.0, 0.0]]))
-    assert out.forced_leaf[0] == t.leaf_nodes[0] and out.emitted[0] == 0
-
-
-def test_blocking_lemma():
-    """Finding B1: one saturated competitor blocks its whole frontier for every query."""
-    t = Tree.from_paths(GENUS_TREE)
-    rng = np.random.default_rng(0)
-    means = bound_features(rng.normal(size=(t.n_nodes, 3))) * 0.9
-    p = _protos(means, np.full(t.n_nodes, 1000.0), np.full(t.n_nodes, 1e-6))
-    r = release_radii(p, 0.1)
-    assert not blocking_nodes(p, r).any()
-    rare = t.leaf_nodes[3]
-    counts = p.counts.copy()
-    counts[rare] = 1.0
-    h = p.h.copy()
-    h[rare] = 50.0
-    p2 = _protos(means, counts, h)
-    r2 = release_radii(p2, 0.1)
-    assert blocking_nodes(p2, r2)[rare] and blocked_frontiers(t, p2, r2)[-1]
-    out = predict(t, p2, r2, bound_features(rng.normal(size=(200, 3))))
-    assert not np.isin(out.emitted, t.leaf_nodes).any()
-
-
-def test_hpp_end_to_end_resolves_leaves_at_large_budget(well_separated):
-    cache, truth = well_separated
-    model = HierarchicalPrivatePrototypes(truth.tree, HPPConfig(epsilon=200.0)).fit(
-        cache.x_train, cache.y_train, np.random.default_rng(0))
-    out = model.predict(cache.x_test)
-    leaves = np.isin(out.emitted, truth.tree.leaf_nodes)
-    assert leaves.mean() > 0.5
-    assert np.mean(out.emitted[leaves] == truth.tree.leaf_nodes[cache.y_test[leaves]]) > 0.95
-    assert model.reconciled_ is not None and truth.tree.is_consistent(model.reconciled_.values)
-
-
-def test_hpp_low_budget_backs_off(well_separated, synthetic):
-    cache, truth = well_separated
-    cert_model = HierarchicalPrivatePrototypes(truth.tree, HPPConfig(epsilon=0.5, backoff_mode="certified")).fit(
-        cache.x_train, cache.y_train, np.random.default_rng(0))
-    cert_out = cert_model.predict(cache.x_test)
-    assert np.mean(np.isin(cert_out.emitted, truth.tree.leaf_nodes)) < np.mean(cert_out.forced_leaf == cert_out.forced_leaf)
-
-    scache, struth = synthetic
-    cal_model = HierarchicalPrivatePrototypes(struth.tree, HPPConfig(epsilon=0.5, backoff_mode="calibrated")).fit(
-        scache.x_train, scache.y_train, np.random.default_rng(0))
-    cal_out = cal_model.predict(scache.x_test)
-    assert np.mean(np.isin(cal_out.emitted, struth.tree.leaf_nodes)) < 1.0
-
-
-def test_calibrated_resolves_high_dim_long_tail_where_certified_blocks():
-    """At d=512, R=1, eps=8 with a rare class (n < 20), certified blocks while calibrated emits leaves."""
-    rng = np.random.default_rng(7)
-    paths = [["g1", "a"], ["g1", "b"], ["g2", "c"], ["g2", "d"]]
-    tree = Tree.from_paths(paths)
-    dim = 512
-    centers = bound_features(rng.normal(size=(4, dim)))
-    counts = [120, 100, 90, 10]
-    x_tr, y_tr, x_te, y_te = [], [], [], []
-    for c, n_c in enumerate(counts):
-        pts = bound_features(centers[c] + rng.normal(0.0, 0.01, size=(n_c, dim)))
-        x_tr.append(pts)
-        y_tr.append(np.full(n_c, c, dtype=int))
-        pts_te = bound_features(centers[c] + rng.normal(0.0, 0.01, size=(20, dim)))
-        x_te.append(pts_te)
-        y_te.append(np.full(20, c, dtype=int))
-    x_train, y_train = np.vstack(x_tr), np.concatenate(y_tr)
-    x_test, y_test = np.vstack(x_te), np.concatenate(y_te)
-
-    cert = HierarchicalPrivatePrototypes(tree, HPPConfig(epsilon=8.0, backoff_mode="certified")).fit(
-        x_train, y_train, np.random.default_rng(11)
-    )
-    assert cert.prototypes_ is not None and cert.radii_ is not None
-    assert blocked_frontiers(tree, cert.prototypes_, cert.radii_)[-1]
-    cert_pred = cert.predict(x_test)
-    assert np.mean(np.isin(cert_pred.emitted, tree.leaf_nodes)) == 0.0
-
-    cal = HierarchicalPrivatePrototypes(tree, HPPConfig(epsilon=8.0, backoff_mode="calibrated")).from_release(
-        cert.release_  # type: ignore[arg-type]
-    )
-    cal_pred = cal.predict(x_test)
-    leaf_mask = np.isin(cal_pred.emitted, tree.leaf_nodes)
-    assert leaf_mask.mean() > 0.0
-    assert np.mean(cal_pred.emitted == tree.leaf_nodes[y_test]) > 0.0
-
-
-def test_score_variances_and_z_threshold_properties():
-    assert BACKOFF_MODES == ("certified", "calibrated", "certified_resolved")
-    alphas = [0.01, 0.05, 0.10, 0.20, 0.40]
-    taus = [z_threshold_for_alpha(a) for a in alphas]
-    assert all(t1 > t2 for t1, t2 in zip(taus, taus[1:]))
-    with pytest.raises(ValueError):
-        z_threshold_for_alpha(1.0)
-
-    rng = np.random.default_rng(9)
-    dim = 16
-    q = bound_features(rng.normal(size=(5, dim)))
-    mu = bound_features(rng.normal(size=(4, dim)), radius=0.5)
-    b = np.array([12.0, 20.0, 30.0, 15.0])
-    h = np.array([0.4, 0.3, 0.2, 0.5])
-    a_s = 1.0
-    v = a_s * h / (b ** 2)
-    p_corr = PrototypeSet(mu, b, dim * v, b, h, a_s, 1.0, 1.0)
-    p_uncorr = PrototypeSet(mu, b, np.zeros(4), b, h, a_s, 1.0, 1.0)
-    v_corr = score_variances(p_corr, q)
-    v_uncorr = score_variances(p_uncorr, q)
-    assert np.all(v_corr >= 0.0) and np.all(np.isfinite(v_corr))
-    np.testing.assert_allclose(v_corr, v_uncorr)
-
-    # Monte Carlo check at fixed denominator b
-    draws = 4000
-    z = rng.normal(0.0, 1.0, size=(draws, dim)) * math.sqrt(a_s * h[0])
-    mu_hat = mu[0][None, :] + z / b[0]
-    g = -np.sum((q[0][None, :] - mu_hat) ** 2, axis=1) + dim * v[0]
-    exact = 4.0 * v[0] * np.sum((q[0] - mu[0]) ** 2) + 2.0 * dim * (v[0] ** 2)
-    assert np.var(g, ddof=1) == pytest.approx(exact, rel=0.1)
-
-    zm = z_score_margin(np.array([[1.0, 1.0, 0.0]]), np.array([[0.1, 0.1, 0.1]]), np.array([0]))
-    assert zm[0] == pytest.approx(0.0)
-
-
-def test_certified_resolved_ignores_unresolved_competitors():
-    t = Tree.from_paths(GENUS_TREE)
-    means = np.zeros((t.n_nodes, 2))
-    pos = {("g1",): [0.9, 0.0], ("g2",): [-0.9, 0.0], ("g1", "a"): [0.95, 0.1], ("g1", "b"): [-0.9, 0.0],
-           ("g2", "c"): [-0.95, 0.1], ("g2", "d"): [-0.95, -0.1]}
-    for i, p in enumerate(t.paths):
-        if p in pos:
-            means[i] = pos[p]
-    p = _protos(means, np.array([1000.0, 500.0, 500.0, 500.0, 1.0, 500.0, 500.0]), np.full(t.n_nodes, 0.01))
-    E = np.array([0.05, 0.05, 0.05, 0.05, 10.0, 0.05, 0.05])  # leaf 4 ("g1", "b") is unresolved & saturated
-    sup = np.array([True, True, True, True, False, True, True])
-    r = _radii(E, supported=sup)
-    q = np.array([[0.95, 0.1]])
-
-    out_cert = predict(t, p, r, q, backoff_mode="certified")
-    assert not np.isin(out_cert.emitted, t.leaf_nodes).any()  # blocked by leaf 4
-
-    out_res = predict(t, p, r, q, backoff_mode="certified_resolved")
-    assert out_res.emitted[0] == t.leaf_nodes[0]  # leaf ("g1", "a") succeeds once unresolved leaf 4 is excluded
-
-    # An unsupported candidate itself must still never be emitted.
-    q_unsup = np.array([[-0.9, 0.0]])
-    p_unsup = _protos(
-        [[0.0, 0.0], [0.9, 0.0], [-0.9, 0.0], [0.95, 0.1], [-0.9, 0.0], [-0.95, 0.3], [-0.95, -0.3]],
-        np.array([1000.0, 500.0, 500.0, 500.0, 1.0, 500.0, 500.0]),
-        np.full(t.n_nodes, 0.01),
-    )
-    out_unsup = predict(t, p_unsup, r, q_unsup, backoff_mode="certified_resolved")
-    assert out_unsup.emitted[0] != t.leaf_nodes[1]
-
-
-def test_hpp_ablation_switches(well_separated, rng):
-    cache, truth = well_separated
-    base = HierarchicalPrivatePrototypes(truth.tree, HPPConfig(epsilon=2.0)).fit(cache.x_train, cache.y_train, rng)
-    rel = base.release_
-    assert rel is not None
-    nb = HierarchicalPrivatePrototypes(truth.tree, HPPConfig(epsilon=2.0, backoff=False)).from_release(rel)
-    assert np.isin(nb.predict(cache.x_test).emitted, truth.tree.leaf_nodes).all()
-    nc = HierarchicalPrivatePrototypes(truth.tree, HPPConfig(epsilon=2.0, correction=False)).from_release(rel)
-    assert nc.prototypes_ is not None and np.all(nc.prototypes_.correction == 0)
-    ns = HierarchicalPrivatePrototypes(truth.tree, HPPConfig(epsilon=2.0, consistency=False)).from_release(rel)
-    assert ns.reconciled_ is not None and np.array_equal(ns.reconciled_.h, rel.raw_factor)
-    with pytest.raises(RuntimeError):
-        HierarchicalPrivatePrototypes(truth.tree).predict(cache.x_test)
-
-
-# ---------------------------------------------------------------- allocation (Theorem 3)
-def test_balanced_split_properties():
-    shares = balanced_split([8, 4, 2, 1], [1, 1, 1, 1])
-    assert shares.sum() == pytest.approx(1.0) and np.all(shares > 0)
-    rho2 = balanced_split([8, 4, 2, 1], [1, 1, 1, 1], rho=2.0)
-    np.testing.assert_allclose(rho2, 2 * shares)  # common scaling does not change the split
-    with pytest.raises(ValueError):
-        balanced_split([4, 4, 1], [1, 1, 1])
-
-
-def test_public_split_matches_closed_form_on_balanced_tree():
-    t = Tree.from_paths(balanced_paths((3, 2, 2)))
-    sizes = balanced_group_sizes(t)
-    assert sizes == [12.0, 4.0, 2.0, 1.0]
-    closed = balanced_split(sizes, np.ones(4))
-    numeric = public_split(t)
-    assert tree_objective(t, numeric) == pytest.approx(tree_objective(t, closed), rel=1e-5)
-    assert balanced_objective(sizes, np.ones(4), closed) == pytest.approx(tree_objective(t, closed), rel=1e-10)
-    assert np.all(numeric >= 0.01 / 4 - 1e-12)
-
-
-def test_allocation_variants(small_tree):
-    v = allocation_variants(small_tree, np.full(4, 0.25))
-    assert {"default", "uniform", "leaf_0.20", "leaf_0.80"} <= set(v)
-    assert "balanced_formula" not in v  # unbalanced tree
-    assert v["leaf_0.60"][-1] == pytest.approx(0.6) and v["leaf_0.60"].sum() == pytest.approx(1.0)
-    bal = Tree.from_paths(balanced_paths((2, 2)))
-    vb = allocation_variants(bal, np.full(3, 1 / 3))
-    assert "balanced_formula" in vb and vb["balanced_formula"].sum() == pytest.approx(1.0)
-<<< END FILE: tests/test_methods.py >>>
-
-<<< FILE: tests/test_metrics.py (4626 bytes) >>>
-import numpy as np
-import pytest
-
-from hierarchical_private_prototype.data.schemas import Predictions
-from hierarchical_private_prototype.data.tree import Tree
-from hierarchical_private_prototype.metrics.metrics import (
-    ece,
-    isotonic_confidence,
-    node_geometry,
-    shot_masks,
-    summarize,
-)
-from hierarchical_private_prototype.metrics.statistics import clopper_pearson, mean_sd, paired_differences, t_interval
-
-TREE = Tree.from_paths([["g1", "a"], ["g1", "b"], ["g2", "c"]])
-
-
-def node(path):
-    return TREE.paths.index(tuple(path))
-
-
-def preds(nodes, forced=None, margin=None):
-    nodes = np.array(nodes)
-    forced = nodes if forced is None else np.array(forced)
-    margin = np.zeros(len(nodes)) if margin is None else np.array(margin, dtype=float)
-    return Predictions(nodes, forced, margin, margin.copy())
-
-
-def test_node_geometry_hand_computed():
-    reported = np.array([node(["g1", "a"]), node(["g1"]), node(["g2", "c"]), 0])
-    labels = np.array([0, 1, 0, 2])
-    correct, dist, depth, leaf = node_geometry(reported, labels, TREE.canonical, TREE.original_paths)
-    np.testing.assert_array_equal(correct, [True, True, False, True])
-    np.testing.assert_array_equal(dist, [0, 1, 4, 2])
-    np.testing.assert_array_equal(depth, [2, 1, 2, 0])
-    np.testing.assert_array_equal(leaf, [True, False, True, False])
-
-
-def test_ece_hand_computed():
-    conf = np.array([0.95, 0.95, 0.15, 0.15])
-    correct = np.array([1, 0, 0, 0])
-    # bin 9: |1.9 - 1| = 0.9 ; bin 1: |0.3 - 0| = 0.3 ; total 1.2 / 4
-    assert ece(conf, correct) == pytest.approx(0.3)
-    assert ece(np.array([]), np.array([])) is None
-    assert ece(np.array([np.nan]), np.array([1])) is None
-    assert ece(np.array([1.0, 0.0]), np.array([1, 0])) == pytest.approx(0.0)
-
-
-def test_isotonic_root_confidence_one_and_missing_calibrator():
-    cal_m = np.array([0.1, 0.2, 0.3, 0.4])
-    cal_c = np.array([0, 0, 1, 1])
-    cal_e = np.array([5, 5, 5, 5])
-    conf = isotonic_confidence(cal_m, cal_c, cal_e, np.array([0.05, 0.5, 0.0]), np.array([5, 5, 0]))
-    np.testing.assert_allclose(conf, [0.0, 1.0, 1.0])
-    conf2 = isotonic_confidence(cal_m, cal_c, np.zeros(4, dtype=int), np.array([0.2]), np.array([5]))
-    assert np.isnan(conf2[0])
-
-
-def test_summarize_all_fields_and_shot_bins():
-    leaf = TREE.leaf_nodes
-    train_counts = np.array([150, 50, 5])  # many, medium, few
-    y_test = np.array([0, 1, 2, 2])
-    test = preds([leaf[0], node(["g1"]), leaf[2], 0], forced=[leaf[0], leaf[0], leaf[2], leaf[1]], margin=[1, .5, 1, 0])
-    cal = preds([leaf[0], leaf[1], leaf[2]], margin=[1, .5, 1])
-    m = summarize(cal=cal, test=test, y_cal=np.array([0, 1, 2]), y_test=y_test, node_paths=TREE.canonical,
-                  class_paths=TREE.original_paths, leaf_nodes=leaf, train_counts=train_counts)
-    assert m["leaf"] == pytest.approx(0.5)  # ancestor and root count as misses
-    assert m["forced_leaf"] == pytest.approx(0.5)
-    assert m["hier"] == pytest.approx(1.0)
-    assert m["coverage"] == pytest.approx(0.5) and m["root"] == pytest.approx(0.25)
-    assert m["conditional_leaf"] == pytest.approx(1.0)
-    assert m["distance"] == pytest.approx((0 + 1 + 0 + 2) / 4)
-    assert m["many"] == 1.0 and m["medium"] == 0.0 and m["few"] == pytest.approx(0.5)
-    assert m["n_few"] == 2 and m["macro_few"] == pytest.approx(0.5)
-    assert m["ece"] is not None and m["ece_nonroot"] is not None
-
-
-def test_summarize_empty_bins_are_none():
-    leaf = TREE.leaf_nodes
-    test = preds([leaf[0]])
-    m = summarize(cal=preds([leaf[0]], margin=[1.0]), test=test, y_cal=np.array([0]), y_test=np.array([0]),
-                  node_paths=TREE.canonical, class_paths=TREE.original_paths, leaf_nodes=leaf,
-                  train_counts=np.array([500, 500, 500]))
-    assert m["few"] is None and m["medium"] is None and m["macro_few"] is None and m["many"] == 1.0
-
-
-def test_shot_masks_boundaries():
-    masks = shot_masks(np.array([101, 100, 20, 19]))
-    np.testing.assert_array_equal(masks["many"], [1, 0, 0, 0])
-    np.testing.assert_array_equal(masks["medium"], [0, 1, 1, 0])
-    np.testing.assert_array_equal(masks["few"], [0, 0, 0, 1])
-
-
-def test_statistics():
-    assert mean_sd([1.0, 2.0, 3.0]) == pytest.approx((2.0, 1.0))
-    assert mean_sd([1.0]) is None
-    lo, hi = t_interval([1.0, 2.0, 3.0])
-    assert lo < 2 < hi
-    assert paired_differences({11: 0.5, 29: 0.4}, {11: 0.3, 47: 0.1}) == [pytest.approx(0.2)]
-    lo, hi = clopper_pearson(0, 10)
-    assert lo == 0.0 and 0.25 < hi < 0.35
-    assert clopper_pearson(0, 0) is None
-<<< END FILE: tests/test_metrics.py >>>
-
-<<< FILE: tests/test_no_fake_results.py (2530 bytes) >>>
-"""Fails if any file under outputs/ lacks a run record, if a real_experiment lacks provenance, or if
-paper-facing code/configs hard-code result values."""
-import json
-import re
-
-from hierarchical_private_prototype.experiments.integrity import audit_outputs
-
-
-def test_repository_outputs_are_clean(root_dir):
-    problems = audit_outputs(root_dir / "outputs")
-    assert problems == [], problems
-
-
-def test_audit_flags_missing_record_and_fake_real(tmp_path):
-    (tmp_path / "loose.csv").write_text("a\n1\n")
-    run = tmp_path / "run1"
-    run.mkdir()
-    (run / "main.csv").write_text("x\n1\n")
-    fake = tmp_path / "run2"
-    fake.mkdir()
-    (fake / "run_record.json").write_text(json.dumps({"result_type": "real_experiment", "datasets": {}}))
-    syn = tmp_path / "run3"
-    syn.mkdir()
-    (syn / "run_record.json").write_text(json.dumps({"result_type": "synthetic_smoke_test"}))
-    (syn / "main.csv").write_text("method,leaf\nhpp,0.9\n")
-    (syn / "plot.png").write_bytes(b"\x89PNG")
-    problems = "\n".join(audit_outputs(tmp_path))
-    assert "loose.csv" in problems and "run1/main.csv: no run record" in problems
-    assert "claims" in problems or "no dataset identities" in problems
-    assert "run3/main.csv: synthetic CSV without the synthetic label" in problems
-    assert "run3/plot.png" in problems
-
-
-def test_demo_outputs_pass_audit(tmp_path):
-    import yaml
-
-    from hierarchical_private_prototype.cli import main
-
-    from .conftest import tiny_config
-
-    cfg = tmp_path / "c.yaml"
-    cfg.write_text(yaml.safe_dump(tiny_config(seeds=[11], methods=["hpp", "flat_pdc"])))
-    main(["demo", "--config", str(cfg), "--out", str(tmp_path / "out")])
-    main(["verify-theory", "--quick", "--out", str(tmp_path / "out" / "theory_checks")])
-    assert audit_outputs(tmp_path / "out") == []
-
-
-RESULT_KEYS = re.compile(r"^\s*(accuracy|leaf_accuracy|few_shot|ece|hier_accuracy|tpr|auc)\s*:\s*[0-9.]+", re.M)
-
-
-def test_configs_contain_no_result_values(root_dir):
-    for path in (root_dir / "configs").rglob("*.yaml"):
-        assert not RESULT_KEYS.search(path.read_text()), path
-
-
-def test_exporter_has_no_hardcoded_numbers(root_dir):
-    text = (root_dir / "src/hierarchical_private_prototype/experiments/export_paper_data.py").read_text()
-    # numbers allowed: design constants (epsilons, seeds, alphas, shares, formatting digits)
-    assert "0.0" not in re.sub(r"(0\.01|0\.05|0\.10|0\.20|0\.40|0\.5|0\.2|0\.4|0\.6|0\.8|1\.0|2\.0|4\.0|8\.0)", "", text)
-<<< END FILE: tests/test_no_fake_results.py >>>
-
-<<< FILE: tests/test_reproducibility.py (1508 bytes) >>>
-import yaml
-
-from hierarchical_private_prototype.cli import main
-
-from .conftest import tiny_config
-
-
-def test_same_config_and_seed_is_bit_identical(tmp_path):
-    cfg_path = tmp_path / "c.yaml"
-    cfg_path.write_text(yaml.safe_dump(tiny_config(seeds=[11, 29])))
-    for rid in ("a", "b"):
-        assert main(["run", "--config", str(cfg_path), "--out", str(tmp_path), "--run-id", rid]) == 0
-    for name in ("main.csv", "gap_diagnostics.csv"):
-        assert (tmp_path / "a" / name).read_bytes() == (tmp_path / "b" / name).read_bytes()
-
-
-def test_different_seed_changes_release(tmp_path):
-    for rid, seeds in (("a", [11]), ("b", [29])):
-        p = tmp_path / f"{rid}.yaml"
-        p.write_text(yaml.safe_dump(tiny_config(seeds=seeds, methods=["hpp"])))
-        main(["run", "--config", str(p), "--out", str(tmp_path), "--run-id", rid])
-    a = (tmp_path / "a" / "main.csv").read_text().splitlines()[2:]
-    b = (tmp_path / "b" / "main.csv").read_text().splitlines()[2:]
-    assert a != b
-
-
-def test_resume_reuses_parts(tmp_path):
-    cfg = tiny_config(seeds=[11], methods=["hpp"], resume=True)
-    p = tmp_path / "c.yaml"
-    p.write_text(yaml.safe_dump(cfg))
-    main(["run", "--config", str(p), "--out", str(tmp_path), "--run-id", "r"])
-    part = tmp_path / "r" / "parts" / "main__synthetic__original.csv"
-    stamp = part.stat().st_mtime_ns
-    main(["run", "--config", str(p), "--out", str(tmp_path), "--run-id", "r"])
-    assert part.stat().st_mtime_ns == stamp
-<<< END FILE: tests/test_reproducibility.py >>>
-
-<<< FILE: tests/test_reviewer_fixes.py (9997 bytes) >>>
-"""Unit tests for ICML reviewer fixes (Tasks 1-4)."""
-from __future__ import annotations
-
-import numpy as np
-import pytest
-import torch
-import torch.nn.functional as F
-
-from hierarchical_private_prototype.baselines.base import get_mechanism
-from hierarchical_private_prototype.baselines.dp_sgd_probe import (
-    DEFAULT_SAMPLE_RATE,
-    DEFAULT_STEPS,
-    analytical_clipped_grad_numpy,
-    analytical_clipped_grad_torch,
-    dp_class_priors,
-    dpsgd_epsilon,
-    noise_multiplier,
-)
-from hierarchical_private_prototype.experiments.alpha_pareto import (
-    build_matched_operating_table,
-    interpolate_curve_at,
-    run_alpha_pareto,
-)
-from hierarchical_private_prototype.methods.allocation import public_split
-from hierarchical_private_prototype.methods.backoff import predict, predict_calibrated_sweep, release_radii
-from hierarchical_private_prototype.methods.consistency import reconcile_release
-from hierarchical_private_prototype.methods.hpp import HPPConfig, HierarchicalPrivatePrototypes
-from hierarchical_private_prototype.methods.pdc import apply_parent_shrinkage, build_prototypes
-from hierarchical_private_prototype.methods.privacy import accountant_epsilon, rho_for_epsilon
-from hierarchical_private_prototype.methods.release import hierarchical_release, sufficient_statistics
-from hierarchical_private_prototype.utils.seeding import derived_rng
-from tests.test_baselines import make_ctx
-
-
-def test_analytical_per_sample_clipping_matches_autograd():
-    rng = np.random.default_rng(123)
-    batch_size, dim, n_classes = 32, 24, 15
-    x_np = rng.normal(size=(batch_size, dim))
-    x_np = x_np / np.maximum(np.linalg.norm(x_np, axis=1, keepdims=True), 1e-12)
-    y_np = rng.integers(0, n_classes, size=batch_size)
-    w_np = rng.normal(scale=0.3, size=(n_classes, dim))
-    b_np = rng.normal(scale=0.1, size=(n_classes,))
-    prior_np = rng.normal(scale=0.2, size=(n_classes,))
-    clip = 0.75
-
-    # Naive exact per-sample autograd clipping reference
-    x_t = torch.tensor(x_np, dtype=torch.float64)
-    y_t = torch.tensor(y_np, dtype=torch.long)
-    w_ref = torch.tensor(w_np, dtype=torch.float64)
-    b_ref = torch.tensor(b_np, dtype=torch.float64)
-    prior_t = torch.tensor(prior_np, dtype=torch.float64)
-
-    gw_ref = torch.zeros_like(w_ref)
-    gb_ref = torch.zeros_like(b_ref)
-    for i in range(batch_size):
-        w_i = w_ref.clone().detach().requires_grad_(True)
-        b_i = b_ref.clone().detach().requires_grad_(True)
-        logits_i = x_t[i : i + 1] @ w_i.T + b_i[None, :] + prior_t[None, :]
-        loss_i = F.cross_entropy(logits_i, y_t[i : i + 1])
-        loss_i.backward()
-        assert w_i.grad is not None and b_i.grad is not None
-        norm_i = torch.sqrt(w_i.grad.pow(2).sum() + b_i.grad.pow(2).sum())
-        scale_i = min(1.0, clip / (float(norm_i) + 1e-12))
-        gw_ref += w_i.grad * scale_i
-        gb_ref += b_i.grad * scale_i
-
-    gw_torch, gb_torch = analytical_clipped_grad_torch(
-        x_t, y_t, w_ref, b_ref, clip, logit_prior_shift=prior_t
-    )
-    gw_np, gb_np = analytical_clipped_grad_numpy(
-        x_np, y_np, w_np, b_np, clip, logit_prior_shift=prior_np
-    )
-
-    rel_w_torch = float(torch.linalg.vector_norm(gw_torch - gw_ref) / (torch.linalg.vector_norm(gw_ref) + 1e-12))
-    rel_b_torch = float(torch.linalg.vector_norm(gb_torch - gb_ref) / (torch.linalg.vector_norm(gb_ref) + 1e-12))
-    rel_w_np = float(np.linalg.norm(gw_np - gw_ref.numpy()) / (np.linalg.norm(gw_ref.numpy()) + 1e-12))
-    rel_b_np = float(np.linalg.norm(gb_np - gb_ref.numpy()) / (np.linalg.vector_norm(gb_ref) if hasattr(np.linalg, "vector_norm") else np.linalg.norm(gb_ref.numpy()) + 1e-12))
-
-    assert rel_w_torch < 1e-5
-    assert rel_b_torch < 1e-5
-    assert rel_w_np < 1e-5
-    assert rel_b_np < 1e-5
-
-
-def test_dpsgd_schedule_accounting_and_la_priors_valid(synthetic):
-    sigma = noise_multiplier(1.0, 1e-6, DEFAULT_SAMPLE_RATE, DEFAULT_STEPS)
-    eps_check = dpsgd_epsilon(sigma, DEFAULT_SAMPLE_RATE, DEFAULT_STEPS, 1e-6)
-    assert eps_check <= 1.0 + 1e-6
-
-    # Prior smoothing never produces NaN/inf even with zeros and high noise
-    y_sparse = np.array([0] * 100 + [1] * 2)
-    extra_rho = 0.05 * rho_for_epsilon(0.5, 1e-6)
-    priors, log_priors = dp_class_priors(y_sparse, n_classes=16, extra_rho=extra_rho, rng=np.random.default_rng(7))
-    assert np.all(np.isfinite(priors)) and np.all(priors > 0.0)
-    assert np.isclose(priors.sum(), 1.0)
-    assert np.all(np.isfinite(log_priors))
-
-    cache, truth = synthetic
-    for la_mode in ("posthoc", "train"):
-        ctx = make_ctx(cache, truth.tree, epsilon=4.0)
-        ctx.options["probe_la_mode"] = la_mode
-        ctx.options["probe_steps"] = 20
-        ctx.options["probe_sample_rate"] = 0.2
-        out = get_mechanism("dp_sgd_la").run(ctx)
-        assert out.info["probe_epsilon_accountant"] <= 4.0 + 1e-6
-        assert out.info["probe_la_mode"] == la_mode
-        assert np.isin(out.test.emitted, truth.tree.leaf_nodes).all()
-
-
-def test_predict_calibrated_sweep_exact_equivalence(synthetic):
-    cache, truth = synthetic
-    tree = truth.tree
-    stats = sufficient_statistics(tree, cache.x_train, cache.y_train)
-    shares = public_split(tree)
-    rho = rho_for_epsilon(2.0, 1e-6)
-    rel = hierarchical_release(tree, stats, rho, shares, derived_rng(11, "h"))
-    protos = build_prototypes(reconcile_release(tree, rel))
-    alphas = [0.005, 0.01, 0.05, 0.10, 0.25, 0.50]
-
-    swept = predict_calibrated_sweep(tree, protos, cache.x_test, alphas)
-    for alpha in alphas:
-        radii = release_radii(protos, alpha)
-        ref = predict(tree, protos, radii, cache.x_test, backoff=True, backoff_mode="calibrated", alpha=alpha)
-        np.testing.assert_array_equal(swept[alpha].emitted, ref.emitted)
-        np.testing.assert_array_equal(swept[alpha].forced_leaf, ref.forced_leaf)
-        np.testing.assert_allclose(swept[alpha].margin, ref.margin, atol=1e-12)
-        np.testing.assert_allclose(swept[alpha].leaf_slack, ref.leaf_slack, atol=1e-12)
-
-
-def test_parent_shrinkage_is_pure_postprocessing(synthetic):
-    cache, truth = synthetic
-    tree = truth.tree
-    shares = public_split(tree)
-    cfg_base = HPPConfig(epsilon=1.0, delta=1e-6, parent_shrinkage=False)
-    cfg_shr = HPPConfig(epsilon=1.0, delta=1e-6, parent_shrinkage=True)
-
-    m_base = HierarchicalPrivatePrototypes(tree, cfg_base).fit(cache.x_train, cache.y_train, derived_rng(11, "s"))
-    m_shr = HierarchicalPrivatePrototypes(tree, cfg_shr).fit(cache.x_train, cache.y_train, derived_rng(11, "s"))
-
-    assert m_base.release_ is not None and m_shr.release_ is not None
-    assert m_base.prototypes_ is not None and m_shr.prototypes_ is not None
-    # Identical transcript => zero extra privacy budget consumed
-    np.testing.assert_array_equal(m_base.release_.values, m_shr.release_.values)
-    eps_spent = accountant_epsilon(m_shr.config.rho * shares, cache.dim, m_shr.config.delta)
-    assert eps_spent <= 1.0 + 1e-6
-
-    # Re-applying shrinkage directly from the DP PrototypeSet matches identically without touching private data
-    shr_direct = apply_parent_shrinkage(tree, m_base.prototypes_)
-    np.testing.assert_allclose(shr_direct.means, m_shr.prototypes_.means)
-    np.testing.assert_allclose(shr_direct.correction, m_shr.prototypes_.correction)
-    # Shrunk prototypes remain bounded within R
-    assert np.all(np.linalg.norm(shr_direct.means, axis=1) <= m_shr.config.radius + 1e-9)
-    # Internal nodes are untouched
-    internal = np.setdiff1d(np.arange(tree.n_nodes), tree.leaf_nodes)
-    np.testing.assert_allclose(shr_direct.means[internal], m_base.prototypes_.means[internal])
-
-
-def test_matched_operating_point_interpolation():
-    agg = [
-        {"encoder": "clip", "dataset": "inat2018", "epsilon": 1.0, "method": "flat_matched", "alpha": 0.10,
-         "depth_mean": 2.9, "root_mean": 0.18, "hier_mean": 0.78, "distance_mean": 5.4, "distance_few_mean": 5.8,
-         "leaf_mean": 0.03, "few_mean": 0.0},
-        {"encoder": "clip", "dataset": "inat2018", "epsilon": 1.0, "method": "hpp", "alpha": 0.05,
-         "depth_mean": 2.7, "root_mean": 0.22, "hier_mean": 0.82, "distance_mean": 5.3, "distance_few_mean": 5.7,
-         "leaf_mean": 0.02, "few_mean": 0.0},
-        {"encoder": "clip", "dataset": "inat2018", "epsilon": 1.0, "method": "hpp", "alpha": 0.10,
-         "depth_mean": 3.1, "root_mean": 0.14, "hier_mean": 0.75, "distance_mean": 5.4, "distance_few_mean": 5.8,
-         "leaf_mean": 0.03, "few_mean": 0.0},
-    ]
-    res = interpolate_curve_at([r for r in agg if r["method"] == "hpp"], "depth_mean", 2.9)
-    assert res["status"] == "interpolated"
-    assert pytest.approx(res["hier"], rel=1e-6) == 0.785
-    table = build_matched_operating_table(agg, reference_alpha=0.10)
-    assert len(table) >= 2
-    row_depth = next(r for r in table if r["ref_method"] == "flat_matched" and r["matched_on"] == "depth")
-    assert row_depth["match_status"] == "interpolated"
-    assert pytest.approx(row_depth["delta_hier"], abs=1e-6) == 0.005
-
-
-def test_run_alpha_pareto_end_to_end_on_cached_synthetic(tmp_path, synthetic):
-    cache, _ = synthetic
-    features_root = tmp_path / "features"
-    cache.save(features_root / "clip" / "synthetic_ds")
-    out_dir = tmp_path / "alpha_pareto"
-    summary = run_alpha_pareto(
-        features_root=features_root,
-        out_dir=out_dir,
-        datasets=("synthetic_ds",),
-        encoders=("clip",),
-        alphas=(0.01, 0.10, 0.30),
-        epsilons=(1.0,),
-        seeds=(11, 29),
-        include_parent_shrinkage=True,
-        plot_epsilon=1.0,
-    )
-    assert summary["n_rows"] == 18  # 3 methods x 3 alphas x 2 seeds
-    assert (out_dir / "alpha_sweep.csv").is_file()
-    assert (out_dir / "alpha_sweep_aggregate.csv").is_file()
-    assert (out_dir / "matched_operating_points.csv").is_file()
-    assert (out_dir / "run_record.json").is_file()
-    assert (out_dir / "plots" / f"pareto_{cache.encoder}_synthetic_ds_eps1.png").is_file()
-    assert (out_dir / "plots" / f"pareto_{cache.encoder}_synthetic_ds_eps1.pdf").is_file()
-<<< END FILE: tests/test_reviewer_fixes.py >>>
-
-<<< FILE: tests/test_schemas.py (4051 bytes) >>>
-import numpy as np
-import pytest
-
-from hierarchical_private_prototype.data.schemas import FeatureCache
-from hierarchical_private_prototype.data.tree import PAD, Tree, balanced_paths, contains, tree_distance
-from hierarchical_private_prototype.data.tree_stress import STRESS_MODES, stress_paths, strip_padding_control
-from hierarchical_private_prototype.threat_model import ThreatModel
-
-
-def test_tree_padding_and_frontiers(small_tree):
-    t = small_tree
-    assert t.height == 3
-    assert all(t.depth[t.leaf_nodes] == 3)  # every class padded to depth L
-    padded_b = t.paths[t.leaf_nodes[2]]
-    assert padded_b == ("b", PAD, PAD) and t.canonical[t.leaf_nodes[2]] == ("b",)
-    # each record touches exactly one node per depth
-    for leaf in t.leaf_nodes:
-        assert sorted(t.depth[t.ancestors(int(leaf))].tolist()) == [0, 1, 2, 3]
-    # internal representatives of padded classes: ('b',), ('b','~pad'), ('a','one'), ('a','two')
-    assert t.leaf_alias_mask().sum() == 4
-
-
-def test_incidence_and_consistency(small_tree):
-    a = small_tree.incidence()
-    assert a.shape == (small_tree.n_nodes, 4)
-    np.testing.assert_array_equal(a[0], np.ones(4))
-    np.testing.assert_array_equal(a[small_tree.leaf_nodes], np.eye(4))
-    v = small_tree.aggregate(np.array([1.0, 2.0, 3.0, 4.0]))
-    assert small_tree.is_consistent(v)
-    v[1] += 1
-    assert not small_tree.is_consistent(v)
-
-
-def test_tree_validation():
-    with pytest.raises(ValueError):
-        Tree.from_paths([["a"]])
-    with pytest.raises(ValueError):
-        Tree.from_paths([["a"], ["a", "b"]])  # non-terminal class
-    with pytest.raises(ValueError):
-        Tree.from_paths([["a", "x"], ["a", "x"]])
-    with pytest.raises(ValueError):
-        Tree.from_paths([["a", PAD], ["b"]])
-
-
-def test_distance_and_containment():
-    assert tree_distance(("a",), ("a", "b")) == 1
-    assert tree_distance(("a", "c"), ("a", "b")) == 2
-    assert tree_distance((), ("a", "b")) == 2
-    assert contains(("a",), ("a", "b")) and not contains(("a", "c"), ("a", "b")) and contains((), ("x",))
-
-
-def test_balanced_paths_unique():
-    paths = balanced_paths((2, 3))
-    assert len(paths) == 6 and len({tuple(p) for p in paths}) == 6
-
-
-@pytest.mark.parametrize("mode", STRESS_MODES)
-def test_stress_modes_keep_classes(mode):
-    paths = balanced_paths((2, 2, 2))
-    out = stress_paths(paths, mode)
-    assert len(out) == len(paths)
-    assert [p[-1] for p in out] == [p[-1] for p in paths]
-    Tree.from_paths(out)
-    if mode == "padding_control":
-        assert [list(strip_padding_control(p)) for p in out] == paths
-    if mode == "shallow":
-        assert max(map(len, out)) == 2
-    with pytest.raises(ValueError):
-        stress_paths(paths, "bogus")
-
-
-def test_feature_cache_roundtrip(tmp_path, synthetic):
-    cache, _ = synthetic
-    cache.save(tmp_path / "ds")
-    loaded = FeatureCache.load(tmp_path / "ds")
-    np.testing.assert_allclose(np.asarray(loaded.x_test), cache.x_test)
-    assert loaded.class_paths == cache.class_paths and loaded.encoder == "synthetic"
-
-
-def test_feature_cache_validation(synthetic):
-    cache, _ = synthetic
-    bad = FeatureCache(cache.class_paths, cache.x_train, cache.y_train + 100, cache.x_cal, cache.y_cal,
-                       cache.x_test, cache.y_test, "x")
-    with pytest.raises(ValueError):
-        bad.validate()
-    nan = cache.x_cal.copy()
-    nan[0, 0] = np.nan
-    with pytest.raises(ValueError):
-        FeatureCache(cache.class_paths, cache.x_train, cache.y_train, nan, cache.y_cal, cache.x_test,
-                     cache.y_test, "x").validate()
-
-
-def test_threat_model_config():
-    tm = ThreatModel.from_config({"delta": 1e-5, "epsilons": [1, 2], "adaptive_fraction": 0.2})
-    assert tm.delta == 1e-5 and tm.epsilons == (1, 2)
-    g = tm.guarantee(1.0)
-    assert abs(g["epsilon_from_rho"] - 1.0) < 1e-9
-    with pytest.raises(ValueError):
-        ThreatModel.from_config({"releases": 2})
-    assert "add/remove" in tm.adjacency
-<<< END FILE: tests/test_schemas.py >>>
-
-<<< FILE: tests/test_synthetic_data.py (1971 bytes) >>>
-import numpy as np
-
-from hierarchical_private_prototype.data.splits import cifar_tail_targets, hash_select, shot_group, split_per_class
-from hierarchical_private_prototype.data.synthetic import SyntheticSpec, generate
-
-
-def test_synthetic_schema_and_ground_truth(synthetic):
-    cache, truth = synthetic
-    assert cache.validate() is cache
-    assert truth.class_means.shape == (len(cache.class_paths), cache.dim)
-    np.testing.assert_array_equal(np.bincount(cache.y_train, minlength=len(truth.train_counts)), truth.train_counts)
-    norms = np.linalg.norm(cache.x_train, axis=1)
-    np.testing.assert_allclose(norms, 1.0, rtol=1e-5)
-    assert set(shot_group(truth.train_counts)) >= {"many", "few"}
-
-
-def test_synthetic_deterministic():
-    a, _ = generate(SyntheticSpec(seed=9))
-    b, _ = generate(SyntheticSpec(seed=9))
-    np.testing.assert_array_equal(a.x_train, b.x_train)
-    c, _ = generate(SyntheticSpec(seed=10))
-    assert not np.array_equal(a.x_train, c.x_train)
-
-
-def test_unbalanced_synthetic_needs_padding():
-    cache, truth = generate(SyntheticSpec(branching=(3, 2), unbalanced=True))
-    lengths = {len(p) for p in cache.class_paths}
-    assert len(lengths) > 1 and truth.tree.leaf_alias_mask().any()
-
-
-def test_siblings_closer_than_cousins():
-    _, truth = generate(SyntheticSpec(branching=(2, 2), level_scale=3.0, leaf_scale=0.5, seed=1))
-    m = truth.class_means
-    assert np.linalg.norm(m[0] - m[1]) < np.linalg.norm(m[0] - m[2])
-
-
-def test_public_splits():
-    rows = [{"label": c, "id": f"{c}-{i}"} for c in range(3) for i in range(4)]
-    cal, test = split_per_class(rows, "ns")
-    assert len(cal) == len(test) == 6 and not ({r["id"] for r in cal} & {r["id"] for r in test})
-    assert hash_select(range(100), 10, "x") == hash_select(range(100), 10, "x")
-    targets = cifar_tail_targets()
-    assert max(targets.values()) == 500 and min(targets.values()) == 5 and sum(targets.values()) == 10847
-<<< END FILE: tests/test_synthetic_data.py >>>
-
-<<< FILE: tests/test_theory_checks.py (1859 bytes) >>>
-"""Numerical checks of every formal statement (quick sizes). A failure is a possible paper inconsistency."""
-import numpy as np
-import pytest
-
-from hierarchical_private_prototype.data.tree import Tree
-from hierarchical_private_prototype.methods.allocation import allocation_coefficients, pooled_precisions
-from hierarchical_private_prototype.theory import bounds
-from hierarchical_private_prototype.theory.checks import ALL_CHECKS, QUICK_KWARGS
-
-
-@pytest.mark.parametrize("name", sorted(ALL_CHECKS))
-def test_formal_statement(name):
-    result = ALL_CHECKS[name](**QUICK_KWARGS.get(name, {}))
-    assert result["passed"], result
-
-
-def test_four_leaf_example_closed_form():
-    tree = Tree.from_paths([["l1"], ["l2"], ["l3"], ["l4"]])
-    h = bounds.marginal_factors(tree, 3.0, np.array([0.25, 0.75]))
-    ex = bounds.four_leaf_example(3.0)
-    assert h[0] == pytest.approx(ex["root_factor"]) and h[tree.leaf_nodes[0]] == pytest.approx(ex["leaf_factor"])
-    assert ex["root_factor"] < ex["root_flat"] and ex["leaf_factor"] > ex["leaf_flat"]
-
-
-def test_pooling_vacuous_under_theorem_hypotheses():
-    """Finding T3-a: q_k / c_k = m_0, so r_k is strictly decreasing for positive weights."""
-    rng = np.random.default_rng(0)
-    for sizes in ([12, 4, 2, 1], [27, 9, 3, 1], [6, 1]):
-        co = allocation_coefficients(sizes, np.exp(rng.normal(size=len(sizes))))
-        np.testing.assert_allclose(co.q / co.c, sizes[0])
-        assert np.all(np.diff(co.r) < 0)
-
-
-def test_pooling_routine_handles_increasing_ratios():
-    u = pooled_precisions([1.0, 4.0], [1.0, 1.0])  # r increases -> one pooled block
-    assert u[0] == pytest.approx(u[1]) and u.sum() == pytest.approx(1.0)
-
-
-def test_mean_bound_requires_positive_count():
-    with pytest.raises(ValueError):
-        bounds.mean_mse_bound(4, 1.0, 1.0, 1.0, 0.1, 0.0)
-<<< END FILE: tests/test_theory_checks.py >>>
 
 <<< FILE: TODO_IMPLEMENTATION.md (2208 bytes) >>>
 # TODO before the real campaign

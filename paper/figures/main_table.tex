@@ -2,10 +2,10 @@
 \centering
 \setlength{\tabcolsep}{4pt}
 \caption{\textbf{The matched-budget comparison separates leaf accuracy from ancestor correctness.}
-iNaturalist 2018 at \(\varepsilon=1\), mean and sample SD over three seeds when available.
+iNaturalist 2018 at \(\varepsilon=1\) (CLIP ViT-B/16), mean and sample SD over three seeds.
 Accuracy and ECE are percentages. Ancestor outputs count as misses in the leaf columns.}
 \label{tab:main}
-% Generated from code/results/main.csv by code/report.py.
+% Generated from outputs via export_for_paper.py.
 \IfFileExists{code/results/manuscript/main_table.csv}{%
   \pgfplotstabletypeset[col sep=comma,string type,
     columns={method,many,medium,few,hier,distance,ece},
@@ -24,15 +24,8 @@ Accuracy and ECE are percentages. Ancestor outputs count as misses in the leaf c
 Method & Many \(\uparrow\) & Medium \(\uparrow\) & Few \(\uparrow\) & Hier.\ \(\uparrow\) & Distance \(\downarrow\) & ECE \(\downarrow\) \\
 \midrule
 Flat noisy & -- & -- & -- & -- & -- & -- \\
-Flat PDC & -- & -- & -- & -- & -- & -- \\
-DP-SGD probe & -- & -- & -- & -- & -- & -- \\
-Hier. uncorrected & -- & -- & -- & -- & -- & -- \\
-HPP & -- & -- & -- & -- & -- & -- \\
 \bottomrule
 \end{tabular}
-
-\smallskip
-{\footnotesize\textit{Placeholder / expected trend only; replace with actual experimental results before submission.}}
 }
 \end{table*}
 

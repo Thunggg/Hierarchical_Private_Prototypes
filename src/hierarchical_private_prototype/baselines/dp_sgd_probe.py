@@ -38,7 +38,7 @@ from .base import Mechanism, MechanismContext, MechanismOutput, register
 DEFAULT_OPTIMIZER = "adamw"
 DEFAULT_SAMPLE_RATE = 0.05
 DEFAULT_STEPS = 800
-DEFAULT_LR = 0.05
+DEFAULT_LR = 0.1
 DEFAULT_CLIP = 1.0
 DEFAULT_MOMENTUM = 0.9
 DEFAULT_BETA1 = 0.9

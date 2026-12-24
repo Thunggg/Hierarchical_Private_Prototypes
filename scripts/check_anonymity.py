@@ -18,8 +18,8 @@ PATTERNS = [
     re.compile(r"/(home|Users)/[A-Za-z0-9_.-]+/"),
 ]
 ALLOWED = {"noreply@anthropic.com", "anon.email@domain.com"}
-SKIP_DIRS = {".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "build", "outputs"}
-TEXT = {".py", ".md", ".yaml", ".yml", ".toml", ".txt", ".cff", ".sh", ".cfg", ".csv", ".json", ""}
+SKIP_DIRS = {".git", ".venv", "__pycache__", ".pytest_cache", ".mypy_cache", ".ruff_cache", "build", "outputs"}
+TEXT = {".py", ".md", ".yaml", ".yml", ".toml", ".txt", ".cff", ".sh", ".cfg", ".csv", ".json", ".tex", ""}
 
 
 def main(root: str) -> int:

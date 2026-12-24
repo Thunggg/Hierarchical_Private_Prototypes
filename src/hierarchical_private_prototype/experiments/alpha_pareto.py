@@ -30,7 +30,7 @@ from ..metrics.metrics import summarize
 from ..metrics.statistics import mean_sd
 from ..utils.io import write_csv, write_json
 from ..utils.logging import configure, get_logger
-from ..utils.provenance import dataset_identity, now
+from ..utils.provenance import code_version, dataset_identity, now
 from ..utils.seeding import derived_rng
 
 log = get_logger("experiments.alpha_pareto")
@@ -392,8 +392,18 @@ def run_alpha_pareto(
         {
             "result_type": "real_experiment",
             "suite": "alpha_pareto",
+            "code_version": code_version(Path(__file__).resolve().parents[1]),
             "start_time": start,
             "end_time": now(),
+            "config": {
+                "alphas": list(alphas),
+                "epsilons": list(epsilons),
+                "seeds": list(seeds),
+                "datasets": list(datasets),
+                "encoders": list(encoders),
+                "include_parent_shrinkage": include_parent_shrinkage,
+                "plot_epsilon": plot_epsilon,
+            },
             "alphas": list(alphas),
             "epsilons": list(epsilons),
             "seeds": list(seeds),

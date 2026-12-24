@@ -17,7 +17,7 @@ resume: true
 probe_optimizer: adamw
 probe_sample_rate: 0.05
 probe_steps: 800
-probe_lr: 0.05
+probe_lr: 0.1
 probe_clip: 1.0
 probe_momentum: 0.9
 probe_beta1: 0.9
